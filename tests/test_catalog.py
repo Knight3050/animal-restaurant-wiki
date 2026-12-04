@@ -8,6 +8,15 @@ def entry(id, **extra):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_memento_share_bonus_is_not_a_wearable_item(self):
+        xml = """<h2>Mementos List</h2><table>
+        <tr><th>Item</th><th>Equips</th></tr>
+        <tr><td>Purse</td><td>Share reward: Cod 5,000</td></tr>
+        <tr><td>Deer Antler Cap</td><td>Eggy</td></tr>
+        </table>"""
+        entries = parse_tables(xml, "Mementos", "2026-12-04")
+        self.assertEqual([entry["id"] for entry in entries], ["memento:purse", "costume:deer-antler-cap"])
+
     def test_parser_uses_name_cells_and_keeps_link_targets_for_review(self):
         html = """<h2>Oven</h2><table><tr><th>Image</th><th>Name</th><th>Requirements</th></tr>
         <tr><td><img src="https://example.org/item.png"></td><td>Clay Oven</td>

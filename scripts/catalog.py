@@ -129,7 +129,7 @@ def section_kind(page, section, cells):
         if "poster" in section:
             return "poster"
         equips = cells.get("equips", {}).get("text", "")
-        if equips and equips not in ("-", "—", "✘") and not equips.lower().startswith("can be"):
+        if equips and equips not in ("-", "—", "✘") and not equips.lower().startswith(("can be", "share reward")):
             return "costume"
         return "memento"
     if page == "Customers":

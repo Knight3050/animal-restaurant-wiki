@@ -1284,5 +1284,491 @@
       "https://animalrestaurant.fandom.com/wiki/Recipes",
       "https://www.lcks.com.cn/news/2614.html"
     ]
+  },
+  "costume:deer-antler-cap": {
+    "zh": "鹿角帽子"
+  },
+  "memento:palette": {
+    "zh": "调色盘"
+  },
+  "memento:calculator": {
+    "zh": "计算器"
+  },
+  "memento:tiny-socks": {
+    "zh": "小袜子"
+  },
+  "memento:food-storage-box": {
+    "zh": "保鲜盒",
+    "aliases": [
+      "保险盒"
+    ]
+  },
+  "costume:artist-hat": {
+    "zh": "画家帽"
+  },
+  "costume:blueberries-and-cream-hat": {
+    "zh": "奶油蓝莓帽子"
+  },
+  "costume:knitted-beanie": {
+    "zh": "毛线帽"
+  },
+  "memento:swim-ring": {
+    "zh": "游泳圈"
+  },
+  "memento:iron-vest": {
+    "zh": "铁马甲"
+  },
+  "memento:tool": {
+    "zh": "工具"
+  },
+  "costume:butterfly-bow": {
+    "zh": "蝴蝶结"
+  },
+  "memento:raccoon-noodle-snack": {
+    "zh": "小浣熊干脆面"
+  },
+  "costume:train-conductors-hat": {
+    "zh": "列车长帽子"
+  },
+  "costume:white-beard": {
+    "zh": "白胡子"
+  },
+  "memento:ham-sausage": {
+    "zh": "火腿肠"
+  },
+  "costume:shiba-hat": {
+    "zh": "柴犬帽子"
+  },
+  "memento:crown": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 15,
+      "获取途径（Wiki）": "Serve Corgi to get",
+      "可装备员工（国际版）": "Prince",
+      "关联客人（国际版）": "Corgi"
+    },
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "招待指定客人"
+      },
+      {
+        "type": "manual",
+        "label": "餐厅营业满 90 天"
+      }
+    ]
+  },
+  "costume:engineers-helmet": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/333553055469405695"
+    ],
+    "details": {
+      "星级加成": 15,
+      "所需招待次数": 800,
+      "关联客人（Wiki）": "Beaver",
+      "可装备员工（国际版）": "Dori",
+      "关联客人（国际版）": "Beaver"
+    },
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "累计招待 800 次"
+      }
+    ],
+    "zh": "工程师帽"
+  },
+  "costume:pigs-nose": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/333553055469405695"
+    ],
+    "details": {
+      "星级加成": 15,
+      "所需招待次数": 40,
+      "关联客人（Wiki）": "Pig",
+      "可装备员工（国际版）": "Yolky",
+      "关联客人（国际版）": "Pig"
+    },
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "guest:pig"
+      },
+      {
+        "type": "manual",
+        "label": "累计招待 40 次"
+      }
+    ],
+    "zh": "猪鼻子"
+  },
+  "memento:thermos": {
+    "kind": "memento",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/333553055469405695"
+    ],
+    "details": {
+      "星级加成": 100,
+      "所需招待次数": 30,
+      "关联客人（Wiki）": "Fennec Fox",
+      "关联客人（国际版）": "Fennec Fox"
+    },
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "guest:fennec-fox"
+      },
+      {
+        "type": "manual",
+        "label": "累计招待 30 次"
+      }
+    ],
+    "zh": "保温杯"
+  },
+  "costume:pilot-hat": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/333553055469405695"
+    ],
+    "details": {
+      "星级加成": 15,
+      "所需招待次数": 30,
+      "关联客人（Wiki）": "Penguin",
+      "可装备员工（国际版）": "Hedwig",
+      "关联客人（国际版）": "Penguin"
+    },
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "guest:penguin"
+      },
+      {
+        "type": "manual",
+        "label": "累计招待 30 次"
+      }
+    ],
+    "zh": "飞行员帽"
+  },
+  "memento:briefcase": {
+    "kind": "memento",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/333553055469405695"
+    ],
+    "details": {
+      "星级加成": 105,
+      "所需招待次数": 36,
+      "关联客人（Wiki）": "White-Collar Fox",
+      "关联客人（国际版）": "White-Collar Fox"
+    },
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "guest:white-collar-fox"
+      },
+      {
+        "type": "manual",
+        "label": "累计招待 36 次"
+      }
+    ],
+    "zh": "公文包"
+  },
+  "memento:waxing-brush": {
+    "kind": "memento",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/333553055469405695"
+    ],
+    "details": {
+      "星级加成": 110,
+      "所需招待次数": 20,
+      "关联客人（Wiki）": "Dachshund",
+      "关联客人（国际版）": "Dachshund"
+    },
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "guest:dachshund"
+      },
+      {
+        "type": "manual",
+        "label": "累计招待 20 次"
+      }
+    ],
+    "zh": "打蜡刷子"
+  },
+  "costume:melon-cap": {
+    "zh": "西瓜帽"
+  },
+  "memento:ducky-notebook": {
+    "zh": "鸭鸭笔记本"
+  },
+  "memento:game-console": {
+    "zh": "游戏机"
+  },
+  "memento:summer-hair-clip": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 40,
+      "可装备员工（国际版）": "Dori",
+      "获取途径（国际版）": "神秘鸟窝、曾随活动发放"
+    },
+    "partial": true
+  },
+  "memento:pearl-garland": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 36,
+      "可装备员工（国际版）": "Meow",
+      "获取途径（国际版）": "神秘鸟窝、曾随活动发放"
+    },
+    "partial": true
+  },
+  "memento:hydrangea-straw-hat": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 34,
+      "可装备员工（国际版）": "Timmy",
+      "获取途径（国际版）": "神秘鸟窝、曾随活动发放"
+    },
+    "partial": true
+  },
+  "costume:clown-hat": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 35,
+      "可装备员工（国际版）": "Timmy",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "costume:summer-dream": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 38,
+      "可装备员工（国际版）": "Dori",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "costume:smooth-seaweed": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 28,
+      "可装备员工（国际版）": "Ding",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "costume:star-denim-cap": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 40,
+      "可装备员工（国际版）": "Meow",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "costume:strawberry-cake-head-accessory": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 42,
+      "可装备员工（国际版）": "Yolky",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "memento:fairy-chignon": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 10,
+      "可装备员工（国际版）": "Hedwig",
+      "获取途径（国际版）": "兑换码、神秘鸟窝"
+    },
+    "partial": true
+  },
+  "memento:samoyed-blind-box": {
+    "aliases": [
+      "萨摩耶盲盒"
+    ]
+  },
+  "memento:lantern-car": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 15,
+      "可装备员工（国际版）": "Kate and Tate",
+      "获取途径（国际版）": "兑换码、神秘鸟窝"
+    },
+    "partial": true
+  },
+  "costume:bubble-gum": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "好评要求": 4500,
+      "星级加成": 25,
+      "可装备员工（国际版）": "Meow",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "costume:balloon-headdress": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "好评要求": 5000,
+      "星级加成": 30,
+      "可装备员工（国际版）": "Prince",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "memento:handmade-scarf": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "星级加成": 20,
+      "可装备员工（国际版）": "Kate and Tate",
+      "获取途径（国际版）": "兑换码、神秘鸟窝"
+    },
+    "partial": true
+  },
+  "costume:meteoric-headband": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "好评要求": 6100,
+      "星级加成": 28,
+      "可装备员工（国际版）": "Prince",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "costume:blue-dino-hat": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "好评要求": 9200,
+      "星级加成": 46,
+      "可装备员工（国际版）": "Seedy",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "costume:sprout-hat": {
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos"
+    ],
+    "details": {
+      "好评要求": 7800,
+      "星级加成": 32,
+      "可装备员工（国际版）": "Ding",
+      "获取途径（国际版）": "招牌商店"
+    },
+    "partial": true
+  },
+  "memento:kibble": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/333553055469405695"
+    ],
+    "zh": "狗粮"
+  },
+  "costume:paper-bag": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/333553055469405695"
+    ],
+    "zh": "纸袋"
+  },
+  "memento:film": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.233leyuan.com/post-detail/1949427626225300700"
+    ],
+    "zh": "相机胶卷"
+  },
+  "costume:earphones": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.233leyuan.com/post-detail/1949427626225300700"
+    ],
+    "zh": "耳机"
+  },
+  "memento:first-aid-certificate": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/337144698554548247"
+    ],
+    "zh": "急救证"
+  },
+  "memento:camera": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/337144698554548247"
+    ],
+    "zh": "相机"
+  },
+  "memento:pocket-watch": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/337144698554548247"
+    ],
+    "zh": "怀表"
+  },
+  "memento:banknote": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Mementos",
+      "https://www.taptap.cn/moment/337144698554548247"
+    ],
+    "zh": "钞票"
   }
 }

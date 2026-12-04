@@ -119,6 +119,8 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
 <template>
   <section class="page">
     <div class="page-title"><div class="category-icon"><BookOpen :size="27" /></div><div><h1>{{ activeGroup?.name ?? '图鉴' }}</h1><p>本站已录入 {{ localizedCount }} 项中文名，另有 {{ scope.length - localizedCount }} 项仅有英文名。国服总数待核验。</p></div></div>
+    <p v-if="group === 'customers'" class="coverage-note">本站客人分类包含普通客人、特殊客人、鱼塘摊主和演出嘉宾。</p>
+    <p v-else-if="group === 'mementos'" class="coverage-note">本站纪念物分类包含普通纪念物、装扮和海报。活动及隐藏条目仍在补录。</p>
     <div class="tab-line" aria-label="图鉴分类">
       <a href="#catalog" :class="{ active: !activeGroup }">全部分类</a>
       <a v-for="item in groups" :key="item.id" :class="{ active: group === item.id }" :href="'#catalog/' + item.id">{{ item.name }}</a>
