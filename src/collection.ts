@@ -1,0 +1,141 @@
+import { groups, kinds, materials, seasons, statuses, title } from './model.ts'
+import type { Entry, Kind, Player, RecordEntry, Resources, Status } from './model.ts'
+
+export const storageKey = 'animal-restaurant-collection:v1'
+export const idPattern = /^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/
+export const emptyResources = (): Resources => ({
+  stars: null, promotion: null, season: null, time: '', fish: null, flowers: null, events: null, cod: null,
+})
+export const blank = (): Player => ({ schema: 1, records: {}, resources: emptyResources() })
+const owns = (object: object, key: string) => Object.hasOwn(object, key)
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value)
+const isDate = (value: unknown): value is string => typeof value === 'string' && /^\d{4}-\d\d-\d\dT/.test(value) && Number.isFinite(Date.parse(value))
+
+export function record(player: Player, ids: string[], status?: Status, goal?: boolean) {
+  const now = new Date().toISOString()
+  for (const id of new Set(ids)) {
+    if (!idPattern.test(id)) continue
+    const old = player.records[id]
+    const next = status ?? old?.status ?? 'missing'
+    const target = goal ?? old?.goal ?? false
+    if (next === old?.status && target === old.goal) continue
+    player.records[id] = {
+      status: next, goal: target, changedAt: now,
+      ...(next === 'owned' && { obtainedAt: old?.obtainedAt ?? now }),
+    }
+  }
+}
+
+export interface ImportPreview {
+  records: Record<string, RecordEntry>
+  resources?: Resources
+  unmatched: string[]
+  unknownIds: string[]
+  duplicates: number
+  full: boolean
+  statusOnly?: boolean
+}
+const newPreview = (full = false): ImportPreview => ({ records: {}, unmatched: [], unknownIds: [], duplicates: 0, full })
+
+export function parseResources(value: unknown): Resources {
+  if (!isObject(value)) throw new Error('资源设置格式不正确。')
+  const parsed = emptyResources()
+  for (const field of ['stars', 'promotion', 'cod'] as const) {
+    const n = value[field]
+    if (n == null) continue
+    if (typeof n !== 'number' || !Number.isSafeInteger(n) || n < 0) throw new Error('资源数量必须为非负整数。')
+    parsed[field] = n
+  }
+  for (const field of ['fish', 'flowers', 'events'] as const) {
+    const list: unknown = value[field]
+    if (list == null) continue
+    if (!Array.isArray(list) || !list.every(x => typeof x === 'string' && x.length && (field !== 'flowers' || owns(materials, x)))) {
+      throw new Error('资源列表包含不支持的值。')
+    }
+    Object.assign(parsed, { [field]: [...new Set(list)] })
+  }
+  if (value.season != null) {
+    if (!seasons.some(season => season === value.season)) throw new Error('季节格式不正确。')
+    parsed.season = value.season as Resources['season']
+  }
+  if (value.time != null) {
+    if (typeof value.time !== 'string' || (value.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(value.time))) throw new Error('时间格式不正确。')
+    parsed.time = value.time
+  }
+  return parsed
+}
+
+export function previewJson(text: string, index: ReadonlyMap<string, Entry>): ImportPreview {
+  const value: unknown = JSON.parse(text.replace(/^\uFEFF/, ''))
+  if (!isObject(value) || value.schema !== 1 || !isObject(value.records)) throw new Error('请选择本站导出的第 1 版 JSON 备份。')
+  const result = newPreview(true)
+  for (const [id, item] of Object.entries(value.records)) {
+    if (!idPattern.test(id) || !isObject(item) || typeof item.status !== 'string' || !owns(statuses, item.status)
+      || typeof item.goal !== 'boolean' || !isDate(item.changedAt)
+      || (item.obtainedAt !== undefined && (item.status !== 'owned' || !isDate(item.obtainedAt)))) {
+      throw new Error(`收集记录格式不正确：${id}`)
+    }
+    result.records[id] = { status: item.status as Status, goal: item.goal, changedAt: item.changedAt,
+      ...(typeof item.obtainedAt === 'string' && { obtainedAt: item.obtainedAt }) }
+    if (!index.has(id)) result.unknownIds.push(id)
+  }
+  if (value.resources !== undefined) result.resources = parseResources(value.resources)
+  return result
+}
+
+export const normalize = (text: string) =>
+  text.normalize('NFKC').toLowerCase().replace(/[’‘]/g, "'").replace(/\s+/g, ' ').trim()
+
+export function previewText(text: string, entries: Entry[]): ImportPreview {
+  const result = newPreview()
+  result.statusOnly = true
+  const index = new Map<string, Entry[]>()
+  for (const entry of entries) {
+    for (const label of new Set([entry.en, entry.zh, ...(entry.aliases ?? [])].filter(Boolean).map(name => normalize(name!)))) {
+      const matches = index.get(label) ?? []
+      matches.push(entry)
+      index.set(label, matches)
+    }
+  }
+  const categories = new Map<string, readonly Kind[]>([
+    ...Object.entries(kinds).map(([kind, label]): [string, Kind[]] => [label, [kind as Kind]]),
+    ...groups.map((group): [string, Kind[]] => [group.name, group.kinds]),
+    ['客人', groups[0].kinds], ['家具', ['facility']], ['前院演出嘉宾', ['performer']],
+  ])
+  const now = new Date().toISOString()
+  for (const line of text.split(/\r?\n/)) {
+    const prefix = line.match(/^\s*([^:：]+?)(?:新增|已获得|已购买)?\s*[:：]\s*/)
+    const category = prefix ? categories.get(prefix[1].trim()) : undefined
+    const names = (category && prefix ? line.slice(prefix[0].length) : line).split(/[、,，;；\t]+/).map(s => s.trim()).filter(Boolean)
+    for (const name of names) {
+      const matches = (index.get(normalize(name)) ?? []).filter(entry => !category || category.includes(entry.kind))
+      if (matches.length !== 1) {
+        result.unmatched.push(matches.length ? `${name}（重名）` : name)
+        continue
+      }
+      const id = matches[0].id
+      if (result.records[id]) result.duplicates++
+      result.records[id] = { status: 'owned', goal: false, changedAt: now, obtainedAt: now }
+    }
+  }
+  return result
+}
+
+export function applyImport(player: Player, preview: ImportPreview, mode: 'replace' | 'merge'): Player {
+  if (mode === 'replace' && (!preview.full || preview.unmatched.length)) throw new Error('覆盖需要一份可完整识别的备份。')
+  const records = mode === 'replace' ? {} : { ...player.records }
+  for (const [id, incoming] of Object.entries(preview.records)) {
+    const current = records[id]
+    if (preview.statusOnly && current) {
+      if (current.status !== 'owned') records[id] = { ...incoming, goal: current.goal }
+    } else if (!current || Date.parse(incoming.changedAt) >= Date.parse(current.changedAt)) {
+      records[id] = incoming
+    }
+  }
+  return { schema: 1, records, resources: preview.resources ?? player.resources }
+}
+
+export function matches(entry: Entry, query: string) {
+  return [title(entry), entry.en, ...(entry.aliases ?? [])].some(name => normalize(name).includes(normalize(query)))
+}

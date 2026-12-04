@@ -1,0 +1,938 @@
+{
+  "guest:little-fox": {
+    "zh": "小狐狸",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Little_Fox",
+      "https://www.taptap.cn/moment/347696753320920133"
+    ],
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "letter:little-foxs-letter"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:buckwheat-noodles"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "sunflower"
+          },
+          {
+            "material": "rose"
+          },
+          {
+            "material": "bluebell"
+          }
+        ]
+      }
+    ],
+    "related": [
+      "costume:rose-garland"
+    ],
+    "notes": "花瓶需要向日葵、红玫瑰和蓝风铃。使用较高等级的花在 Wiki 中被列为提高出现权重的方式。",
+    "details": {
+      "来访区域": "城市",
+      "纪念物条件": "招待 10 次"
+    }
+  },
+  "guest:little-colt": {
+    "zh": "小马驹",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Little_Colt"
+    ]
+  },
+  "guest:seal-pup": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Seal_Pup"
+    ],
+    "season": "冬",
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "snowflake"
+          }
+        ]
+      }
+    ],
+    "notes": "冬季花朵相关客人。国际 Wiki 说明持有并摆放所需季节花时，可在其他季节招募。"
+  },
+  "guest:wild-duck": {
+    "zh": "野鸭",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Wild_Duck"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:old-gene": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Old_Gene"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-shaved-ice"
+      }
+    ]
+  },
+  "letter:picnic-photo": {
+    "zh": "野餐的照片",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Picnic_Photo",
+      "https://www.taptap.cn/moment/347696753320920133"
+    ],
+    "letterType": "独立信件",
+    "conditions": [
+      {
+        "type": "stars",
+        "min": 15000
+      }
+    ],
+    "recipes": [
+      [
+        {
+          "material": "whiteRose"
+        },
+        {
+          "material": "goldCan"
+        },
+        {
+          "material": "seed"
+        }
+      ]
+    ],
+    "unlocks": [
+      "recipe:chilled-edamame"
+    ],
+    "details": {
+      "信件奖励": "115 星（国际 Wiki）"
+    },
+    "notes": "先达到 15,000 星，再尝试白玫瑰、金水壶与种子。"
+  },
+  "letter:little-foxs-letter": {
+    "en": "Little Fox's Letter",
+    "kind": "letter",
+    "zh": "小狐狸的信",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Little_Fox%27s_Letter"
+    ],
+    "letterType": "系列信件",
+    "series": "小狐狸",
+    "sequence": 1,
+    "conditions": [
+      {
+        "type": "stars",
+        "min": 10000
+      }
+    ],
+    "unlocks": [
+      "guest:little-fox",
+      "letter:little-foxs-diary-2"
+    ],
+    "notes": "国际 Wiki 记载需达到 10,000 星。"
+  },
+  "letter:little-foxs-diary-2": {
+    "en": "Little Fox's Diary 2",
+    "kind": "letter",
+    "zh": "小狐狸的日记2",
+    "aliases": [
+      "小狐狸日记2"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Little_Fox%27s_Diary_2",
+      "https://www.taptap.io/jp/post/320078"
+    ],
+    "letterType": "系列信件",
+    "series": "小狐狸",
+    "sequence": 2,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "guest:little-fox"
+      },
+      {
+        "type": "entry",
+        "id": "letter:little-foxs-letter"
+      }
+    ],
+    "recipes": [
+      [
+        {
+          "material": "sunflower",
+          "level": 4
+        },
+        {
+          "material": "rose",
+          "level": 4
+        },
+        {
+          "material": "clover",
+          "level": 4
+        }
+      ],
+      [
+        {
+          "material": "sunflower",
+          "level": 4
+        },
+        {
+          "material": "rose",
+          "level": 4
+        },
+        {
+          "material": "clover",
+          "level": 2
+        }
+      ]
+    ],
+    "unlocks": [
+      "facility:sadakos-well",
+      "letter:little-foxs-diary-3"
+    ],
+    "notes": "花朵等级来自玩家配方记录，实际结果存在随机性。"
+  },
+  "letter:little-foxs-diary-3": {
+    "en": "Little Fox's Diary 3",
+    "kind": "letter",
+    "zh": "小狐狸的日记3",
+    "aliases": [
+      "小狐狸日记3"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Little_Fox%27s_Diary_3",
+      "https://www.wywyx.com/gonglue/401934.html"
+    ],
+    "letterType": "系列信件",
+    "series": "小狐狸",
+    "sequence": 3,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "letter:little-foxs-diary-2"
+      },
+      {
+        "type": "entry",
+        "id": "letter:little-foxs-letter"
+      }
+    ],
+    "recipes": [
+      [
+        {
+          "material": "whiteRose"
+        },
+        {
+          "material": "copperCan"
+        },
+        {
+          "material": "ironCan"
+        }
+      ],
+      [
+        {
+          "material": "rose"
+        },
+        {
+          "material": "clover",
+          "level": 1
+        },
+        {
+          "material": "sunflower"
+        }
+      ]
+    ]
+  },
+  "letter:permission-to-raise-price-taiyaki": {
+    "en": "Permission To Raise Price: Taiyaki",
+    "kind": "letter",
+    "zh": "鲷鱼烧涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Permission_To_Raise_Price%3A_Taiyaki"
+    ],
+    "letterType": "涨价许可",
+    "related": [
+      "recipe:taiyaki"
+    ]
+  },
+  "recipe:taiyaki": {
+    "en": "Taiyaki",
+    "kind": "recipe",
+    "zh": "鲷鱼烧",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Taiyaki",
+      "https://apps.apple.com/cn/app/id1479366779"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-taiyaki"
+    ],
+    "sale": 100,
+    "raisedSale": 3300,
+    "price": {
+      "amount": 0,
+      "currency": "鱼干"
+    },
+    "conditions": []
+  },
+  "recipe:chilled-edamame": {
+    "zh": "冰毛豆",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://www.taptap.cn/moment/347696753320920133"
+    ],
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "letter:picnic-photo"
+      }
+    ],
+    "notes": "获得野餐的照片后可购买。",
+    "sale": 82000
+  },
+  "recipe:buckwheat-noodles": {
+    "en": "Buckwheat Noodles",
+    "kind": "recipe",
+    "zh": "荞麦面",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Buckwheat_Noodles",
+      "https://animalrestaurant.fandom.com/wiki/Little_Fox"
+    ]
+  },
+  "recipe:strawberry-shaved-ice": {
+    "en": "Strawberry Shaved Ice",
+    "kind": "recipe",
+    "zh": "草莓绵绵冰",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Strawberry_Shaved_Ice",
+      "https://animalrestaurant.fandom.com/wiki/Sadako%27s_Well"
+    ],
+    "sale": 54000,
+    "raisedSale": 80000
+  },
+  "facility:sadakos-well": {
+    "en": "Sadako's Well",
+    "kind": "facility",
+    "zh": "阿贞的井",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Sadako%27s_Well"
+    ],
+    "area": "花园",
+    "facilityType": "许愿池",
+    "series": "Marvelous Midnight",
+    "price": {
+      "amount": 8600000,
+      "currency": "鱼干"
+    },
+    "benefits": {
+      "wishes": 3
+    },
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "letter:little-foxs-diary-2"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-shaved-ice"
+      }
+    ]
+  },
+  "facility:cn-frost-sugar-wallpaper-1131": {
+    "en": "",
+    "kind": "facility",
+    "zh": "霜糖甜梦",
+    "aliases": [
+      "霜糖甜梦壁纸"
+    ],
+    "source": [
+      "https://www.taptap.cn/moment/877239583081759482",
+      "https://img2-tc.tapimg.com/moment/etag/tc_1796202928946_4f5489ef2540bdd4.jpg/_tap_ugc.jpg"
+    ],
+    "edition": "cn",
+    "evidence": "official",
+    "version": "11.31.0",
+    "area": "壁纸",
+    "facilityType": "壁纸",
+    "partial": true,
+    "notes": "官方公告确认上线。具体购买条件与价格待用游戏内商店核实。"
+  },
+  "booth:traditional-popcorn": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://animalrestaurant.fandom.com/wiki/Traditional_Popcorn"
+    ],
+    "conditions": [
+      {
+        "type": "fish",
+        "any": [
+          "树枝"
+        ]
+      }
+    ],
+    "unlocks": [
+      "recipe:pearl-milk-tea"
+    ],
+    "notes": "Wiki 把树枝列为招租材料，符合条件后仍为随机来访。"
+  },
+  "booth:bunnys-back-garden": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://animalrestaurant.fandom.com/wiki/Bunny%27s_Back_Garden"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "stars",
+        "min": 50000
+      },
+      {
+        "type": "fish",
+        "any": [
+          "鲨鱼",
+          "粉色贝壳",
+          "海星"
+        ]
+      }
+    ],
+    "notes": "Wiki 索引归为下午出现，准确时段还需核实。"
+  },
+  "booth:garden-plot": {
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "guest:sloth"
+      },
+      {
+        "type": "fish",
+        "any": [
+          "鲨鱼",
+          "粉色贝壳"
+        ]
+      }
+    ]
+  },
+  "booth:flower-shop": {
+    "partial": true,
+    "conditions": [
+      {
+        "type": "fish",
+        "any": [
+          "蝴蝶鱼",
+          "螃蟹"
+        ]
+      }
+    ]
+  },
+  "costume:rose-garland": {
+    "en": "Rose Garland",
+    "kind": "costume",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Little_Fox#Rose_Garland"
+    ],
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "guest:little-fox"
+      },
+      {
+        "type": "manual",
+        "label": "招待小狐狸 10 次"
+      }
+    ],
+    "details": {
+      "所需招待次数": 10
+    },
+    "related": [
+      "guest:little-fox"
+    ]
+  },
+  "guest:duke-swallow": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:fashionable-zebra": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:wandering-bard": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://www.lcks.com.cn/news/818.html"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ],
+    "zh": "游吟诗人"
+  },
+  "guest:brown-horse": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:mister-gecko": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:tapir": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:prawny": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:moose": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:sheepie": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:leopard": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:upturned-brows-penguin": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:little-koala": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:sleepwalking-little-lion": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:arctic-hare": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:mystifying-crane": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:nozy": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      }
+    ]
+  },
+  "guest:white-bunny": {
+    "zh": "白兔",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:shiba": {
+    "zh": "柴犬",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:white-shiba": {
+    "zh": "白柴犬",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:insta-pup": {
+    "zh": "摄像小狗",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:otter": {
+    "zh": "水獭",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:yorkie-pup": {
+    "zh": "约克夏宝宝",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:field-dog": {
+    "zh": "田园犬",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:shiba-puppy": {
+    "zh": "柴犬小宝",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:hamster": {
+    "zh": "仓鼠",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:scarred-bear": {
+    "zh": "刀疤熊",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:bald-sheep": {
+    "zh": "秃绵羊",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:chocolate-border-collie": {
+    "zh": "巧克力边牧",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:fox": {
+    "zh": "狐狸",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:lynx": {
+    "zh": "猞猁",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:snow-leopard": {
+    "zh": "雪豹",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:manager-bear": {
+    "zh": "熊经理",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "guest:axolotl": {
+    "zh": "六角",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "special:halloween-pumpkin": {
+    "zh": "万圣节老南瓜",
+    "aliases": [
+      "老南瓜"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://www.lcks.com.cn/news/818.html"
+    ]
+  },
+  "recipe:curry-rice": {
+    "zh": "咖喱饭",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://forum.gamer.com.tw/C.php?bsn=37557&snA=167"
+    ]
+  },
+  "recipe:cup-noodles": {
+    "zh": "泡面",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://forum.gamer.com.tw/C.php?bsn=37557&snA=167"
+    ]
+  },
+  "recipe:strawberry-pancake": {
+    "zh": "草莓松饼",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://apps.apple.com/cn/app/id1479366779"
+    ]
+  },
+  "recipe:hot-pot": {
+    "zh": "火锅",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://apps.apple.com/cn/app/id1479366779"
+    ]
+  },
+  "recipe:snail-noodles": {
+    "zh": "螺蛳粉",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://apps.apple.com/cn/app/id1479366779"
+    ]
+  },
+  "recipe:seaweed-rice-ball": {
+    "kind": "recipe",
+    "en": "Seaweed Rice Ball",
+    "zh": "紫菜饭团",
+    "price": {
+      "amount": 0,
+      "currency": "鱼干"
+    },
+    "conditions": [],
+    "details": {
+      "烹饪时间": "3s",
+      "最高收益（Wiki）": 3400
+    },
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
+    ]
+  },
+  "letter:permission-to-raise-price-fried-rice": {
+    "zh": "蛋炒饭涨价许可",
+    "letterType": "涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Permission_To_Raise_Price%3A_Fried_Rice",
+      "https://forum.gamer.com.tw/C.php?bsn=37557&snA=167"
+    ]
+  },
+  "letter:cn-serval-love-notes-1": {
+    "kind": "letter",
+    "en": "",
+    "zh": "薮猫恋爱笔记1",
+    "edition": "cn",
+    "letterType": "系列信件",
+    "series": "薮猫恋爱笔记",
+    "sequence": 1,
+    "partial": true,
+    "recipes": [
+      [
+        {
+          "material": "goldCan"
+        },
+        {
+          "material": "rose"
+        },
+        null
+      ]
+    ],
+    "notes": "国服玩家记录的备选配方，尚未核对全部前置条件。",
+    "source": [
+      "https://www.taptap.cn/moment/702540753045293218"
+    ]
+  },
+  "letter:cn-ragdoll-photo-5": {
+    "kind": "letter",
+    "en": "",
+    "zh": "小布偶的照片5",
+    "edition": "cn",
+    "letterType": "系列信件",
+    "series": "小布偶的照片",
+    "sequence": 5,
+    "partial": true,
+    "notes": "国服玩家记录的 2026 万圣节新增信件，据报需要活动信件和金水壶。具体活动前置仍待核实。",
+    "source": [
+      "https://www.taptap.cn/moment/702540753045293218"
+    ]
+  },
+  "letter:cn-ragdoll-photo-6": {
+    "kind": "letter",
+    "en": "",
+    "zh": "小布偶的照片6",
+    "edition": "cn",
+    "letterType": "系列信件",
+    "series": "小布偶的照片",
+    "sequence": 6,
+    "partial": true,
+    "notes": "国服玩家记录的 2026 万圣节新增信件，据报需要活动信件和金水壶。具体活动前置仍待核实。",
+    "source": [
+      "https://www.taptap.cn/moment/702540753045293218"
+    ]
+  },
+  "letter:cn-ragdoll-photo-7": {
+    "kind": "letter",
+    "en": "",
+    "zh": "小布偶的照片7",
+    "edition": "cn",
+    "letterType": "系列信件",
+    "series": "小布偶的照片",
+    "sequence": 7,
+    "partial": true,
+    "notes": "国服玩家记录的 2026 万圣节新增信件，据报需要活动信件和金水壶。具体活动前置仍待核实。",
+    "source": [
+      "https://www.taptap.cn/moment/702540753045293218"
+    ]
+  }
+}

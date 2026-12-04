@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.cache/
+.npm-cache/
+.uv-cache/
+.official-dec*.jpg
+__pycache__/
+*.pyc
+*.log

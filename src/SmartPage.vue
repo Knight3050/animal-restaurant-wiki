@@ -1,0 +1,137 @@
+<script setup lang="ts">
+import { computed, reactive, ref, watch } from 'vue'
+import { ChevronRight, Compass, Settings2, Sparkles } from 'lucide-vue-next'
+import { priorityScore } from './smart.ts'
+import { groupCombinations, levels, recommend, describe } from './engine.ts'
+import { combinationText, kinds, materials, seasons, title, ingredientText } from './model.ts'
+import type { Entry, Kind, MaterialId, Player, Resources } from './model.ts'
+import { parseResources } from './collection.ts'
+import EntryArt from './EntryArt.vue'
+
+const props = defineProps<{ entries: Entry[]; player: Player }>()
+const emit = defineEmits<{ open: [id: string]; resources: [resources: Resources] }>()
+const index = computed(() => new Map(props.entries.map(x => [x.id, x])))
+const name = (id: string) => index.value.has(id) ? title(index.value.get(id)!) : id
+const kind = ref<Kind>('guest')
+const mode = ref('')
+const priority = ref('')
+const filters = reactive({ clover: false, whiteRose: false, seasonal: false, goldCan: false, ordinary: false })
+const limit = ref(12)
+watch([kind, priority, mode, filters], () => { limit.value = 12 })
+watch(kind, () => { priority.value = '' })
+const editing = ref(false)
+const error = ref('')
+type NumericFields = 'stars' | 'promotion' | 'cod'
+const draft = ref<Omit<Resources, NumericFields> & Record<NumericFields, number | null | ''>>({ ...props.player.resources })
+const fish = ref(props.player.resources.fish?.join('、') ?? '')
+const events = ref(props.player.resources.events?.join('、') ?? '')
+const fishKnown = ref(props.player.resources.fish !== null)
+const flowersKnown = ref(props.player.resources.flowers !== null)
+const eventsKnown = ref(props.player.resources.events !== null)
+const flowers = ref<MaterialId[]>(props.player.resources.flowers ?? [])
+const names = (value: string) => value.split(/[、,，]/).map(item => item.trim()).filter(Boolean)
+const numberOrEmpty = (value: number | null | '') => value === '' ? null : value
+function saveResources() {
+  try {
+    emit('resources', parseResources({
+      ...draft.value, stars: numberOrEmpty(draft.value.stars),
+      promotion: numberOrEmpty(draft.value.promotion), cod: numberOrEmpty(draft.value.cod),
+      fish: fishKnown.value ? names(fish.value) : null, flowers: flowersKnown.value ? flowers.value : null,
+      events: eventsKnown.value ? names(events.value) : null,
+    }))
+    error.value = ''
+    editing.value = false
+  } catch (e) { error.value = (e as Error).message }
+}
+const canUse = (material: MaterialId) => {
+  if (filters.ordinary && materials[material][1] !== 'flower') return false
+  if (filters.seasonal && materials[material][1] === 'seasonal') return false
+  if (material === 'clover' && filters.clover) return false
+  if (material === 'whiteRose' && filters.whiteRose) return false
+  return material !== 'goldCan' || !filters.goldCan
+}
+const letterFilters = computed(() => Object.values(filters).some(Boolean))
+const recommendations = computed(() => recommend(props.entries, props.player, kind.value,
+  kind.value === 'letter' && letterFilters.value ? combo => combo.every(x => !x || canUse(x.material)) : undefined))
+const filtered = computed(() => {
+  const list = recommendations.value.filter(item => !mode.value || item.level === mode.value)
+  if (!priority.value) return list
+  return [...list].sort((a, b) => priorityScore(b, priority.value, index.value, props.player) - priorityScore(a, priority.value, index.value, props.player))
+})
+const combinations = computed(() => groupCombinations(filtered.value.flatMap(item => {
+  const combos = item.entry.recipes ?? []
+  return combos.length ? [{ entry: item.entry, combinations: combos }] : []
+})).slice(0, 6))
+const flowerGroups = computed(() => {
+  const groups = new Map<string, Entry[]>()
+  for (const { entry } of filtered.value) {
+    const flowers = entry.conditions?.find(x => x.type === 'flowers')
+    if (!flowers) continue
+    const key = flowers.items.map(ingredientText).sort().join('、')
+    groups.set(key, [...(groups.get(key) ?? []), entry])
+  }
+  return [...groups].sort((a, b) => b[1].length - a[1].length).slice(0, 6)
+})
+const tabs: Kind[] = ['guest', 'letter', 'recipe', 'booth', 'facility']
+const priorities: Record<string, [string, string][]> = {
+  letter: [['recipe', '解锁菜谱'], ['wishes', '解锁许愿池'], ['guest', '解锁客人'], ['letters', '多飞信件']],
+  facility: [['wishes', '提高许愿次数'], ['cod', '提高鱼干收益'], ['guest', '解锁客人'], ['feature', '解锁游戏功能'], ['series', '完成家具系列'], ['limited', '限时购买']],
+}
+</script>
+
+<template>
+  <section class="page">
+    <div class="page-title"><div class="category-icon"><Compass :size="27" /></div><div><h1>智能推荐</h1><p>查看每个项目的已知条件和可推进的解锁目标。</p></div></div>
+    <section class="panel resources">
+      <div class="section-line"><div><h2>玩家资源</h2><p>{{ player.resources.stars?.toLocaleString() ?? '星级未填写' }}<template v-if="player.resources.stars !== null"> 星</template> · {{ player.resources.season ? player.resources.season + '季' : '季节未填写' }} · {{ player.resources.time || '游戏时间未填写' }}</p></div>
+      <button class="button" @click="editing = !editing"><Settings2 :size="17" /> {{ editing ? '收起' : '编辑资源' }}</button></div>
+      <form v-if="editing" class="resource-form" @submit.prevent="saveResources">
+        <label>星级<input v-model.number="draft.stars" type="number" min="0" placeholder="未知" /></label>
+        <label>宣传等级<input v-model.number="draft.promotion" type="number" min="0" placeholder="未知" /></label>
+        <label>持有鱼干<input v-model.number="draft.cod" type="number" min="0" placeholder="未知" /></label>
+        <label>游戏季节<select v-model="draft.season"><option :value="null">未知</option><option v-for="item in seasons" :key="item">{{ item }}</option></select></label>
+        <label>当前游戏时间<input v-model="draft.time" type="time" /></label>
+        <label>鱼类库存<input v-model="fish" :disabled="!fishKnown" placeholder="如：树枝、鲨鱼" /></label>
+        <label class="check-label"><input v-model="fishKnown" type="checkbox" /> 已核对鱼类库存</label>
+        <label>开放的活动<input v-model="events" :disabled="!eventsKnown" placeholder="以顿号分隔" /></label>
+        <label class="check-label"><input v-model="eventsKnown" type="checkbox" /> 已核对当前活动</label>
+        <label class="check-label"><input v-model="flowersKnown" type="checkbox" /> 已核对花朵库存</label>
+        <div v-if="flowersKnown" class="chips wide"><label v-for="(material, id) in materials" :key="id" class="check-label"><input v-model="flowers" type="checkbox" :value="id" />{{ material[0] }}</label></div>
+        <p v-if="error" class="notice error wide">{{ error }}</p>
+        <div><button class="button primary" type="submit">保存资源</button></div>
+      </form>
+    </section>
+    <div class="tab-line" aria-label="推荐类型"><button v-for="item in tabs" :key="item" :class="{ active: kind === item }" @click="kind = item">{{ kinds[item] }}</button></div>
+    <div class="filter-row recommendation-filters">
+      <select v-model="mode" aria-label="推荐状态"><option value="">全部状态</option><option v-for="(label, id) in levels" :key="id" :value="id">{{ label }}</option></select>
+      <select v-if="priorities[kind]" v-model="priority" aria-label="优先目标"><option value="">综合优先级</option><option v-for="[id, label] in priorities[kind]" :key="id" :value="id">{{ label }}</option></select>
+      <template v-if="kind === 'letter'">
+        <label class="check-label"><input v-model="filters.clover" type="checkbox" /> 不用四叶草</label>
+        <label class="check-label"><input v-model="filters.whiteRose" type="checkbox" /> 不用白玫瑰</label>
+        <label class="check-label"><input v-model="filters.seasonal" type="checkbox" /> 不用季节花</label>
+        <label class="check-label"><input v-model="filters.goldCan" type="checkbox" /> 不用金水壶</label>
+        <label class="check-label"><input v-model="filters.ordinary" type="checkbox" /> 仅普通花</label>
+      </template>
+    </div>
+    <section v-if="kind === 'letter' && combinations.length" class="panel collection-combos"><h2><Sparkles :size="18" /> 共用飞信配方</h2>
+      <div v-for="item in combinations" :key="combinationText(item.combination)" class="combo"><strong>{{ combinationText(item.combination) }}</strong><div class="chips"><button v-for="entry in item.entries" :key="entry.id" class="pill" @click="emit('open', entry.id)">{{ title(entry) }}</button></div></div>
+    </section>
+    <section v-if="kind === 'guest' && flowerGroups.length" class="panel collection-combos"><h2><Sparkles :size="18" /> 花瓶组合</h2>
+      <div v-for="[flowers, entries] in flowerGroups" :key="flowers" class="combo"><strong>{{ flowers }}</strong><div class="chips"><button v-for="entry in entries" :key="entry.id" class="pill" @click="emit('open', entry.id)">{{ title(entry) }}</button></div></div>
+    </section>
+    <div v-if="filtered.length" class="recommend-list">
+      <button v-for="item in filtered.slice(0, limit)" :key="item.entry.id" class="panel recommend-row" @click="emit('open', item.entry.id)">
+        <EntryArt :entry="item.entry" />
+        <span class="recommend-copy"><strong>{{ title(item.entry) }}</strong>
+          <small v-if="item.checks.some(x => x.result !== 'met')">未完成或待确认 · {{ item.checks.filter(x => x.result !== 'met').map(x => describe(x.condition, name)).join('、') }}</small>
+          <small v-else-if="item.level === 'unknown'">获取条件待补</small>
+          <small v-if="item.after.length">可直接解锁 {{ item.direct }} 项 · 推进 {{ item.advances }} 项 · {{ item.after.slice(0, 4).map(x => title(x.entry)).join('、') }}</small>
+          <small v-if="item.entry.price">{{ item.entry.price.amount.toLocaleString() }} {{ item.entry.price.currency }}<template v-if="item.entry.price.currency === '鱼干' && player.resources.cod !== null && item.entry.price.amount > player.resources.cod"> · 鱼干不足</template></small>
+        </span>
+        <span class="pill" :data-level="item.level">{{ levels[item.level] }}</span><ChevronRight :size="16" />
+      </button>
+    </div>
+    <p v-else class="empty panel">没有符合此筛选的待收集项目。</p>
+    <button v-if="filtered.length > limit" class="button load-more" @click="limit += 12">显示更多</button>
+  </section>
+</template>

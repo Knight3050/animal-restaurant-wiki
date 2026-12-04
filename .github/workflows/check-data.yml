@@ -1,0 +1,27 @@
+name: 检查公开 Wiki 数据
+
+on:
+  schedule:
+    - cron: '17 3 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - run: python scripts/catalog.py fetch
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: wiki-candidates
+          path: .cache/wiki-candidates.json
+          if-no-files-found: warn
+          include-hidden-files: true
