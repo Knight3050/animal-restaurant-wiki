@@ -4,6 +4,7 @@ import { analyze, route, recommend } from '../src/engine.ts'
 import { blank, applyImport, previewText, previewJson, record } from '../src/collection.ts'
 import type { Entry } from '../src/model.ts'
 import { exportExcel, readExcel } from '../src/excel.ts'
+import { catalogItems, catalogProgress } from '../src/catalog.ts'
 
 const base = { en: '', source: ['https://example.com/'], reviewed: '2026-12-04' }
 const letter: Entry = { ...base, id: 'letter:test', kind: 'letter', zh: '甲信', conditions: [] }
@@ -90,4 +91,18 @@ test('excluded ingredients cannot make a filtered flight recommendation ready', 
   const [item] = recommend([hedwig], player, 'letter', combo => !combo.some(x => x?.material === 'goldCan'))
   assert.equal(item.level, 'one')
   assert.deepEqual(item.entry.recipes, [[{ material: 'daisy' }, null, null]])
+})
+
+test('Chinese collection progress excludes the English-only reference index', () => {
+  const reference: Entry = { ...guest, id: 'guest:english', zh: undefined, en: 'English-only Guest' }
+  const player = blank()
+  record(player, [letter.id, reference.id], 'owned')
+  const source = [reference, letter, recipe]
+  assert.deepEqual(catalogItems(source, 'localized').map(item => item.id), [letter.id, recipe.id])
+  assert.deepEqual(catalogItems(source, 'english').map(item => item.id), [reference.id])
+  assert.deepEqual(catalogItems(source, 'all').map(item => item.id), [letter.id, recipe.id, reference.id])
+  assert.deepEqual(catalogProgress(catalogItems(source, 'localized'), player), {
+    owned: 1, total: 2, remaining: 1, percent: 50,
+  })
+  assert.equal(player.records[reference.id].status, 'owned')
 })

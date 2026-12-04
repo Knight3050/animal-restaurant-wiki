@@ -90,6 +90,7 @@ kbd { font: 600 .66rem system-ui; border: 1px solid var(--line); border-radius: 
 .total-copy > span, .summary-goals span { color: var(--muted); font-size: .82rem; font-weight: 650; }
 .total-copy strong { font-size: 1.42rem; line-height: 1.3; }
 .total-copy small { font-size: .88rem; font-weight: 500; }
+.coverage-note { display: flex; flex-wrap: wrap; gap: 3px 10px; align-items: center; color: var(--muted); font-size: .84rem; margin-top: 10px; }
 .total-track > div { display: flex; justify-content: space-between; color: var(--muted); font-size: .79rem; margin-bottom: 5px; }
 .total-track strong { color: var(--green); }
 progress { display: block; width: 100%; height: 7px; appearance: none; border: 0; border-radius: 20px; overflow: hidden; background: var(--green-soft); color: var(--green); }

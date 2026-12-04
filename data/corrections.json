@@ -85,7 +85,9 @@
   },
   "guest:old-gene": {
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Old_Gene"
+      "https://animalrestaurant.fandom.com/wiki/Old_Gene",
+      "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
+      "https://www.taptap.cn/moment/280465708511398650"
     ],
     "partial": true,
     "conditions": [
@@ -97,7 +99,8 @@
         "type": "entry",
         "id": "recipe:strawberry-shaved-ice"
       }
-    ]
+    ],
+    "zh": "老金"
   },
   "letter:picnic-photo": {
     "zh": "野餐的照片",
@@ -381,7 +384,8 @@
   "booth:traditional-popcorn": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
-      "https://animalrestaurant.fandom.com/wiki/Traditional_Popcorn"
+      "https://animalrestaurant.fandom.com/wiki/Traditional_Popcorn",
+      "https://www.taptap.cn/moment/754853328562685233"
     ],
     "conditions": [
       {
@@ -394,7 +398,8 @@
     "unlocks": [
       "recipe:pearl-milk-tea"
     ],
-    "notes": "Wiki 把树枝列为招租材料，符合条件后仍为随机来访。"
+    "notes": "Wiki 把树枝列为招租材料，符合条件后仍为随机来访。",
+    "zh": "古老爆米花"
   },
   "booth:bunnys-back-garden": {
     "source": [
@@ -933,6 +938,351 @@
     "notes": "国服玩家记录的 2026 万圣节新增信件，据报需要活动信件和金水壶。具体活动前置仍待核实。",
     "source": [
       "https://www.taptap.cn/moment/702540753045293218"
+    ]
+  },
+  "booth:stray-wild-panda": {
+    "zh": "野生流浪熊猫",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://www.taptap.cn/moment/754853328562685233"
+    ]
+  },
+  "booth:tailor-liu": {
+    "zh": "小刘裁缝",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://www.taptap.cn/moment/754853328562685233"
+    ]
+  },
+  "booth:ice-cream-stall": {
+    "zh": "冰激凌小店",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://www.taptap.cn/moment/754853328562685233"
+    ]
+  },
+  "booth:wholegrain-pancake": {
+    "zh": "吃不胖杂粮煎饼",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://www.taptap.cn/moment/754853328562685233"
+    ]
+  },
+  "booth:ice-cream-truck": {
+    "zh": "房车冰激凌",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://www.233leyuan.com/post-detail/1976611113784867103"
+    ]
+  },
+  "booth:fresh-glutinous-rice-cake": {
+    "zh": "热糍粑",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://www.233leyuan.com/post-detail/1976611113784867103"
+    ]
+  },
+  "booth:honeydew-shaved-ice": {
+    "zh": "蜜瓜刨冰",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://www.233leyuan.com/post-detail/1976611113784867103"
+    ]
+  },
+  "booth:fried-quail-eggs": {
+    "zh": "炸鹌鹑蛋",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers#Booth_Owners",
+      "https://www.233leyuan.com/post-detail/1976611113784867103"
+    ]
+  },
+  "guest:mooey": {
+    "zh": "阿哞",
+    "source": [
+      "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
+      "https://www.taptap.cn/moment/280465708511398650"
+    ]
+  },
+  "guest:mr-bharal": {
+    "zh": "岩羊老师",
+    "source": [
+      "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
+      "https://www.taptap.cn/moment/280465708511398650"
+    ]
+  },
+  "booth:laughter-club": {
+    "zh": "欢笑俱乐部",
+    "source": [
+      "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
+      "https://www.taptap.cn/moment/280465708511398650"
+    ]
+  },
+  "booth:colorful-balloons": {
+    "zh": "五彩气球",
+    "source": [
+      "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
+      "https://www.taptap.cn/moment/280465708511398650"
+    ]
+  },
+  "guest:stegosaurus": {
+    "kind": "guest",
+    "en": "Stegosaurus",
+    "partial": true,
+    "zh": "剑龙",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki",
+      "https://www.lcks.com.cn/news/2614.html"
+    ]
+  },
+  "guest:parasaurolophus": {
+    "kind": "guest",
+    "en": "Parasaurolophus",
+    "partial": true,
+    "zh": "副栉龙",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki",
+      "https://www.lcks.com.cn/news/2614.html"
+    ]
+  },
+  "guest:triceratops": {
+    "kind": "guest",
+    "en": "Triceratops",
+    "partial": true,
+    "zh": "三角龙",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki",
+      "https://www.lcks.com.cn/news/2614.html"
+    ]
+  },
+  "recipe:two-colored-macaron": {
+    "kind": "recipe",
+    "en": "Two-colored Macaron",
+    "partial": true,
+    "zh": "双色马卡龙",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki",
+      "https://www.lcks.com.cn/news/2614.html"
+    ]
+  },
+  "recipe:cloud-cake": {
+    "kind": "recipe",
+    "en": "Cloud Cake",
+    "partial": true,
+    "zh": "云朵蛋糕",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki",
+      "https://www.lcks.com.cn/news/2614.html"
+    ]
+  },
+  "booth:crecrepe": {
+    "kind": "booth",
+    "en": "CreCrepe",
+    "partial": true,
+    "zh": "可丽可丽饼",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki",
+      "https://www.lcks.com.cn/news/2614.html"
+    ]
+  },
+  "booth:lucky-string-pull-game": {
+    "kind": "booth",
+    "en": "Lucky String Pull Game",
+    "partial": true,
+    "zh": "幸运拉绳",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki",
+      "https://www.lcks.com.cn/news/2614.html"
+    ]
+  },
+  "letter:permission-to-raise-price-adzuki-bean-dumpling": {
+    "zh": "红豆粽子涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-americano": {
+    "zh": "美式咖啡涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-buttered-toast": {
+    "zh": "黄油面包涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-coconut-cassia-wine": {
+    "zh": "椰子桂花酿涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-cup-noodles": {
+    "zh": "泡面涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-cupcake": {
+    "zh": "杯子蛋糕涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-curry-rice": {
+    "zh": "咖喱饭涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-fried-shrimp-sushi": {
+    "zh": "炸虾寿司涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-mango-surprise": {
+    "zh": "杨枝甘露涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-mushroom-pasta": {
+    "zh": "蘑菇意面涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-orange-juice": {
+    "zh": "橙汁涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-porridge-jam": {
+    "zh": "稀饭腐乳涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-purple-sweet-potato-bun": {
+    "zh": "紫薯包涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-rice-pudding": {
+    "zh": "红豆双皮奶涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-seaweed-rice-balls": {
+    "zh": "紫菜饭团涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-spaghetti": {
+    "zh": "番茄意面涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-steamed-clams": {
+    "zh": "酒蒸蛤蜊涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-strawberry-pancake": {
+    "zh": "草莓松饼涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "letter:permission-to-raise-price-strawberry-shaved-ice": {
+    "zh": "草莓绵绵冰涨价许可",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "recipe:americano": {
+    "zh": "美式咖啡",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "recipe:fried-shrimp-sushi": {
+    "zh": "炸虾寿司",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "recipe:mango-surprise": {
+    "zh": "杨枝甘露",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "recipe:porridge-jam": {
+    "zh": "稀饭腐乳",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html"
+    ]
+  },
+  "recipe:iced-lemon-tea": {
+    "zh": "冰柠茶",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://www.lcks.com.cn/news/2614.html"
     ]
   }
 }

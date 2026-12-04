@@ -6,6 +6,7 @@ import metadata from '../data/metadata.json'
 import { groups, kinds, seasons, title } from './model.ts'
 import type { Entry, Player, Status } from './model.ts'
 import { blank, previewJson, record, storageKey } from './collection.ts'
+import { catalogItems, catalogProgress } from './catalog.ts'
 import { levels, recommend } from './engine.ts'
 import CatalogPage from './CatalogPage.vue'
 import SmartPage from './SmartPage.vue'
@@ -75,13 +76,14 @@ watch(theme, value => {
 const page = ref<Page>('home')
 const group = ref('')
 const query = ref('')
+const searchRevision = ref(0)
 const searchInput = ref<HTMLInputElement>()
 const searchText = ref('')
 function syncRoute() {
   const [section, filter] = location.hash.slice(1).split('/')
   if (section === page.value && (filter || '') === group.value) return
   page.value = Object.hasOwn(pages, section) ? section as Page : 'home'
-  group.value = (filter === 'goals' || groups.some(x => x.id === filter)) ? filter : ''
+  group.value = (filter === 'goals' || filter === 'english' || groups.some(x => x.id === filter)) ? filter : ''
   if (page.value !== 'catalog') query.value = ''
   detail.value = ''
   window.scrollTo(0, 0)
@@ -90,6 +92,7 @@ async function search() {
   query.value = searchText.value.trim()
   location.hash = 'catalog'
   if (page.value !== 'catalog' || group.value) syncRoute()
+  searchRevision.value++
   await nextTick()
 }
 function hotkey(event: KeyboardEvent) {
@@ -111,18 +114,18 @@ onUnmounted(() => {
 
 const detail = ref('')
 const selected = computed(() => index.get(detail.value))
-const count = (list: Entry[]) => {
-  const owned = list.filter(x => player.value.records[x.id]?.status === 'owned').length
-  return { owned, total: list.length, remaining: list.length - owned, percent: list.length ? Math.round(100 * owned / list.length) : 0 }
-}
-const total = computed(() => count(entries))
+const localized = catalogItems(entries, 'localized')
+const englishIndex = catalogItems(entries, 'english')
+const count = (list: Entry[]) => catalogProgress(list, player.value)
+const total = computed(() => count(localized))
+const englishProgress = computed(() => count(englishIndex))
 const progress = computed(() => groups.map(group => ({
-  ...group, ...count(entries.filter(x => group.kinds.includes(x.kind))),
-  rows: group.kinds.length > 1 ? group.kinds.map(kind => ({ name: kinds[kind], ...count(entries.filter(x => x.kind === kind)) })) : [],
+  ...group, ...count(localized.filter(x => group.kinds.includes(x.kind))),
+  rows: group.kinds.length > 1 ? group.kinds.map(kind => ({ name: kinds[kind], ...count(localized.filter(x => x.kind === kind)) })) : [],
 })))
 const seriesProgress = computed(() => {
   const series = new Map<string, Entry[]>()
-  for (const entry of entries) {
+  for (const entry of localized) {
     if (entry.kind !== 'facility' || !entry.series) continue
     const collected = series.get(entry.series) ?? []
     collected.push(entry)
@@ -134,9 +137,9 @@ const goals = computed(() => entries.filter(entry => player.value.records[entry.
 const recent = computed(() => entries.filter(x => player.value.records[x.id]?.status === 'owned')
   .sort((a, b) => (player.value.records[b.id].obtainedAt ?? player.value.records[b.id].changedAt)
     .localeCompare(player.value.records[a.id].obtainedAt ?? player.value.records[a.id].changedAt)).slice(0, 4))
-const daily = computed(() => recommend(entries, player.value).filter(x => x.level !== 'unknown' && x.level !== 'unavailable').slice(0, 3))
+const daily = computed(() => recommend(entries, player.value).filter(x => x.entry.zh && x.level !== 'unknown' && x.level !== 'unavailable').slice(0, 3))
 const season = computed(() => player.value.resources.season || seasons[Math.floor(((new Date().getMonth() + 10) % 12) / 3)])
-const seasonal = computed(() => entries.filter(x => x.season === season.value && player.value.records[x.id]?.status !== 'owned').slice(0, 4))
+const seasonal = computed(() => localized.filter(x => x.season === season.value && player.value.records[x.id]?.status !== 'owned').slice(0, 4))
 const displayedDate = new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' })
 const art = `${import.meta.env.BASE_URL}night-cafe.webp`
 </script>
@@ -183,20 +186,26 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
         </section>
 
         <section class="section overview">
-          <div class="section-line"><div><h2>收集进度</h2><p>统计范围为当前已录入图鉴。</p></div><a href="#catalog" class="text-link">查看图鉴 <ChevronRight :size="16" /></a></div>
+          <div class="section-line"><div><h2>中文图鉴收集进度</h2><p>进度按已录入中文名的条目计算。国服各分类总数待核验。</p></div><a href="#catalog" class="text-link">查看图鉴 <ChevronRight :size="16" /></a></div>
           <div class="summary panel">
             <div class="total-icon"><Target :size="23" /></div>
-            <div class="total-copy"><span>总体收集</span><strong>{{ total.owned }} <small>/ {{ total.total }}</small></strong></div>
-            <div class="total-track"><div><span>剩余 {{ total.remaining }} 项</span><strong>{{ total.percent }}%</strong></div><progress :max="total.total || 1" :value="total.owned" aria-label="总体收集进度" /></div>
+            <div class="total-copy"><span>中文已获得</span><strong>{{ total.owned }} <small>/ {{ total.total }} 已录入</small></strong></div>
+            <div class="total-track"><div><span>已录入条目中剩余 {{ total.remaining }} 项</span><strong>{{ total.percent }}%</strong></div><progress :max="total.total || 1" :value="total.owned" aria-label="中文图鉴收集进度" /></div>
             <a href="#catalog/goals" class="summary-goals"><span><Target :size="17" /> 收藏目标</span><strong>{{ goals }}</strong></a>
           </div>
+          <p class="coverage-note"><span>另有 {{ englishProgress.total }} 项仅录入英文名称<template v-if="englishProgress.owned">，其中已获得 {{ englishProgress.owned }} 项</template>。</span><a href="#catalog/english" class="text-link">查看英文索引 <ChevronRight :size="15" /></a></p>
           <div class="category-grid">
             <a v-for="(item, i) in progress" :key="item.id" :href="'#catalog/' + item.id" class="category panel" :data-tone="i">
               <div class="category-title"><span class="category-icon"><component :is="icons[i]" :size="22" /></span><ChevronRight :size="17" /></div>
               <strong>{{ item.name }}</strong>
-              <div class="category-total"><span>{{ item.owned }} <span>/ {{ item.total }}</span></span><span>{{ item.percent }}%</span></div>
-              <progress :max="item.total || 1" :value="item.owned" :aria-label="item.name + '收集进度'" />
-              <div class="category-sub"><small>剩余 {{ item.remaining }} 项</small><small v-for="row in item.rows" :key="row.name">{{ row.name }} <b>{{ row.owned }}/{{ row.total }}</b><span> · 余 {{ row.remaining }} · {{ row.percent }}%</span></small></div>
+              <template v-if="item.total">
+                <div class="category-total"><span>{{ item.owned }} <span>/ {{ item.total }}</span></span><span>{{ item.percent }}%</span></div>
+                <progress :max="item.total" :value="item.owned" :aria-label="item.name + '中文收集进度'" />
+              </template>
+              <div class="category-sub">
+                <small>{{ item.total ? '已录入条目中剩余 ' + item.remaining + ' 项' : '中文名称待录入' }}</small>
+                <small v-for="row in item.rows" :key="row.name">{{ row.name }} <template v-if="row.total"><b>{{ row.owned }}/{{ row.total }}</b><span> · 余 {{ row.remaining }} · {{ row.percent }}%</span></template><template v-else>待录入</template></small>
+              </div>
             </a>
           </div>
           <details v-if="seriesProgress.length" class="panel series-panel">
@@ -241,7 +250,7 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
           </section>
         </div>
       </template>
-      <CatalogPage v-else-if="page === 'catalog'" :entries :player :group :query @open="detail = $event" @edit="edit" />
+      <CatalogPage v-else-if="page === 'catalog'" :entries :player :group :query :search-revision="searchRevision" @open="detail = $event" @edit="edit" />
       <SmartPage v-else-if="page === 'smart'" :entries :player @open="detail = $event" @resources="player = { ...player, resources: $event }" />
       <BackupPage v-else :entries :player :index @restore="restore" />
     </main>
