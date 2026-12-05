@@ -71,6 +71,11 @@ export interface Entry {
 }
 export const statuses = { owned: '已获得', unlocked: '已解锁', missing: '未获得', checking: '待确认' } as const
 export type Status = keyof typeof statuses
+export const collectionStatuses = { owned: statuses.owned, missing: statuses.missing } as const
+export type CollectionStatus = keyof typeof collectionStatuses
+export function collectionStatus(status?: Status): CollectionStatus {
+  return status === 'owned' ? 'owned' : 'missing'
+}
 export type RecordEntry = { status: Status; goal: boolean; changedAt: string; obtainedAt?: string }
 export interface Resources {
   stars: number | null

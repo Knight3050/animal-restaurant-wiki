@@ -2,10 +2,10 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { analyze, route, recommend } from '../src/engine.ts'
 import { blank, applyImport, previewText, previewJson, record } from '../src/collection.ts'
-import { title } from '../src/model.ts'
+import { collectionStatus, collectionStatuses, title } from '../src/model.ts'
 import type { Entry } from '../src/model.ts'
 import { exportExcel, readExcel } from '../src/excel.ts'
-import { catalogItems, catalogProgress, catalogTab, catalogTabs, inCatalogTab, inFacilityLocation, letterFamily } from '../src/catalog.ts'
+import { catalogItems, catalogProgress, catalogTab, catalogTabs, inCatalogTab, inFacilityLocation, letterFamily, orderByCatalog } from '../src/catalog.ts'
 import { reviewOwnedList } from '../src/collection.ts'
 
 const base = { en: '', source: ['https://example.com/'], reviewed: '2026-12-04' }
@@ -27,6 +27,25 @@ test('catalog defaults to the first game subcategory and keeps English names off
   assert.deepEqual(letterFamily({ ...letter, series: "Eggy the Handyman's Letter" }), { section: 'staff', name: '打杂的鸡蛋的信件' })
   assert.equal(inFacilityLocation({ ...guest, kind: 'facility', area: '花园' }, '花园'), true)
   assert.equal(title({ ...guest, zh: undefined, en: 'English entry' }), '中文名待核对')
+})
+
+test('catalog follows reviewed game order and keeps unreviewed entries in source order', () => {
+  const ids = ['guest:blueberry-hedgehog', 'guest:unreviewed-z', 'guest:scarred-bear', 'guest:unreviewed-a', 'guest:badger', 'guest:hedgehog']
+  const entries = ids.map(id => ({ ...guest, id }))
+  const ordered = orderByCatalog(entries, 'customers')
+  assert.deepEqual(ordered.map(x => x.id), [
+    'guest:badger', 'guest:scarred-bear', 'guest:hedgehog', 'guest:blueberry-hedgehog', 'guest:unreviewed-z', 'guest:unreviewed-a',
+  ])
+  assert.deepEqual(entries.map(x => x.id), ids)
+  assert.deepEqual(orderByCatalog(entries, 'recipes'), entries)
+})
+
+test('collection controls treat legacy statuses as not owned', () => {
+  assert.deepEqual(Object.values(collectionStatuses), ['已获得', '未获得'])
+  assert.equal(collectionStatus('owned'), 'owned')
+  for (const legacy of ['missing', 'unlocked', 'checking', undefined] as const) {
+    assert.equal(collectionStatus(legacy), 'missing')
+  }
 })
 
 test('unreviewed conditions remain unknown and unmet conditions remain visible', () => {

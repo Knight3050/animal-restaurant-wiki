@@ -2,14 +2,14 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Bookmark, ExternalLink, X } from 'lucide-vue-next'
 import { analyze, describe, levels, route } from './engine.ts'
-import { chineseTitle, combinationText, hasChineseText, kinds, statuses, title } from './model.ts'
+import { chineseTitle, collectionStatus, collectionStatuses, combinationText, hasChineseText, kinds, title } from './model.ts'
 import { nameDisplayState } from './nameEvidence.ts'
-import type { Entry, Player, Status } from './model.ts'
+import type { CollectionStatus, Entry, Player } from './model.ts'
 import EntryArt from './EntryArt.vue'
 import EntryEvidence from './EntryEvidence.vue'
 
 const props = defineProps<{ entry: Entry; player: Player; index: ReadonlyMap<string, Entry> }>()
-const emit = defineEmits<{ close: []; open: [id: string]; edit: [ids: string[], status?: Status, goal?: boolean] }>()
+const emit = defineEmits<{ close: []; open: [id: string]; edit: [ids: string[], status?: CollectionStatus, goal?: boolean] }>()
 const dialog = ref<HTMLDialogElement>()
 const personal = computed(() => props.player.records[props.entry.id])
 const analysis = computed(() => analyze(props.entry, props.player))
@@ -37,8 +37,8 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <p>{{ nameDisplayState(entry) }}</p></div>
       </div>
       <div class="detail-actions">
-        <select :value="personal?.status ?? 'missing'" aria-label="个人收集状态" @change="emit('edit', [entry.id], ($event.target as HTMLSelectElement).value as Status)">
-          <option v-for="(label, value) in statuses" :key="value" :value="value">{{ label }}</option>
+        <select :value="collectionStatus(personal?.status)" aria-label="个人收集状态" @change="emit('edit', [entry.id], ($event.target as HTMLSelectElement).value as CollectionStatus)">
+          <option v-for="(label, value) in collectionStatuses" :key="value" :value="value">{{ label }}</option>
         </select>
         <button class="button" :aria-pressed="Boolean(personal?.goal)" @click="emit('edit', [entry.id], undefined, !personal?.goal)"><Bookmark :size="16" /> {{ personal?.goal ? '已设为目标' : '设为目标' }}</button>
         <span class="pill" :data-level="analysis.level">{{ levels[analysis.level] }}</span>

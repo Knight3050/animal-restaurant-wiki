@@ -1,5 +1,6 @@
 import type { Entry, Kind, Player } from './model.ts'
 import { chineseTitle } from './model.ts'
+import gameOrder from '../data/catalog-order.json' with { type: 'json' }
 
 export type CatalogLanguage = 'localized' | 'english' | 'all'
 
@@ -15,6 +16,17 @@ export function catalogProgress(entries: readonly Entry[], player: Player) {
   const total = entries.length
   const percent = total ? Math.floor(1000 * owned / total) / 10 : 0
   return { owned, total, remaining: total - owned, percent }
+}
+
+const gameOrderRanks = new Map(Object.entries(gameOrder.groups).map(([group, ids]) => [
+  group, new Map(ids.map((id, index) => [id, index])),
+]))
+
+export function orderByCatalog(entries: readonly Entry[], group: string) {
+  const ranks = gameOrderRanks.get(group)
+  if (!ranks) return entries
+  const rank = (entry: Entry) => ranks.get(entry.id) ?? ranks.size
+  return [...entries].sort((a, b) => rank(a) - rank(b))
 }
 type CatalogTab = { id: string; name: string; kind?: Kind; letterType?: Entry['letterType'] }
 

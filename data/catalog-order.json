@@ -1,0 +1,48 @@
+{
+  "source": "微信小程序图鉴截图",
+  "checked": "2026-12-05",
+  "groups": {
+    "customers": [
+      "guest:white-bunny",
+      "guest:brown-bunny",
+      "guest:deer",
+      "guest:mouse",
+      "guest:striped-yellow-jackal",
+      "guest:badger",
+      "special:rich-kid",
+      "guest:spotted-deer",
+      "guest:artist-badger",
+      "guest:scarred-bear",
+      "guest:hedgehog",
+      "special:ad-salesman",
+      "guest:brown-wolf",
+      "guest:striped-jackal",
+      "guest:blueberry-hedgehog"
+    ],
+    "mementos": [
+      "memento:purse",
+      "memento:carrot-cellphone",
+      "memento:deers-cracker",
+      "memento:gold-chain",
+      "costume:deer-antler-cap",
+      "memento:palette",
+      "memento:calculator",
+      "memento:animal-trap",
+      "memento:tiny-socks",
+      "memento:food-storage-box",
+      "costume:artist-hat",
+      "costume:knitted-beanie",
+      "memento:swim-ring",
+      "memento:iron-vest"
+    ],
+    "letters": [
+      "letter:picnic-photo",
+      "letter:chefs-invitation"
+    ],
+    "facilities": [
+      "facility:blue-flower-bed",
+      "facility:red-flower-bed",
+      "facility:rectangle-flower-bed"
+    ]
+  }
+}

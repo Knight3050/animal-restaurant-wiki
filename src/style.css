@@ -145,15 +145,11 @@ summary { cursor: pointer; color: var(--green); font-size: .89rem; font-weight: 
 .catalog-level { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .catalog-level .button { min-height: 34px; padding: 4px 9px; }
 .catalog-theme { grid-column: 1 / -1; font-size: 1.05rem; padding: 6px 0 1px; color: var(--green); }
-.notebook-tabs {
-  position: sticky; bottom: 0; z-index: 2; justify-content: center; width: fit-content; max-width: 100%;
-  margin: 10px auto 0; padding: 7px 10px; padding-bottom: max(7px, env(safe-area-inset-bottom));
-  border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: var(--shadow);
-}
-.notebook-tabs a { justify-content: center; flex: 1 0 auto; padding-inline: 11px; }
 .catalog-coverage { margin: 0 0 12px; }
 .filter-panel { padding: 14px; }
 .filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+.collection-filters { display: inline-flex; gap: 5px; }
+.collection-filters .button { min-height: 38px; padding: 6px 10px; }
 .filter-panel details { margin-top: 10px; }
 .filter-panel details .filter-row { margin-top: 9px; }
 .search-field { min-width: min(100%, 220px); }
