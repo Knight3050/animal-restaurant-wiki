@@ -5,7 +5,6 @@ import { analyze, describe, levels, route } from './engine.ts'
 import { chineseTitle, collectionStatus, collectionStatuses, combinationText, hasChineseText, kinds, title } from './model.ts'
 import { nameDisplayState } from './nameEvidence.ts'
 import type { CollectionStatus, Entry, Player } from './model.ts'
-import EntryArt from './EntryArt.vue'
 import EntryEvidence from './EntryEvidence.vue'
 
 const props = defineProps<{ entry: Entry; player: Player; index: ReadonlyMap<string, Entry> }>()
@@ -32,9 +31,9 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
     <div class="details-content">
       <button class="icon-btn dialog-close" aria-label="关闭详情" autofocus @click="emit('close')"><X :size="20" /></button>
       <div class="detail-head">
-        <EntryArt :entry />
-        <div><span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.area"> · {{ entry.area }}</template></span><h2 id="entry-title">{{ title(entry) }}</h2>
-        <p>{{ nameDisplayState(entry) }}</p></div>
+        <span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.area"> · {{ entry.area }}</template></span>
+        <h2 id="entry-title">{{ title(entry) }}</h2>
+        <p>{{ nameDisplayState(entry) }}</p>
       </div>
       <div class="detail-actions">
         <select :value="collectionStatus(personal?.status)" aria-label="个人收集状态" @change="emit('edit', [entry.id], ($event.target as HTMLSelectElement).value as CollectionStatus)">
@@ -80,7 +79,6 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <p>核对日期 {{ entry.reviewed }} · {{ entry.edition === 'cn' ? '国服' : entry.edition === 'both' ? '国服与国际版' : '国际 Wiki 口径' }}</p>
         <p v-if="entry.sourceReference">{{ entry.sourceReference }}</p>
         <p v-if="entry.limited">有限时获取记录。<template v-if="entry.retired">已标记为绝版。</template></p>
-        <p v-if="entry.image">图像来源 {{ entry.image.credit }}</p><p v-else>游戏图片待补。</p>
         <a v-for="(url, i) in entry.source" :key="url" :href="url" target="_blank" rel="noopener noreferrer">来源 {{ i + 1 }} · {{ hostname(url) }} <ExternalLink :size="13" /></a>
       </section>
     </div>

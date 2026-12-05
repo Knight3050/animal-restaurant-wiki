@@ -6,7 +6,6 @@ import { groupCombinations, levels, recommend, describe } from './engine.ts'
 import { chineseTitle, combinationText, kinds, materials, seasons, title, ingredientText } from './model.ts'
 import type { Entry, Kind, MaterialId, Player, Resources } from './model.ts'
 import { parseResources } from './collection.ts'
-import EntryArt from './EntryArt.vue'
 
 const props = defineProps<{ entries: Entry[]; player: Player }>()
 const emit = defineEmits<{ open: [id: string]; resources: [resources: Resources] }>()
@@ -121,7 +120,6 @@ const priorities: Record<string, [string, string][]> = {
     </section>
     <div v-if="filtered.length" class="recommend-list">
       <button v-for="item in filtered.slice(0, limit)" :key="item.entry.id" class="panel recommend-row" @click="emit('open', item.entry.id)">
-        <EntryArt :entry="item.entry" />
         <span class="recommend-copy"><strong>{{ title(item.entry) }}</strong>
           <small v-if="item.checks.some(x => x.result !== 'met')">未完成或待确认 · {{ item.checks.filter(x => x.result !== 'met').map(x => describe(x.condition, name)).join('、') }}</small>
           <small v-else-if="item.level === 'unknown'">获取条件待补</small>

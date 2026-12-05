@@ -9,7 +9,6 @@ import type { LetterSection } from './catalog.ts'
 import { chineseTitle, collectionStatus, collectionStatuses, groups, hasChineseText, kinds, title } from './model.ts'
 import type { CollectionStatus, Entry, Player } from './model.ts'
 import pending from '../data/version-pending.json'
-import EntryArt from './EntryArt.vue'
 
 const props = defineProps<{ entries: Entry[]; player: Player; group: string; subgroup: string; query: string; searchRevision: number }>()
 const emit = defineEmits<{ open: [id: string]; edit: [ids: string[], status?: CollectionStatus, goal?: boolean]; search: [query: string] }>()
@@ -202,9 +201,8 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
       <template v-for="{ entry, heading, status: entryStatus } in cards" :key="entry.id">
       <h2 v-if="heading" class="catalog-theme">{{ heading }}</h2>
       <article class="entry-card panel" :class="{ 'is-owned': entryStatus === 'owned' }">
-        <div class="card-check"><input type="checkbox" :aria-label="'选择 ' + title(entry)" :checked="selected.has(entry.id)" @change="toggle(entry.id)" /></div>
+        <label class="card-check"><input type="checkbox" :aria-label="'选择 ' + title(entry)" :checked="selected.has(entry.id)" @change="toggle(entry.id)" /></label>
         <button type="button" class="card-open" @click="emit('open', entry.id)">
-          <EntryArt :entry />
           <span class="card-info">
             <span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.area"> · {{ entry.area }}</template></span>
             <strong>{{ title(entry) }}</strong>

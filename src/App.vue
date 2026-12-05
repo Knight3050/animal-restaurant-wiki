@@ -12,7 +12,6 @@ import CatalogPage from './CatalogPage.vue'
 import SmartPage from './SmartPage.vue'
 import BackupPage from './BackupPage.vue'
 import EntryDetails from './EntryDetails.vue'
-import EntryArt from './EntryArt.vue'
 
 const entries = catalog as Entry[]
 const index = new Map(entries.map(entry => [entry.id, entry]))
@@ -225,14 +224,14 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
           <section class="panel home-panel">
             <div class="section-line"><h2><Sparkles :size="19" /> 今日推荐</h2><a href="#smart" class="text-link">全部 <ChevronRight :size="16" /></a></div>
             <button v-for="item in daily" :key="item.entry.id" class="home-row" @click="detail = item.entry.id">
-              <EntryArt :entry="item.entry" /><span><strong>{{ title(item.entry) }}</strong><small>{{ levels[item.level] }}</small></span><ChevronRight :size="16" />
+              <span><strong>{{ title(item.entry) }}</strong><small>{{ levels[item.level] }}</small></span><ChevronRight :size="16" />
             </button>
             <p v-if="!daily.length" class="empty">填写玩家资源后查看解锁建议。</p>
           </section>
           <section class="panel home-panel">
             <div class="section-line"><h2><BookOpen :size="19" /> 最近获得</h2><a href="#catalog" class="text-link">图鉴 <ChevronRight :size="16" /></a></div>
             <button v-for="item in recent" :key="item.id" class="home-row" @click="detail = item.id">
-              <EntryArt :entry="item" /><span><strong>{{ title(item) }}</strong><small>{{ kinds[item.kind] }}</small></span><ChevronRight :size="16" />
+              <span><strong>{{ title(item) }}</strong><small>{{ kinds[item.kind] }}</small></span><ChevronRight :size="16" />
             </button>
             <p v-if="!recent.length" class="empty">在图鉴标记“已获得”后，收集记录会出现在这里。</p>
           </section>
@@ -251,7 +250,7 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
           <section class="panel home-panel">
             <div class="section-line"><h2><Sun :size="19" /> {{ season }}季收集</h2></div>
             <button v-for="item in seasonal" :key="item.id" class="home-row" @click="detail = item.id">
-              <EntryArt :entry="item" /><span><strong>{{ title(item) }}</strong><small>{{ kinds[item.kind] }}</small></span><ChevronRight :size="16" />
+              <span><strong>{{ title(item) }}</strong><small>{{ kinds[item.kind] }}</small></span><ChevronRight :size="16" />
             </button>
             <p v-if="!seasonal.length" class="empty">当前图鉴暂无待收集的{{ season }}季条目。</p>
           </section>
