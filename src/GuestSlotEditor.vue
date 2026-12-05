@@ -6,9 +6,14 @@ import { title } from './model.ts'
 import type { Entry } from './model.ts'
 
 const props = defineProps<{ entries: Entry[] }>()
-const pages = notebook.regularGuestPages
+const notebookRows = notebook.regularGuestPages.flatMap((rows, page) =>
+  rows.map((cells, row) => ({ cells, sourcePage: page + 1, sourceRow: row + 1 })),
+)
+const rowsPerPage = 8
+const pageCount = Math.ceil(notebookRows.length / rowsPerPage)
 const page = ref(1)
-const selected = ref<{ row: number; column: number; id: string | null }>()
+const visibleRows = computed(() => notebookRows.slice((page.value - 1) * rowsPerPage, page.value * rowsPerPage))
+const selected = ref<{ sourcePage: number; sourceRow: number; displayRow: number; column: number; id: string | null }>()
 const name = ref('')
 const message = ref('')
 const output = ref<HTMLTextAreaElement>()
@@ -20,13 +25,9 @@ function label(id: string | null) {
   return entry ? title(entry) : '???'
 }
 
-const pageOptions = computed(() => pages.map((rows, i) => {
-  const anchor = rows.flat().find(id => id !== null)
-  return `第 ${i + 1} 组${anchor ? ' · ' + label(anchor) : ''}`
-}))
-
-function pick(row: number, column: number, id: string | null) {
-  selected.value = { row, column, id }
+function pick(rowIndex: number, column: number, id: string | null) {
+  const { sourcePage, sourceRow } = visibleRows.value[rowIndex]
+  selected.value = { sourcePage, sourceRow, displayRow: rowIndex + 1, column, id }
   name.value = (id && index.value.get(id)?.zhHans) || ''
   message.value = ''
 }
@@ -43,7 +44,7 @@ const draft = computed(() => {
   if (!slot || !value || !/[\p{L}\p{N}]/u.test(value) || Array.from(value).length > 32) return ''
   const expectedName = (slot.id && index.value.get(slot.id)?.zhHans) || null
   if (value === expectedName) return ''
-  return JSON.stringify({ page: page.value, row: slot.row, column: slot.column, expectedId: slot.id, expectedName, name: value })
+  return JSON.stringify({ page: slot.sourcePage, row: slot.sourceRow, column: slot.column, expectedId: slot.id, expectedName, name: value })
 })
 
 async function copyDraft() {
@@ -61,24 +62,22 @@ async function copyDraft() {
 <template>
   <details class="panel filter-panel guest-slot-editor">
     <summary>补录格位</summary>
-    <div class="guest-slot-controls">
-      <button class="icon-btn" type="button" aria-label="上一组格位" :disabled="page === 1" @click="page--"><ChevronLeft :size="17" /></button>
-      <select v-model="page" aria-label="选择截图组">
-        <option v-for="(option, i) in pageOptions" :key="i" :value="i + 1">{{ option }}</option>
-      </select>
-      <button class="icon-btn" type="button" aria-label="下一组格位" :disabled="page === pages.length" @click="page++"><ChevronRight :size="17" /></button>
-    </div>
-    <div class="guest-slot-grid" role="group" aria-label="截图格位">
-      <template v-for="(row, y) in pages[page - 1]" :key="y">
-        <button v-for="(id, x) in row" :key="x" class="button guest-slot" type="button"
+    <div class="guest-slot-grid" role="group" aria-label="补录格位">
+      <template v-for="(row, y) in visibleRows" :key="y">
+        <button v-for="(id, x) in row.cells" :key="x" class="button guest-slot" type="button"
           :aria-label="`第 ${y + 1} 行第 ${x + 1} 格 ${label(id)}`"
-          :aria-pressed="selected?.row === y + 1 && selected?.column === x + 1"
-          @click="pick(y + 1, x + 1, id)">{{ label(id) }}</button>
+          :aria-pressed="selected?.displayRow === y + 1 && selected?.column === x + 1"
+          @click="pick(y, x + 1, id)">{{ label(id) }}</button>
       </template>
+    </div>
+    <div v-if="pageCount > 1" class="guest-slot-controls" role="group" aria-label="补录格位翻页">
+      <button class="icon-btn" type="button" aria-label="补录上一页" :disabled="page === 1" @click="page--"><ChevronLeft :size="17" /></button>
+      <span aria-live="polite">第 {{ page }} / {{ pageCount }} 页</span>
+      <button class="icon-btn" type="button" aria-label="补录下一页" :disabled="page === pageCount" @click="page++"><ChevronRight :size="17" /></button>
     </div>
 
     <div v-if="selected" class="guest-slot-form">
-      <label>第 {{ page }} 组 · 第 {{ selected.row }} 行第 {{ selected.column }} 格
+      <label>第 {{ page }} 页 · 第 {{ selected.displayRow }} 行第 {{ selected.column }} 格
         <input v-model="name" type="text" aria-label="游戏原名" placeholder="输入游戏里的名字" maxlength="32" />
       </label>
       <template v-if="draft">
