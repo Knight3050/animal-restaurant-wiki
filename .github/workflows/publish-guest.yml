@@ -1,0 +1,51 @@
+name: 发布顾客图鉴补录
+
+on:
+  workflow_dispatch:
+    inputs:
+      change:
+        description: 补录数据（从顾客图鉴复制）
+        required: true
+        type: string
+
+concurrency:
+  group: guest-maintenance
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v5
+        env:
+          GIT_DEFAULT_HASH: sha256
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: 应用维护者核对的格位
+        run: python -m scripts.update_guest
+        env:
+          GUEST_CHANGE: ${{ inputs.change }}
+      - run: python scripts/catalog.py update
+      - run: python scripts/catalog.py validate
+      - run: python -m unittest discover -s tests
+      - name: 保存图鉴补录
+        run: |
+          git add -- data/catalog-order.json data/corrections.json data/name-evidence.json data/catalog.json data/name-mappings.json
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publish reviewed guest notebook slot'
+          git push origin HEAD:main
+      - name: 刷新公开站点
+        run: gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}

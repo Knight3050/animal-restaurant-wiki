@@ -9,6 +9,7 @@ import type { LetterSection } from './catalog.ts'
 import { chineseTitle, collectionStatus, collectionStatuses, groups, hasChineseText, kinds, title } from './model.ts'
 import type { CollectionStatus, Entry, Player } from './model.ts'
 import pending from '../data/version-pending.json'
+import GuestSlotEditor from './GuestSlotEditor.vue'
 
 const props = defineProps<{ entries: Entry[]; player: Player; group: string; subgroup: string; query: string; searchRevision: number }>()
 const emit = defineEmits<{ open: [id: string]; edit: [ids: string[], status?: CollectionStatus, goal?: boolean]; search: [query: string] }>()
@@ -151,6 +152,7 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
       </div>
     </template>
     <p v-if="gameTotal" class="coverage-note catalog-coverage">微信小程序{{ activeGroup?.name }}图鉴 {{ gameTotal }} 项 · 本站{{ activeGroup?.name }}已录入 {{ gameGroupCount }} 项中文名</p>
+    <GuestSlotEditor v-if="group === 'customers' && activeTab?.id === 'guest'" :entries />
     <details v-if="group === 'search'" class="panel filter-panel pending-releases">
       <summary>新版本待补充（{{ pending.length }} 批）</summary>
       <ul class="condition-list">
