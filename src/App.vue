@@ -2,10 +2,11 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Archive, ArrowRight, Armchair, BookOpen, CalendarDays, ChefHat, ChevronRight, CircleHelp, Compass, Gift, House, Mail, Moon, PawPrint, Search, Sparkles, Sun, Target } from 'lucide-vue-next'
 import catalog from '../data/catalog.json'
+import defaultCollection from '../data/default-collection.json'
 import metadata from '../data/metadata.json'
 import { chineseTitle, groups, hasChineseText, kinds, seasons, title } from './model.ts'
 import type { Entry, Player, Status } from './model.ts'
-import { blank, previewJson, record, storageKey } from './collection.ts'
+import { blank, loadLocalCollection, record, storageKey } from './collection.ts'
 import { catalogItems, catalogProgress, catalogTab, catalogTabs, inCatalogTab } from './catalog.ts'
 import { levels, recommend } from './engine.ts'
 import CatalogPage from './CatalogPage.vue'
@@ -29,28 +30,27 @@ function announce(message: string) {
   window.clearTimeout(timer)
   timer = window.setTimeout(() => { notify.value = '' }, 2800)
 }
-function loadPlayer() {
-  try {
-    const stored = localStorage.getItem(storageKey)
-    if (stored) {
-      const backup = previewJson(stored, index)
-      return { ...blank(), records: backup.records, ...(backup.resources && { resources: backup.resources }) }
-    }
-  } catch {
-    saveError.value = '无法读取本机记录。原始备份仍保留在浏览器内，保存已暂停。'
-  }
-  return blank()
-}
-const player = ref<Player>(loadPlayer())
-watch(player, value => {
+function savePlayer(value: Player) {
   if (saveError.value.startsWith('无法读取')) return
   try {
-    localStorage.setItem(storageKey, JSON.stringify(value))
+    localStorage.setItem(storageKey, JSON.stringify({ ...value, defaultCollectionRevision: defaultCollection.revision }))
     saveError.value = ''
   } catch {
     saveError.value = '浏览器无法自动保存。请到数据管理导出备份。'
   }
-}, { deep: true, flush: 'sync' })
+}
+function loadPlayer() {
+  try {
+    const { player, initializedDefaults } = loadLocalCollection(localStorage.getItem(storageKey), index, defaultCollection)
+    if (initializedDefaults) savePlayer(player)
+    return player
+  } catch {
+    saveError.value = '无法读取本机记录。原始备份仍保留在浏览器内，保存已暂停。'
+    return blank()
+  }
+}
+const player = ref<Player>(loadPlayer())
+watch(player, savePlayer, { deep: true, flush: 'sync' })
 function edit(ids: string[], status?: Status, goal?: boolean) {
   const updated = { ...player.value, records: { ...player.value.records } }
   record(updated, ids, status, goal)

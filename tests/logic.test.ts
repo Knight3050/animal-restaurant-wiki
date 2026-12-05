@@ -1,7 +1,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { analyze, route, recommend } from '../src/engine.ts'
-import { blank, applyImport, previewText, previewJson, record } from '../src/collection.ts'
+import { blank, applyImport, loadLocalCollection, previewText, previewJson, record } from '../src/collection.ts'
 import { collectionStatus, collectionStatuses, title } from '../src/model.ts'
 import type { Entry } from '../src/model.ts'
 import { exportExcel, readExcel } from '../src/excel.ts'
@@ -46,6 +46,30 @@ test('collection controls treat legacy statuses as not owned', () => {
   for (const legacy of ['missing', 'unlocked', 'checking', undefined] as const) {
     assert.equal(collectionStatus(legacy), 'missing')
   }
+})
+
+test('public defaults seed the browser once and respect earlier collection choices', () => {
+  const defaults = { revision: 1, ownedIds: [guest.id, recipe.id, 'guest:retired'] }
+  const fresh = loadLocalCollection(null, index, defaults)
+  assert.equal(fresh.initializedDefaults, true)
+  assert.equal(fresh.player.records[guest.id].status, 'owned')
+  assert.equal(fresh.player.records[guest.id].obtainedAt, undefined)
+  assert.equal(fresh.player.records['guest:retired'], undefined)
+
+  const existing = blank()
+  record(existing, [guest.id], 'missing', true)
+  record(existing, [letter.id], 'owned')
+  existing.resources.stars = 800
+  const migrated = loadLocalCollection(JSON.stringify(existing), index, defaults)
+  assert.equal(migrated.initializedDefaults, true)
+  assert.deepEqual(migrated.player.records[guest.id], existing.records[guest.id])
+  assert.deepEqual(migrated.player.records[letter.id], existing.records[letter.id])
+  assert.equal(migrated.player.records[recipe.id].status, 'owned')
+  assert.equal(migrated.player.resources.stars, 800)
+
+  const cleared = loadLocalCollection(JSON.stringify({ ...blank(), defaultCollectionRevision: 1 }), index, defaults)
+  assert.equal(cleared.initializedDefaults, false)
+  assert.deepEqual(cleared.player.records, {})
 })
 
 test('unreviewed conditions remain unknown and unmet conditions remain visible', () => {

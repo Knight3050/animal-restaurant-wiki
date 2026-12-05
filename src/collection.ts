@@ -67,7 +67,12 @@ export function parseResources(value: unknown): Resources {
 }
 
 export function previewJson(text: string, index: ReadonlyMap<string, Entry>): ImportPreview {
-  const value: unknown = JSON.parse(text.replace(/^\uFEFF/, ''))
+  return previewCollection(parseCollectionJson(text), index)
+}
+
+const parseCollectionJson = (text: string): unknown => JSON.parse(text.replace(/^\uFEFF/, ''))
+
+function previewCollection(value: unknown, index: ReadonlyMap<string, Entry>): ImportPreview {
   if (isObject(value) && value.format === 'animal-restaurant-personal-collection-by-name') {
     return reviewOwnedList(value, [...index.values()]).preview
   }
@@ -85,6 +90,28 @@ export function previewJson(text: string, index: ReadonlyMap<string, Entry>): Im
   }
   if (value.resources !== undefined) result.resources = parseResources(value.resources)
   return result
+}
+
+export function loadLocalCollection(
+  stored: string | null,
+  index: ReadonlyMap<string, Entry>,
+  defaults: { revision: number; ownedIds: readonly string[] },
+) {
+  const snapshot = stored ? parseCollectionJson(stored) : undefined
+  const backup = stored ? previewCollection(snapshot, index) : undefined
+  const player = blank()
+  player.records = backup?.records ?? player.records
+  player.resources = backup?.resources ?? player.resources
+
+  if (isObject(snapshot) && snapshot.defaultCollectionRevision === defaults.revision) {
+    return { player, initializedDefaults: false }
+  }
+
+  const changedAt = new Date().toISOString()
+  for (const id of defaults.ownedIds) {
+    if (index.has(id) && !owns(player.records, id)) player.records[id] = { status: 'owned', goal: false, changedAt }
+  }
+  return { player, initializedDefaults: true }
 }
 
 export const normalize = (text: string) =>
