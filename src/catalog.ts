@@ -18,7 +18,8 @@ export function catalogProgress(entries: readonly Entry[], player: Player) {
   return { owned, total, remaining: total - owned, percent }
 }
 
-const gameOrderRanks = new Map(Object.entries(gameOrder.groups).map(([group, ids]) => [
+const customers = [...gameOrder.regularGuestPages.flat(2).filter(id => id !== null), ...gameOrder.groups.customers]
+const gameOrderRanks = new Map(Object.entries({ ...gameOrder.groups, customers }).map(([group, ids]) => [
   group, new Map(ids.map((id, index) => [id, index])),
 ]))
 

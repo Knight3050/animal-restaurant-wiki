@@ -78,6 +78,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
       <EntryEvidence :id="entry.id" />
       <section class="detail-section source"><h3>数据来源</h3>
         <p>核对日期 {{ entry.reviewed }} · {{ entry.edition === 'cn' ? '国服' : entry.edition === 'both' ? '国服与国际版' : '国际 Wiki 口径' }}</p>
+        <p v-if="entry.sourceReference">{{ entry.sourceReference }}</p>
         <p v-if="entry.limited">有限时获取记录。<template v-if="entry.retired">已标记为绝版。</template></p>
         <p v-if="entry.image">图像来源 {{ entry.image.credit }}</p><p v-else>游戏图片待补。</p>
         <a v-for="(url, i) in entry.source" :key="url" :href="url" target="_blank" rel="noopener noreferrer">来源 {{ i + 1 }} · {{ hostname(url) }} <ExternalLink :size="13" /></a>

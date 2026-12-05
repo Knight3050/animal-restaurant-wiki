@@ -3,21 +3,8 @@
   "checked": "2026-12-05",
   "groups": {
     "customers": [
-      "guest:white-bunny",
-      "guest:brown-bunny",
-      "guest:deer",
-      "guest:mouse",
-      "guest:striped-yellow-jackal",
-      "guest:badger",
       "special:rich-kid",
-      "guest:spotted-deer",
-      "guest:artist-badger",
-      "guest:scarred-bear",
-      "guest:hedgehog",
-      "special:ad-salesman",
-      "guest:brown-wolf",
-      "guest:striped-jackal",
-      "guest:blueberry-hedgehog"
+      "special:ad-salesman"
     ],
     "mementos": [
       "memento:purse",
@@ -44,5 +31,136 @@
       "facility:red-flower-bed",
       "facility:rectangle-flower-bed"
     ]
-  }
+  },
+  "regularGuestPages": [
+    [
+      ["guest:white-bunny", "guest:brown-bunny", "guest:deer"],
+      ["guest:mouse", "guest:striped-yellow-jackal", "guest:badger"],
+      ["guest:spotted-deer", "guest:artist-badger", "guest:scarred-bear"],
+      ["guest:hedgehog", "guest:brown-wolf", "guest:striped-jackal"]
+    ],
+    [
+      ["guest:blueberry-hedgehog", "guest:sheepie", "guest:yellow-jackal"],
+      ["guest:swan", "guest:wolf", "guest:wounded-bear"],
+      ["guest:granny-wolf", "guest:border-collie", "guest:french-bulldog"],
+      ["guest:bald-sheep", "guest:lop-eared-rabbit", "guest:otter"]
+    ],
+    [
+      ["guest:one-eyed-papillon", "guest:fox", "guest:raccoon"],
+      [null, null, "guest:hamster"],
+      [null, "guest:terrier", "guest:field-dog"],
+      ["guest:shiba", "guest:ostrich", "guest:white-shiba"]
+    ],
+    [
+      ["guest:paper-bagged-ostrich", "guest:berry-hedgehog", "guest:chocolate-lab"],
+      ["guest:chocolate-border-collie", "guest:boar", "guest:black-shiba"],
+      ["guest:black-lab", "guest:boston-terrier", "guest:merle-border-collie"],
+      ["guest:pug", "guest:corgi", "guest:speckled-pig"]
+    ],
+    [
+      ["guest:husky", "guest:tri-colored-corgi", "guest:pig"],
+      ["guest:old-collie", "guest:fennec-fox", null],
+      [null, null, null],
+      ["guest:penguin", "guest:white-collar-fox", "guest:lynx"]
+    ],
+    [
+      ["guest:dachshund", "guest:rescue-dog", "guest:sloth"],
+      ["guest:polar-bear", "guest:slim-white-dog", "guest:insta-pup"],
+      ["guest:flamingo", "guest:gnome", "guest:mushroom-sloth"],
+      ["guest:influencer-flamingo", "guest:tiger", "guest:little-black-dog"]
+    ],
+    [
+      ["guest:white-rabbit", "guest:cheshire-cat", "guest:reporter"],
+      ["guest:glamourous-lady", "guest:scotch-collie", "guest:programmers-dog"],
+      [null, "guest:party-puppy", "guest:green-hat-gnome"],
+      ["guest:cici", "guest:lucky-pig", "guest:shiba-puppy"]
+    ],
+    [
+      [null, null, null],
+      [null, "guest:alpaca", null],
+      [null, "guest:little-fox", null],
+      [null, null, null]
+    ],
+    [
+      ["guest:clown", "guest:vampire", "guest:werewolf"],
+      ["guest:ghoul", "guest:mummy", "guest:witch"],
+      [null, null, null],
+      [null, null, null]
+    ],
+    [
+      [null, null, "guest:pangolin-baby"],
+      [null, null, "guest:red-squirrel"],
+      [null, "guest:infernal-emissary", "guest:old-captain"],
+      ["guest:hopping-zombie", "guest:little-dino", "guest:gnome-bean"]
+    ],
+    [
+      [null, null, null],
+      [null, null, null],
+      [null, null, null],
+      ["guest:adventurer-stoat", "guest:beancurd", "guest:rice-cake"]
+    ],
+    [
+      ["guest:moose", null, null],
+      [null, null, null],
+      [null, null, null],
+      [null, null, "guest:cn-pika-shanshan"]
+    ],
+    [
+      [null, null, null],
+      [null, "guest:mr-bharal", "guest:chihuahua"],
+      ["guest:brown-chihuahua", "guest:black-white-chihuahua", null],
+      [null, "guest:frankenpooch", "guest:party-skeleton"]
+    ],
+    [
+      ["guest:invisible-bunny", "guest:little-red-riding-hood", "guest:little-yeti"],
+      ["guest:ghost-soldier", null, null],
+      [null, null, null],
+      ["guest:black-papillon", null, null]
+    ],
+    [
+      [null, null, null],
+      [null, null, null],
+      ["guest:golden-retriever", "guest:little-colt", "guest:white-mouse"],
+      ["guest:fancy-rat", "guest:grandpa-spirit-bear", null]
+    ],
+    [
+      ["guest:dracula", "guest:chainsaw-puppy", "guest:nine-tailed-fox"],
+      ["guest:old-fan", "guest:old-xie", "guest:supernatural-enthusiast"],
+      ["guest:exorcism-descendant", null, null],
+      ["guest:cn-chenghuang", null, null]
+    ],
+    [
+      [null, null, null],
+      [null, null, null],
+      [null, null, null],
+      [null, null, "guest:harpy-eagle-wizard"]
+    ],
+    [
+      ["guest:god-of-wine", "guest:spartan-warrior", "guest:trumpeting-angel"],
+      ["guest:imp", null, null],
+      [null, null, null],
+      [null, null, null]
+    ],
+    [
+      [null, null, null],
+      [null, null, null],
+      ["guest:cn-sensen", "guest:cn-wolf-judge", "guest:cn-anubis"],
+      ["guest:cn-fox-bride", "guest:cn-granny-meng", null]
+    ],
+    [
+      [null, null, null],
+      [null, null, null],
+      [null, null, null],
+      [null, null, null]
+    ],
+    [
+      [null, null, null],
+      [null, null, null],
+      [null, null, null],
+      ["guest:cn-xiuren-visitor", "guest:cn-kelin", "guest:cn-shadow-bride"]
+    ],
+    [
+      ["guest:cn-starlight-godmother", null, null]
+    ]
+  ]
 }

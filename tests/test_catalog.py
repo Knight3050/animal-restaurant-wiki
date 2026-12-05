@@ -9,6 +9,13 @@ def entry(id, **extra):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_in_game_screenshot_can_source_a_guest_without_a_public_url(self):
+        guest = {**entry("guest:cn-test", zh="截图顾客", evidence="in-game"),
+                 "source": [], "sourceReference": "微信小程序「顾客」图鉴截图"}
+        self.assertTrue(validate([guest])["ok"])
+        self.assertFalse(validate([{**guest, "sourceReference": ""}])["ok"])
+        self.assertFalse(validate([{**guest, "evidence": "community"}])["ok"])
+
     def test_wiki_page_rename_retains_the_user_id_and_rewrites_incoming_links(self):
         old = [entry("guest:old", pageId=51)]
         incoming = [entry("guest:new", pageId=51), entry("recipe:x", conditions=[{"type": "entry", "id": "guest:new"}])]

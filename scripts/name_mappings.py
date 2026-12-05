@@ -9,7 +9,7 @@ import re
 NAME_LOCALES = ("zhHans", "zhHant")
 NAME_EVIDENCE = {"game", "official", "guide", "translation"}
 WIKI = "animalrestaurant.fandom.com"
-EDITORIAL_FIELDS = {"id", "kind", "source", "reviewed", "nameStates", "edition", "evidence", "partial"}
+EDITORIAL_FIELDS = {"id", "kind", "source", "sourceReference", "reviewed", "nameStates", "edition", "evidence", "partial"}
 
 
 def _is_url(value):
@@ -99,6 +99,8 @@ def _field_evidence(entry, manual, names):
             raise ValueError(f"{entry['id']}: unknown field evidence path {path}")
 
     row_source = {"status": "row-source", "sources": entry["source"], "checked": entry["reviewed"]}
+    if entry.get("sourceReference"):
+        row_source["reference"] = entry["sourceReference"]
     pending = {"status": "pending", "sources": [], "checked": entry["reviewed"]}
     editorial = {"status": "editorial", "sources": [], "checked": entry["reviewed"]}
     evidence = []

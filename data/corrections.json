@@ -2029,5 +2029,496 @@
     ],
     "reviewed": "2026-12-05",
     "partial": true
+  },
+  "guest:corgi": {
+    "kind": "guest",
+    "en": "Corgi",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:clown": {
+    "kind": "guest",
+    "en": "Clown",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:vampire": {
+    "kind": "guest",
+    "en": "Vampire",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:werewolf": {
+    "kind": "guest",
+    "en": "Werewolf",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:ghoul": {
+    "kind": "guest",
+    "en": "Ghoul",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:mummy": {
+    "kind": "guest",
+    "en": "Mummy",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:witch": {
+    "kind": "guest",
+    "en": "Witch",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:infernal-emissary": {
+    "kind": "guest",
+    "en": "Infernal Emissary",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:old-captain": {
+    "kind": "guest",
+    "en": "Old Captain",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:hopping-zombie": {
+    "kind": "guest",
+    "en": "Hopping Zombie",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:little-dino": {
+    "kind": "guest",
+    "en": "Little Dino",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:gnome-bean": {
+    "kind": "guest",
+    "en": "Gnome Bean",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:cn-pika-shanshan": {
+    "kind": "guest",
+    "en": "",
+    "source": [],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:frankenpooch": {
+    "kind": "guest",
+    "en": "Frankenpooch",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:party-skeleton": {
+    "kind": "guest",
+    "en": "Party Skeleton",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:invisible-bunny": {
+    "kind": "guest",
+    "en": "Invisible Bunny",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:little-red-riding-hood": {
+    "kind": "guest",
+    "en": "Little Red Riding Hood",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:little-yeti": {
+    "kind": "guest",
+    "en": "Little Yeti",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:ghost-soldier": {
+    "kind": "guest",
+    "en": "Ghost Soldier",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:grandpa-spirit-bear": {
+    "kind": "guest",
+    "en": "Grandpa Spirit Bear",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:chainsaw-puppy": {
+    "kind": "guest",
+    "en": "Chainsaw Puppy",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:nine-tailed-fox": {
+    "kind": "guest",
+    "en": "Nine-tailed Fox",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:old-fan": {
+    "kind": "guest",
+    "en": "Old Fan",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:old-xie": {
+    "kind": "guest",
+    "en": "Old Xie",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:supernatural-enthusiast": {
+    "kind": "guest",
+    "en": "Supernatural Enthusiast",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:exorcism-descendant": {
+    "kind": "guest",
+    "en": "Exorcism Descendant",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:cn-chenghuang": {
+    "kind": "guest",
+    "en": "",
+    "source": [],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:god-of-wine": {
+    "kind": "guest",
+    "en": "God of Wine",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:spartan-warrior": {
+    "kind": "guest",
+    "en": "Spartan Warrior",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:trumpeting-angel": {
+    "kind": "guest",
+    "en": "Trumpeting Angel",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:imp": {
+    "kind": "guest",
+    "en": "Imp",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "both",
+    "evidence": "in-game",
+    "partial": true,
+    "limited": true
+  },
+  "guest:cn-sensen": {
+    "kind": "guest",
+    "en": "",
+    "source": [],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:cn-wolf-judge": {
+    "kind": "guest",
+    "en": "",
+    "source": [],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:cn-anubis": {
+    "kind": "guest",
+    "en": "",
+    "source": [],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:cn-fox-bride": {
+    "kind": "guest",
+    "en": "",
+    "source": [],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:cn-granny-meng": {
+    "kind": "guest",
+    "en": "",
+    "source": [],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:cn-xiuren-visitor": {
+    "kind": "guest",
+    "en": "",
+    "source": [
+      "https://www.sina.cn/news/detail/5357599589405232.html"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:cn-kelin": {
+    "kind": "guest",
+    "en": "",
+    "source": [
+      "https://www.sina.cn/news/detail/5357599589405232.html"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:cn-shadow-bride": {
+    "kind": "guest",
+    "en": "",
+    "source": [
+      "https://www.sina.cn/news/detail/5357599589405232.html"
+    ],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
+  },
+  "guest:cn-starlight-godmother": {
+    "kind": "guest",
+    "en": "",
+    "source": [],
+    "sourceReference": "微信小程序「顾客」图鉴截图",
+    "reviewed": "2026-12-05",
+    "edition": "cn",
+    "evidence": "in-game",
+    "partial": true
   }
 }

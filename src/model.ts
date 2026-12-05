@@ -44,6 +44,7 @@ export interface Entry {
   wikiAliases?: string[]
   aliases?: string[]
   source: string[]
+  sourceReference?: string
   reviewed: string
   evidence?: 'community' | 'official' | 'in-game'
   edition?: 'international' | 'cn' | 'both'

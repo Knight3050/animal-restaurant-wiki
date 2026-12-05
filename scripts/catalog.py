@@ -369,8 +369,11 @@ def validate(entries):
         names = [name for name in (entry.get("en"), entry.get("zh"), entry.get("zhHans"), entry.get("zhHant")) if name]
         if not names or not all(isinstance(name, str) for name in names):
             errors.append(f"missing name: {item_id}")
-        sources = entry.get("source", [])
-        if not sources or any(urlparse(url).scheme != "https" or not urlparse(url).netloc for url in sources):
+        sources = entry.get("source")
+        reference = entry.get("sourceReference")
+        has_reference = entry.get("evidence") == "in-game" and isinstance(reference, str) and bool(reference.strip())
+        if (not isinstance(sources, list) or (not sources and not has_reference)
+                or any(not isinstance(url, str) or urlparse(url).scheme != "https" or not urlparse(url).netloc for url in sources)):
             errors.append(f"invalid source: {item_id}")
         try:
             datetime.strptime(entry.get("reviewed", ""), "%Y-%m-%d")
