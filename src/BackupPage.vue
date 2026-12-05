@@ -73,8 +73,8 @@ function restore() {
         <p>备份包含收集状态、收藏目标、获取时间及玩家资源。</p>
         <div class="chips"><button class="button primary" @click="json">下载 JSON</button><button class="button" :disabled="busy" @click="excel">下载 Excel</button></div>
       </section>
-      <section class="panel backup-panel"><h2><FileUp :size="20" /> 载入备份</h2>
-        <p>选择本站导出的 JSON 或 Excel 工作簿，核对预览后导入。</p>
+      <section class="panel backup-panel"><h2><FileUp :size="20" /> 导入收藏</h2>
+        <p>支持个人名称清单 JSON、本站 JSON 备份及 Excel。预览后确认导入。</p>
         <input type="file" accept=".json,.xlsx" aria-label="选择收集备份" :disabled="busy" @change="file" />
       </section>
       <section class="panel backup-panel wide"><h2><ListPlus :size="20" /> 批量文本登记</h2>

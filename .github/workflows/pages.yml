@@ -30,7 +30,7 @@ jobs:
       - run: python -m unittest discover -s tests
       - run: python scripts/catalog.py validate
       - run: python scripts/catalog.py update
-      - run: git diff --exit-code -- data/catalog.json
+      - run: git diff --exit-code -- data/catalog.json data/name-mappings.json
       - run: npm run build
       - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v4

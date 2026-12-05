@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pending:christmas-facilities-1131",
+    "version": "11.31.0",
+    "date": "2026-12-02",
+    "label": "冬日幻想、铃响暖冬和极光童话系列",
+    "fields": ["单件设施原名", "所属场景", "售价与获取条件"],
+    "sources": ["https://www.taptap.cn/moment/877239583081759482"]
+  },
+  {
+    "id": "pending:christmas-outfits-1131",
+    "version": "11.31.0",
+    "date": "2026-12-02",
+    "label": "圣诞员工头饰与宠物装饰",
+    "fields": ["单件装扮原名", "购买渠道"],
+    "sources": ["https://www.taptap.cn/moment/877239583081759482"]
+  },
+  {
+    "id": "pending:halloween-1242",
+    "version": "12.42（好游快爆记录）",
+    "date": "2026-10-20",
+    "label": "万圣节新增客人、摊主及纪念物",
+    "fields": ["逐项游戏原名", "图鉴类别", "活动获取条件"],
+    "sources": ["https://m.3839.com/gamehistorylog/116565.htm"]
+  }
+]

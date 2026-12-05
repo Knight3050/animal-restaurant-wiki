@@ -3,10 +3,10 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Archive, ArrowRight, Armchair, BookOpen, CalendarDays, ChefHat, ChevronRight, CircleHelp, Compass, Gift, House, Mail, Moon, PawPrint, Search, Sparkles, Sun, Target } from 'lucide-vue-next'
 import catalog from '../data/catalog.json'
 import metadata from '../data/metadata.json'
-import { groups, kinds, seasons, title } from './model.ts'
+import { chineseTitle, groups, hasChineseText, kinds, seasons, title } from './model.ts'
 import type { Entry, Player, Status } from './model.ts'
 import { blank, previewJson, record, storageKey } from './collection.ts'
-import { catalogItems, catalogProgress } from './catalog.ts'
+import { catalogItems, catalogProgress, catalogTab, catalogTabs, inCatalogTab } from './catalog.ts'
 import { levels, recommend } from './engine.ts'
 import CatalogPage from './CatalogPage.vue'
 import SmartPage from './SmartPage.vue'
@@ -75,23 +75,31 @@ watch(theme, value => {
 
 const page = ref<Page>('home')
 const group = ref('')
+const subgroup = ref('')
 const query = ref('')
 const searchRevision = ref(0)
 const searchInput = ref<HTMLInputElement>()
 const searchText = ref('')
 function syncRoute() {
-  const [section, filter] = location.hash.slice(1).split('/')
-  if (section === page.value && (filter || '') === group.value) return
-  page.value = Object.hasOwn(pages, section) ? section as Page : 'home'
-  group.value = (filter === 'goals' || filter === 'english' || groups.some(x => x.id === filter)) ? filter : ''
-  if (page.value !== 'catalog') query.value = ''
+  const [section, filter, tab] = location.hash.slice(1).split('/')
+  const nextPage = Object.hasOwn(pages, section) ? section as Page : 'home'
+  const nextGroup = nextPage === 'catalog'
+    ? (filter === 'goals' || filter === 'search' || groups.some(x => x.id === filter) ? filter : 'customers')
+    : ''
+  const nextTab = catalogTab(nextGroup, tab)?.id ?? ''
+  if (nextPage === page.value && nextGroup === group.value && nextTab === subgroup.value) return
+  page.value = nextPage
+  group.value = nextGroup
+  subgroup.value = nextTab
+  if (nextGroup !== 'search') query.value = ''
   detail.value = ''
   window.scrollTo(0, 0)
 }
-async function search() {
-  query.value = searchText.value.trim()
-  location.hash = 'catalog'
-  if (page.value !== 'catalog' || group.value) syncRoute()
+async function search(term = searchText.value) {
+  searchText.value = term
+  query.value = term.trim()
+  location.hash = 'catalog/search'
+  syncRoute()
   searchRevision.value++
   await nextTick()
 }
@@ -115,18 +123,18 @@ onUnmounted(() => {
 const detail = ref('')
 const selected = computed(() => index.get(detail.value))
 const localized = catalogItems(entries, 'localized')
-const englishIndex = catalogItems(entries, 'english')
 const count = (list: Entry[]) => catalogProgress(list, player.value)
 const total = computed(() => count(localized))
-const englishProgress = computed(() => count(englishIndex))
 const progress = computed(() => groups.map(group => ({
   ...group, ...count(localized.filter(x => group.kinds.includes(x.kind))),
-  rows: group.kinds.length > 1 ? group.kinds.map(kind => ({ name: kinds[kind], ...count(localized.filter(x => x.kind === kind)) })) : [],
+  rows: catalogTabs[group.id]?.filter(tab => tab.kind).map(tab => ({
+    name: tab.name, ...count(localized.filter(x => inCatalogTab(x, tab))),
+  })) ?? [],
 })))
 const seriesProgress = computed(() => {
   const series = new Map<string, Entry[]>()
   for (const entry of localized) {
-    if (entry.kind !== 'facility' || !entry.series) continue
+    if (entry.kind !== 'facility' || !entry.series || !hasChineseText(entry.series)) continue
     const collected = series.get(entry.series) ?? []
     collected.push(entry)
     series.set(entry.series, collected)
@@ -137,7 +145,7 @@ const goals = computed(() => entries.filter(entry => player.value.records[entry.
 const recent = computed(() => entries.filter(x => player.value.records[x.id]?.status === 'owned')
   .sort((a, b) => (player.value.records[b.id].obtainedAt ?? player.value.records[b.id].changedAt)
     .localeCompare(player.value.records[a.id].obtainedAt ?? player.value.records[a.id].changedAt)).slice(0, 4))
-const daily = computed(() => recommend(entries, player.value).filter(x => x.entry.zh && x.level !== 'unknown' && x.level !== 'unavailable').slice(0, 3))
+const daily = computed(() => recommend(entries, player.value).filter(x => chineseTitle(x.entry) && x.level !== 'unknown' && x.level !== 'unavailable').slice(0, 3))
 const season = computed(() => player.value.resources.season || seasons[Math.floor(((new Date().getMonth() + 10) % 12) / 3)])
 const seasonal = computed(() => localized.filter(x => x.season === season.value && player.value.records[x.id]?.status !== 'owned').slice(0, 4))
 const displayedDate = new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' })
@@ -158,7 +166,7 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
           </a>
         </nav>
         <div class="header-actions">
-          <form class="global-search" @submit.prevent="search">
+          <form class="global-search" @submit.prevent="search()">
             <button type="submit" aria-label="搜索图鉴"><Search :size="17" /></button>
             <input ref="searchInput" v-model="searchText" type="search" placeholder="搜索图鉴…" aria-label="全局搜索" />
             <kbd>Ctrl K</kbd>
@@ -193,7 +201,6 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
             <div class="total-track"><div><span>已录入条目中剩余 {{ total.remaining }} 项</span><strong>{{ total.percent }}%</strong></div><progress :max="total.total || 1" :value="total.owned" aria-label="中文图鉴收集进度" /></div>
             <a href="#catalog/goals" class="summary-goals"><span><Target :size="17" /> 收藏目标</span><strong>{{ goals }}</strong></a>
           </div>
-          <p class="coverage-note"><span>另有 {{ englishProgress.total }} 项仅录入英文名称<template v-if="englishProgress.owned">，其中已获得 {{ englishProgress.owned }} 项</template>。</span><a href="#catalog/english" class="text-link">查看英文索引 <ChevronRight :size="15" /></a></p>
           <div class="category-grid">
             <a v-for="(item, i) in progress" :key="item.id" :href="'#catalog/' + item.id" class="category panel" :data-tone="i">
               <div class="category-title"><span class="category-icon"><component :is="icons[i]" :size="22" /></span><ChevronRight :size="17" /></div>
@@ -250,7 +257,7 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
           </section>
         </div>
       </template>
-      <CatalogPage v-else-if="page === 'catalog'" :entries :player :group :query :search-revision="searchRevision" @open="detail = $event" @edit="edit" />
+      <CatalogPage v-else-if="page === 'catalog'" :entries :player :group :subgroup :query :search-revision="searchRevision" @open="detail = $event" @edit="edit" @search="search" />
       <SmartPage v-else-if="page === 'smart'" :entries :player @open="detail = $event" @resources="player = { ...player, resources: $event }" />
       <BackupPage v-else :entries :player :index @restore="restore" />
     </main>

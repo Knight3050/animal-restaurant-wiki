@@ -15,6 +15,11 @@ from urllib.parse import quote, urlencode, urlparse
 from urllib.request import Request, urlopen
 from urllib.robotparser import RobotFileParser
 
+if __package__:
+    from .name_mappings import compile_mappings
+else:
+    from name_mappings import compile_mappings
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 BASE = "https://animalrestaurant.fandom.com"
@@ -40,11 +45,15 @@ def load(path, default=None):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def write(path, value, compact_entries=False):
+def write(path, value, compact_entries=False, compact_mappings=False):
     path.parent.mkdir(parents=True, exist_ok=True)
     target = path.with_name(path.name + ".tmp")
     if compact_entries:
         result = "[\n" + ",\n".join("  " + json.dumps(item, ensure_ascii=False) for item in value) + "\n]"
+    elif compact_mappings:
+        rows = [f"    {json.dumps(item_id)}: {json.dumps(receipt, ensure_ascii=False, separators=(',', ':'))}"
+                for item_id, receipt in value["entries"].items()]
+        result = '{\n  "schema": 1,\n  "entries": {\n' + ",\n".join(rows) + "\n  }\n}"
     else:
         result = json.dumps(value, ensure_ascii=False, indent=2)
     target.write_text(result + "\n", encoding="utf-8")
@@ -261,7 +270,12 @@ def fetch(output, limit):
                             continue
                         item = candidate(kind, page["title"], page["title"], date)
                         item["pageId"] = page["pageid"]
-                        entries.setdefault(item["id"], item)
+                        current = entries.setdefault(item["id"], item)
+                        if current["en"] != item["en"] or current.get("pageId", item["pageId"]) != item["pageId"]:
+                            errors.append({"source": wiki(page["title"]), "error": f"Candidate ID collision: {item['id']}"})
+                            continue
+                        current["pageId"] = item["pageId"]
+                        current["source"] = list(dict.fromkeys([*current["source"], *item["source"]]))
                 except (HTTPError, URLError, TimeoutError, OSError, ValueError, KeyError) as error:
                     errors.append({"source": wiki(f"Category:{name}"), "error": str(error)})
                     if isinstance(error, (PermissionError, URLError, TimeoutError)) or getattr(error, "code", 0) in (401, 403, 429, 503):
@@ -277,13 +291,52 @@ def merge_catalog(old, observed, corrections):
     base = {item["id"]: item for item in old}
     merged = dict(base)
     received = set()
+    wiki_ids = {}
+    for item in old:
+        page_id = item.get("pageId")
+        if page_id is not None:
+            if page_id in wiki_ids:
+                raise ValueError(f"duplicate stored Wiki page ID: {page_id}")
+            wiki_ids[page_id] = item["id"]
+    for item_id, correction in corrections.items():
+        page_id = correction.get("pageId")
+        if page_id is None:
+            continue
+        if (type(page_id) is not int or page_id <= 0 or wiki_ids.get(page_id, item_id) != item_id
+                or base.get(item_id, {}).get("pageId") not in (None, page_id)):
+            raise ValueError(f"conflicting Wiki identity correction for {item_id}")
+        wiki_ids[page_id] = item_id
+    redirects = {}
+    for item in observed:
+        page_id = item.get("pageId")
+        target = wiki_ids.get(page_id, item["id"])
+        if target != item["id"] and item["id"] in base:
+            raise ValueError(f"Wiki identity conflicts with existing catalog ID: {item['id']}")
+        if page_id is not None and base.get(target, {}).get("pageId") not in (None, page_id):
+            raise ValueError(f"Wiki page ID changed for {target}")
+        if item["id"] in redirects:
+            raise ValueError(f"duplicate observed ID: {item['id']}")
+        redirects[item["id"]] = target
+
     for entry in observed:
         item = {key: value for key, value in entry.items() if key not in ("candidateImage", "candidateLinks")}
-        item_id = item["id"]
+        item_id = redirects[item["id"]]
         if item_id in received:
-            raise ValueError(f"duplicate observed ID: {item_id}")
+            raise ValueError(f"multiple observations resolve to catalog ID: {item_id}")
         received.add(item_id)
-        merged[item_id] = {**merged.get(item_id, {}), **item}
+        item["id"] = item_id
+        prior = base.get(item_id, {})
+        if item.get("pageId") in wiki_ids and wiki_ids[item["pageId"]] == item_id and prior.get("en") and prior["en"] != item.get("en"):
+            item["wikiAliases"] = list(dict.fromkeys([*prior.get("wikiAliases", []), prior["en"]]))
+        for field in ("related", "unlocks"):
+            if field in item:
+                item[field] = [redirects.get(target, target) for target in item[field]]
+        if "conditions" in item:
+            item["conditions"] = [
+                {**rule, "id": redirects.get(rule["id"], rule["id"])} if rule.get("type") == "entry" else rule
+                for rule in item["conditions"]
+            ]
+        merged[item_id] = {**prior, **item}
     for item_id, correction in corrections.items():
         if "id" in correction and correction["id"] != item_id:
             raise ValueError(f"correction cannot change stable ID: {item_id}")
@@ -308,12 +361,12 @@ def validate(entries):
     errors = []
     kinds = Counter()
     missing_fields = Counter()
-    ids, mementos, graph = set(), set(), {}
+    ids, mementos, page_ids, graph = set(), set(), set(), {}
     for entry in entries:
         item_id, kind = entry.get("id", ""), entry.get("kind")
         if not ID.fullmatch(item_id) or kind not in KINDS:
             errors.append(f"invalid ID/kind: {item_id}")
-        names = [name for name in (entry.get("en"), entry.get("zh")) if name]
+        names = [name for name in (entry.get("en"), entry.get("zh"), entry.get("zhHans"), entry.get("zhHant")) if name]
         if not names or not all(isinstance(name, str) for name in names):
             errors.append(f"missing name: {item_id}")
         sources = entry.get("source", [])
@@ -326,9 +379,18 @@ def validate(entries):
         if item_id in ids:
             errors.append(f"duplicate ID: {item_id}")
         ids.add(item_id)
+        if "pageId" in entry:
+            page_id = entry["pageId"]
+            if type(page_id) is not int or page_id <= 0:
+                errors.append(f"invalid Wiki page ID: {item_id}")
+            elif page_id in page_ids:
+                errors.append(f"duplicate Wiki page ID: {page_id}")
+            else:
+                page_ids.add(page_id)
         kinds[kind] += 1
         for key in ("zh", "en", "image", "version"):
-            if not entry.get(key):
+            has_value = entry.get(key) or (key == "zh" and (entry.get("zhHans") or entry.get("zhHant")))
+            if not has_value:
                 missing_fields[key] += 1
         if "conditions" not in entry or entry.get("partial"):
             missing_fields["conditions"] += 1
@@ -408,6 +470,8 @@ def main():
     update = sub.add_parser("update", help="Merge reviewed observations and manual corrections")
     update.add_argument("--observed", type=Path, default=DATA / "observed.json")
     update.add_argument("--catalog", type=Path, default=DATA / "catalog.json")
+    update.add_argument("--name-evidence", type=Path, default=DATA / "name-evidence.json")
+    update.add_argument("--mappings", type=Path, help="Published name index, defaults to name-mappings.json beside catalog")
     update.add_argument("--report", type=Path, default=ROOT / ".cache" / "data-update.json")
     verify = sub.add_parser("validate", help="Check catalog integrity and print a coverage report")
     verify.add_argument("--catalog", type=Path, default=DATA / "catalog.json")
@@ -416,13 +480,40 @@ def main():
         return fetch(args.out, max(1, args.limit))
     if args.command == "update":
         old = load(args.catalog, [])
+        mapping_path = args.mappings or args.catalog.with_name("name-mappings.json")
+        previous_mappings = load(mapping_path, {}).get("entries", {})
         observations = load(args.observed)
         if not isinstance(observations, list):
             parser.error("update requires a reviewed JSON array, not a raw fetch report")
         merged, changes = merge_catalog(old, observations, load(DATA / "corrections.json"))
+        merged, mappings = compile_mappings(merged, load(args.name_evidence, {}))
+        previous_entries = {entry["id"]: entry for entry in old}
+        for entry in merged:
+            item_id = entry["id"]
+            if item_id not in previous_entries:
+                continue
+            before = previous_entries[item_id]
+            fields = set(changes["changed"].get(item_id, []))
+            for key in ("zhHans", "zhHant", "nameStates"):
+                if before.get(key) != entry.get(key):
+                    fields.add(key)
+                else:
+                    fields.discard(key)
+            if fields:
+                changes["changed"][item_id] = sorted(fields)
+            else:
+                changes["changed"].pop(item_id, None)
+        changes["mappingChanges"] = sorted(
+            item_id for item_id, mapping in mappings["entries"].items() if previous_mappings.get(item_id) != mapping
+        )
         report = validate(merged)
+        report["nameStates"] = {
+            locale: dict(Counter(row["nameStates"][locale] for row in merged)) for locale in ("zhHans", "zhHant")
+        }
+        report["wikiIdentities"] = dict(Counter(row["wiki"]["status"] for row in mappings["entries"].values()))
         write(args.report, {"validation": report, "changes": changes})
         if report["ok"]:
+            write(mapping_path, mappings, compact_mappings=True)
             write(args.catalog, merged, compact_entries=True)
     else:
         report = validate(load(args.catalog))

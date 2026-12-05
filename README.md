@@ -30,11 +30,16 @@ npm run preview
 
 - `data/observed.json` 保存逐项取自公开索引的记录，每项带来源链接。
 - `data/corrections.json` 按稳定 ID 保存审核过的中文映射、依赖、数值或国服新增项。
+- `data/sources.json` 记录五类公开来源的入口及用途。
+- `data/name-evidence.json` 保存人工核对过的简繁名称和逐字段来源。
+- `data/name-mappings.json` 是生成的映射库，包含稳定条目 ID、英文 Wiki 身份、简繁名称及字段证据。
+- `data/version-pending.json` 记录公告中已发现、仍待逐项补录的新版本内容。
 - `data/catalog.json` 是前端实际读取的结构化数据库。
 - `data/metadata.json` 记录可核实的官方版本、活动和数据范围。
 
 ```sh
 python scripts/catalog.py fetch
+python scripts/public_sources.py --out .cache/public-sources.json
 python scripts/catalog.py update
 python scripts/catalog.py validate
 ```
@@ -43,19 +48,39 @@ python scripts/catalog.py validate
 
 `update` 读取旧数据库与审核后的记录，保留旧 ID，最后应用人工校订。它在 `.cache/data-update.json` 输出新增 ID、变更字段、当次未观测条目和完整性报告。删除或改名需要人工确认 ID 对应关系。只改名称时保留旧 ID。新数据通过校验后再原子替换线上 JSON，并通过提交审核纳入官方数据库。
 
-每周三 11:17（北京时间）工作流检查公开 Wiki，并归档候选报告。网络拒绝和结构变化会在报告中留痕。候选报告需审核，工作流不自动改动正式图鉴。
+每周三 11:17（北京时间）工作流检查公开来源，并归档 Wiki 候选和中文来源检查状态。中文来源的逐条候选只在本机生成。网络拒绝和结构变化会在报告中留痕，正式图鉴通过人工审核更新。
+
+### 核对名称和补录版本
+
+英文 Wiki 提供身份和国际版基础资料。奇奇笔记用于核对繁体名称及历史来访条件。TapTap 攻略和玩家反馈用于发现补录线索，官方公告用于核对更新内容。好游快爆提供历史版本线索，各来源的版本号按原页面保留。候选采集遵守站点访问限制，缺失来源时仍可根据其余已审核资料更新。 [英文 Wiki](https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki) · [奇奇笔记](https://kikinote.net/160179) · [TapTap 攻略](https://www.taptap.cn/app/175600/strategy) · [TapTap 论坛](https://www.taptap.cn/app/175600/topic) · [好游快爆历史日志](https://m.3839.com/gamehistorylog/116565.htm)
+
+正式记录保留现有图鉴 ID。取得真实的英文 Wiki `pageId` 后，通过此身份将今后的英文改名对应到同一条记录。索引链接或页面标题先保留为来源线索，页面号在可验证时补录。
+
+- 在 `data/name-evidence.json` 下找到对应 ID，使用 `zhHans`、`zhHant` 分别记录名称。每个名称保存 `value`、`status`、`evidence`、`sources` 和 `checked`。游戏画面或官方明确写明的名称才能标记 `original`。审核未公开的游戏截图时，可以用 `reference` 记录可公开的画面描述，并将 `sources` 留空。社区攻略中的写法和暂译使用 `provisional`。缺少对应名称时，生成结果标记 `unmatched`。
+- 对价格、条件等具体事实，可在同一条记录下的 `fields` 指定字段路径及证据。例如 `price.amount` 可用 `corroborated`、`reported` 或 `pending`，并填写 `sources` 和 `checked`。没有逐字段复核的旧数据保留条目的来源，并显示字段待复核。
+- 在 `data/version-pending.json` 中补充公告记录及待核字段。核对到实际项目后，在 `data/corrections.json` 新增或修订对应稳定 ID，再写入名称证据和逐字段来源。更新脚本最后应用人工校订。
+
+### 核对个人名称清单
+
+个人已拥有项目的名称清单支持在「数据管理」载入并预览，也可以在本机运行下面的命令。匹配使用名称、别名和分类。同名冲突与未匹配项留在报告中，唯一匹配项可在确认后登记到本机。
+
+```sh
+node scripts/audit-collection.ts path/to/personal-collection.json .cache/private-name-review.json
+```
+
+报告放在 Git 忽略的 `.cache/` 目录，原文件和逐条匹配结果属于个人数据。个人清单上的写法可作为后续查证线索，游戏原名由独立证据确认。
 
 ## 数据来源和当前覆盖
 
 - 国际版游戏资料来自 [Animal Restaurant Wiki](https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki)；社区文字和结构化资料按原站标注适用 [CC BY-SA](https://creativecommons.org/licenses/by-sa/3.0/)，逐条保留来源页面，保留其另行标注的权利。本站收录可追溯的事实、数值和条件整理。
 - 国服 11.31.0 确认了冬日幻想、铃响暖冬、极光童话系列及霜糖甜梦壁纸。官方配图给出圣诞设施限购和员工头饰折扣档期，未披露名称的预览项目不会计入总数。 [TapTap 官方更新](https://www.taptap.cn/moment/877239583081759482)
 - 国服官网和 TapTap 官方公告可核实版本及更新内容。截至本轮核查，未找到官方公开维护的国服全图鉴。玩家整理可作为寻找中文名称、活动条目和历史统计的线索。 [国服官网](https://restaurant.dhgames.cn/) · [TapTap 官方公告](https://www.taptap.cn/app/175600/topic?type=official) · [国服信件社区资料](https://www.sina.cn/news/detail/5366661411770539.html)
-- 配方示例会注明社区来源；没有可靠测量或官方数据时，页面不显示数值概率。英文名称保留原文，未核对的中文名称明确提示待补。
+- 配方示例会注明社区来源。缺少官方数据或可靠测量的概率保留为空。玩家界面显示中文名称，英文原文作为匹配和核对资料保存在映射数据库。
 - 首页插画为本站制作。游戏图像及官方公告配图权利归各自权利人。本仓库只保留公告和资料来源链接，图鉴图片需要逐项确认使用许可后补录。
 
-首页进度按已有中文名的已录入条目计算，国服各分类总量待核验。图鉴可以切换到英文索引或全部名称。仅有英文名的条目也可继续登记，已有记录与稳定 ID 保存在原来的本机收藏中。
+首页进度按已有中文名的已录入条目计算。微信小程序截图中，客人总数为 494，纪念物总数为 1073。分类页分别显示小程序总数与本站中文收录数，个人记录继续使用原有稳定 ID。
 
-本站客人类包含普通客人、特殊客人、鱼塘摊主和演出嘉宾，纪念物类包含普通纪念物、装扮和海报。游戏图鉴可能受是否解锁前院等因素影响，例如国际 Wiki 记载部分海报在解锁前院后才会显示。与微信小程序图鉴核对时，应先对应分类范围和显示条件，再逐条匹配名称。 [国际 Wiki 纪念物说明](https://animalrestaurant.fandom.com/wiki/Mementos)
+客人底部分类为顾客、特殊、摊主、嘉宾。纪念物沿用相同布局，分纪念、装扮、海报。信件分独立信件和系列信件，系列信件下可按员工、客人、其他和具体系列浏览。涨价许可归入「其他」下的一个系列。设施按地点提供部位和主题入口。客人、纪念物及信件主要导航以微信小程序截图为依据。 [国际 Wiki 信件分类](https://animalrestaurant.fandom.com/wiki/Letters)
 
 当前环境请求 Fandom 时收到 HTTP 403，基础数据来自已公开索引及单项页面中可核实的字段。国际版的客人和设施统计口径仍需对照国服。大量条目缺少明确解锁条件、中文名称及图片，数值、菜谱涨价、摊位准确招租时段、演出召集条件和新增区域需要继续核对。11.31.0 未公布的逐件名称、获取条件及后续圣诞活动时间需用国服公告和游戏内图鉴补充。
 

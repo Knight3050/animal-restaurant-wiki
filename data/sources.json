@@ -1,0 +1,27 @@
+{
+  "fandom": {
+    "url": "https://animalrestaurant.fandom.com/wiki/Animal_Restaurant_Wiki",
+    "label": "Animal Restaurant Wiki",
+    "role": "国际版公开索引与条目资料"
+  },
+  "kikinote": {
+    "url": "https://kikinote.net/160179",
+    "label": "奇奇筆記",
+    "role": "繁体中文客人名称与解锁条件线索"
+  },
+  "taptap-strategy": {
+    "url": "https://www.taptap.cn/app/175600/strategy",
+    "label": "TapTap 动物餐厅攻略",
+    "role": "国服玩家攻略线索"
+  },
+  "taptap-topic": {
+    "url": "https://www.taptap.cn/app/175600/topic",
+    "label": "TapTap 动物餐厅论坛",
+    "role": "国服官方公告与玩家讨论线索"
+  },
+  "history": {
+    "url": "https://m.3839.com/gamehistorylog/116565.htm",
+    "label": "好游快爆动物餐厅历史日志",
+    "role": "版本号与发布日期线索"
+  }
+}

@@ -2,15 +2,32 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { analyze, route, recommend } from '../src/engine.ts'
 import { blank, applyImport, previewText, previewJson, record } from '../src/collection.ts'
+import { title } from '../src/model.ts'
 import type { Entry } from '../src/model.ts'
 import { exportExcel, readExcel } from '../src/excel.ts'
-import { catalogItems, catalogProgress } from '../src/catalog.ts'
+import { catalogItems, catalogProgress, catalogTab, catalogTabs, inCatalogTab, inFacilityLocation, letterFamily } from '../src/catalog.ts'
+import { reviewOwnedList } from '../src/collection.ts'
 
 const base = { en: '', source: ['https://example.com/'], reviewed: '2026-12-04' }
 const letter: Entry = { ...base, id: 'letter:test', kind: 'letter', zh: '甲信', conditions: [] }
 const recipe: Entry = { ...base, id: 'recipe:test', kind: 'recipe', zh: '乙菜', conditions: [{ type: 'entry', id: letter.id }] }
 const guest: Entry = { ...base, id: 'guest:test', kind: 'guest', zh: '甲客', aliases: ['灰狐狸'], conditions: [{ type: 'entry', id: recipe.id }, { type: 'stars', min: 20 }] }
 const index = new Map([letter, recipe, guest].map(item => [item.id, item]))
+
+test('catalog defaults to the first game subcategory and keeps English names off cards', () => {
+  assert.deepEqual(catalogTabs.customers?.map(item => item.name), ['顾客', '特殊', '摊主', '嘉宾'])
+  assert.deepEqual(catalogTabs.mementos?.map(item => item.name), ['纪念', '装扮', '海报'])
+  assert.deepEqual(catalogTabs.letters?.map(item => item.name), ['独立信件', '系列信件'])
+  const defaultTab = catalogTab('customers', '')!
+  assert.equal(defaultTab.name, '顾客')
+  assert.equal(inCatalogTab(guest, defaultTab), true)
+  assert.equal(inCatalogTab({ ...guest, kind: 'special' }, defaultTab), false)
+  assert.equal(inCatalogTab({ ...letter, letterType: '系列信件' }, catalogTab('letters', 'series')!), true)
+  assert.equal(inCatalogTab({ ...letter, letterType: '涨价许可' }, catalogTab('letters', 'series')!), true)
+  assert.deepEqual(letterFamily({ ...letter, series: "Eggy the Handyman's Letter" }), { section: 'staff', name: '打杂的鸡蛋的信件' })
+  assert.equal(inFacilityLocation({ ...guest, kind: 'facility', area: '花园' }, '花园'), true)
+  assert.equal(title({ ...guest, zh: undefined, en: 'English entry' }), '中文名待核对')
+})
 
 test('unreviewed conditions remain unknown and unmet conditions remain visible', () => {
   assert.equal(analyze({ ...guest, conditions: undefined }, blank()).level, 'unknown')
@@ -105,4 +122,16 @@ test('Chinese collection progress excludes the English-only reference index', ()
     owned: 1, total: 2, remaining: 1, percent: 50,
   })
   assert.equal(player.records[reference.id].status, 'owned')
+})
+
+test('a personal name list matches within its group and leaves collisions for review', () => {
+  const traditional: Entry = { ...guest, zhHant: '甲客繁體' }
+  const collision: Entry = { ...guest, id: 'guest:other', zh: '甲客' }
+  const playerData = { schemaVersion: 1, format: 'animal-restaurant-personal-collection-by-name',
+    scope: 'personal-owned-only', collection: { customers: { ordinary: ['甲客繁體', '甲客', '未收录'] }, letters: { uncategorized: ['甲信'] } } }
+  const { preview, rows } = reviewOwnedList(playerData, [traditional, collision, letter])
+  assert.deepEqual(rows.map(row => row.status), ['matched', 'ambiguous', 'unmatched', 'matched'])
+  assert.deepEqual(Object.keys(preview.records), [guest.id, letter.id])
+  assert.equal(preview.full, false)
+  assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })

@@ -3,55 +3,80 @@ import { computed, ref, watch } from 'vue'
 import { Bookmark, BookOpen, Check, ChevronLeft, ChevronRight, Grid2X2, List, Search } from 'lucide-vue-next'
 import { analyze, levels } from './engine.ts'
 import { matches } from './collection.ts'
-import { catalogItems } from './catalog.ts'
-import type { CatalogLanguage } from './catalog.ts'
-import { groups, kinds, statuses, title } from './model.ts'
-import type { Entry, Kind, Player, Status } from './model.ts'
+import { nameDisplayState, nameState } from './nameEvidence.ts'
+import { catalogTab, catalogTabs, facilityLocations, inCatalogTab, inFacilityLocation, letterFamily, letterSections } from './catalog.ts'
+import type { LetterSection } from './catalog.ts'
+import { chineseTitle, groups, hasChineseText, kinds, statuses, title } from './model.ts'
+import type { Entry, Player, Status } from './model.ts'
 import metadata from '../data/metadata.json'
+import pending from '../data/version-pending.json'
 import EntryArt from './EntryArt.vue'
 
-const props = defineProps<{ entries: Entry[]; player: Player; group: string; query: string; searchRevision: number }>()
-const emit = defineEmits<{ open: [id: string]; edit: [ids: string[], status?: Status, goal?: boolean] }>()
+const props = defineProps<{ entries: Entry[]; player: Player; group: string; subgroup: string; query: string; searchRevision: number }>()
+const emit = defineEmits<{ open: [id: string]; edit: [ids: string[], status?: Status, goal?: boolean]; search: [query: string] }>()
 const query = ref(props.query)
-function defaultLanguage(group: string, search: string): CatalogLanguage {
-  if (search || group === 'goals') return 'all'
-  return group === 'english' ? 'english' : 'localized'
-}
-const language = ref(defaultLanguage(props.group, props.query))
+const nameFilter = ref('')
 const kind = ref('')
 const status = ref('')
 const ready = ref('')
 const limit = ref('')
 const area = ref('')
 const series = ref('')
+const letterSection = ref<LetterSection>('staff')
+const family = ref('')
+const facilityLocation = ref('餐厅')
+const facilityPart = ref('')
 const attribute = ref('')
 const sort = ref('default')
 const currency = ref('')
 const budget = ref<number | ''>('')
-const letterType = ref('')
 const goals = ref(props.group === 'goals')
 const list = ref(false)
 const page = ref(1)
 const selected = ref(new Set<string>())
 const activeGroup = computed(() => groups.find(x => x.id === props.group))
-const scope = computed(() => props.entries.filter(x => !activeGroup.value || activeGroup.value.kinds.includes(x.kind)))
-const localizedCount = computed(() => catalogItems(scope.value, 'localized').length)
-const alternatives = computed(() => Object.entries(kinds).filter(([key]) => !activeGroup.value || activeGroup.value.kinds.includes(key as Kind)))
-const areas = computed(() => [...new Set(scope.value.flatMap(x => x.area ? [x.area] : []))].sort())
-const seriesNames = computed(() => [...new Set(scope.value.flatMap(x => x.series && (!area.value || x.area === area.value) ? [x.series] : []))].sort())
+const tabs = computed(() => catalogTabs[props.group])
+const bottomTabs = computed(() => props.group === 'customers' || props.group === 'mementos')
+const activeTab = computed(() => catalogTab(props.group, props.subgroup))
+const groupEntries = computed(() => props.entries.filter(x => !activeGroup.value || activeGroup.value.kinds.includes(x.kind)))
+const tabEntries = computed(() => {
+  const tab = activeTab.value
+  return tab ? groupEntries.value.filter(entry => inCatalogTab(entry, tab)) : groupEntries.value
+})
+const inSeriesLetters = computed(() => props.group === 'letters' && props.subgroup === 'series')
+const sectionLetters = computed(() => tabEntries.value.filter(item => letterFamily(item).section === letterSection.value))
+const letterCategories = computed(() => [...new Set(sectionLetters.value.map(item => letterFamily(item).name))])
+const selectedFamily = computed(() => letterCategories.value.includes(family.value) ? family.value : letterCategories.value[0])
+const facilityAreas = computed(() => [...new Set([...facilityLocations, ...groupEntries.value.flatMap(entry => entry.area ? [entry.area] : [])])])
+const locationEntries = computed(() => tabEntries.value.filter(entry => inFacilityLocation(entry, facilityLocation.value)))
+const facilityParts = computed(() => [...new Set(locationEntries.value.flatMap(entry => entry.facilityType ? [entry.facilityType] : []))])
+const scope = computed(() => {
+  if (inSeriesLetters.value) return sectionLetters.value.filter(item => letterFamily(item).name === selectedFamily.value)
+  if (props.group === 'facilities') return locationEntries.value.filter(item => !facilityPart.value || item.facilityType === facilityPart.value)
+  return tabEntries.value
+})
+const localizedCount = computed(() => scope.value.filter(chineseTitle).length)
+const gameTotal = computed(() => ({ customers: 494, mementos: 1073 })[props.group as 'customers' | 'mementos'])
+const gameGroupCount = computed(() => groupEntries.value.filter(chineseTitle).length)
+const areas = computed(() => props.group === 'facilities' ? [] : [...new Set(scope.value.flatMap(x => x.area ? [x.area] : []))].sort())
+const seriesNames = computed(() => inSeriesLetters.value ? [] : [...new Set(scope.value.flatMap(x => x.series && hasChineseText(x.series) && (!area.value || x.area === area.value) ? [x.series] : []))].sort())
 const currencies = computed(() => [...new Set(scope.value.flatMap(x => x.price ? [x.price.currency] : []))])
-const results = computed(() => catalogItems(scope.value, language.value).filter(x => {
+const results = computed(() => scope.value.filter(x => {
   const personal = props.player.records[x.id]
+  if (!chineseTitle(x) && !personal?.goal && (!personal || personal.status === 'missing') && !query.value.trim()) return false
   if (query.value && !matches(x, query.value)) return false
   if (kind.value && x.kind !== kind.value) return false
   if (status.value && (personal?.status ?? 'missing') !== status.value) return false
+  if (nameFilter.value === 'original-hans' && nameState(x, 'zhHans') !== 'original') return false
+  if (nameFilter.value === 'original-hant' && nameState(x, 'zhHant') !== 'original') return false
+  if (nameFilter.value === 'provisional' && nameState(x, 'zhHans') !== 'provisional' && nameState(x, 'zhHant') !== 'provisional') return false
+  if (nameFilter.value === 'unmatched' && (nameState(x, 'zhHans') !== 'unmatched' || nameState(x, 'zhHant') !== 'unmatched')) return false
   if (ready.value && analyze(x, props.player).level !== ready.value) return false
   if (limit.value === 'season' && !x.season) return false
   if (limit.value === 'event' && !x.limited) return false
   if (limit.value === 'new' && x.version !== metadata.updates[0].version) return false
   if (area.value && x.area !== area.value) return false
   if (series.value && x.series !== series.value) return false
-  if (letterType.value && x.letterType !== letterType.value) return false
   if (attribute.value && !x.benefits?.[attribute.value as 'wishes' | 'cod' | 'feature']) return false
   if (currency.value && x.price?.currency !== currency.value) return false
   if (typeof budget.value === 'number' && (!x.price || x.price.amount > budget.value)) return false
@@ -67,8 +92,10 @@ const downstreamCounts = computed(() => {
   }
   return counts
 })
+const byTheme = computed(() => props.group === 'facilities' && !facilityPart.value && sort.value === 'default')
+const themeName = (entry: Entry) => entry.series && hasChineseText(entry.series) ? entry.series : '主题待核对'
 const sorted = computed(() => {
-  if (sort.value === 'default') return results.value
+  if (sort.value === 'default') return byTheme.value ? [...results.value].sort((a, b) => themeName(a).localeCompare(themeName(b), 'zh-CN')) : results.value
   return [...results.value].sort((a, b) => {
     if (sort.value === 'price') return (a.price?.currency ?? '～').localeCompare(b.price?.currency ?? '～', 'zh') || (a.price?.amount ?? Infinity) - (b.price?.amount ?? Infinity)
     if (sort.value === 'sale') return highestSale(b) - highestSale(a)
@@ -83,21 +110,27 @@ function highestSale(entry: Entry) {
 const pageSize = 24
 const last = computed(() => Math.max(1, Math.ceil(sorted.value.length / pageSize)))
 const visible = computed(() => sorted.value.slice((page.value - 1) * pageSize, page.value * pageSize))
+const cards = computed(() => visible.value.map((entry, i, entries) => ({
+  entry,
+  heading: byTheme.value && (!i || themeName(entries[i - 1]) !== themeName(entry)) ? themeName(entry) : '',
+})))
 const picked = computed(() => visible.value.filter(x => selected.value.has(x.id)))
-watch(() => props.group, value => {
-  kind.value = ''; area.value = ''; series.value = ''; letterType.value = ''
+watch(letterSection, () => { family.value = '' })
+watch(facilityLocation, () => { facilityPart.value = ''; series.value = '' })
+watch([() => props.group, () => props.subgroup], ([value]) => {
+  kind.value = ''; area.value = ''; series.value = ''
   attribute.value = ''; currency.value = ''; budget.value = ''
   goals.value = value === 'goals'
-  language.value = defaultLanguage(value, value ? '' : props.query)
-  query.value = value ? '' : props.query
+  nameFilter.value = ''
+  query.value = value === 'search' ? props.query : ''
 })
 watch(() => props.searchRevision, () => {
   query.value = props.query
-  language.value = defaultLanguage(props.group, props.query)
+  nameFilter.value = ''
   page.value = 1
   selected.value = new Set()
 })
-watch([language, query, () => props.group, kind, status, ready, limit, area, series, sort, currency, budget, attribute, letterType, goals], () => {
+watch([nameFilter, query, () => props.group, () => props.subgroup, letterSection, family, facilityLocation, facilityPart, kind, status, ready, limit, area, series, sort, currency, budget, attribute, goals], () => {
   page.value = 1
   selected.value = new Set()
 })
@@ -118,18 +151,47 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
 
 <template>
   <section class="page">
-    <div class="page-title"><div class="category-icon"><BookOpen :size="27" /></div><div><h1>{{ activeGroup?.name ?? '图鉴' }}</h1><p>本站已录入 {{ localizedCount }} 项中文名，另有 {{ scope.length - localizedCount }} 项仅有英文名。国服总数待核验。</p></div></div>
-    <p v-if="group === 'customers'" class="coverage-note">本站客人分类包含普通客人、特殊客人、鱼塘摊主和演出嘉宾。</p>
-    <p v-else-if="group === 'mementos'" class="coverage-note">本站纪念物分类包含普通纪念物、装扮和海报。活动及隐藏条目仍在补录。</p>
-    <div class="tab-line" aria-label="图鉴分类">
-      <a href="#catalog" :class="{ active: !activeGroup }">全部分类</a>
-      <a v-for="item in groups" :key="item.id" :class="{ active: group === item.id }" :href="'#catalog/' + item.id">{{ item.name }}</a>
+    <div class="page-title"><div class="category-icon"><BookOpen :size="27" /></div><div><h1>{{ group === 'goals' ? '收藏目标' : group === 'search' ? '搜索图鉴' : '图鉴' }}</h1></div></div>
+    <div class="tab-line catalog-groups" aria-label="图鉴分类">
+      <a v-for="item in groups" :key="item.id" :class="{ active: group === item.id }" :aria-current="group === item.id ? 'page' : undefined" :href="'#catalog/' + item.id">{{ item.name }}</a>
     </div>
+    <div v-if="tabs && !bottomTabs" class="tab-line catalog-subgroups" role="group" :aria-label="(activeGroup?.name ?? '') + '分类'">
+      <a v-for="tab in tabs" :key="tab.id" :class="{ active: activeTab?.id === tab.id }" :aria-current="activeTab?.id === tab.id ? 'page' : undefined" :href="'#catalog/' + group + '/' + tab.id">{{ tab.name }}</a>
+    </div>
+    <template v-if="inSeriesLetters">
+      <div class="tab-line catalog-subgroups" role="group" aria-label="系列信件分类">
+        <button v-for="(label, id) in letterSections" :key="id" type="button" :aria-pressed="letterSection === id" :class="{ active: letterSection === id }" @click="letterSection = id">{{ label }}</button>
+      </div>
+      <div v-if="letterCategories.length" class="catalog-level" role="group" aria-label="信件系列">
+        <button v-for="item in letterCategories" :key="item" type="button" class="button" :aria-pressed="selectedFamily === item" @click="family = item">{{ item }}</button>
+      </div>
+    </template>
+    <template v-if="group === 'facilities'">
+      <div class="tab-line catalog-subgroups location-tabs" role="group" aria-label="设施地点">
+        <button v-for="location in facilityAreas" :key="location" type="button" :aria-pressed="facilityLocation === location" :class="{ active: facilityLocation === location }" @click="facilityLocation = location">{{ location }}</button>
+      </div>
+      <div class="catalog-level" role="group" aria-label="设施部位">
+        <button class="button" type="button" :aria-pressed="!facilityPart" @click="facilityPart = ''">按主题</button>
+        <button v-for="part in facilityParts" :key="part" class="button" type="button" :aria-pressed="facilityPart === part" @click="facilityPart = part">{{ part }}</button>
+      </div>
+    </template>
+    <p v-if="gameTotal" class="coverage-note catalog-coverage">微信小程序{{ activeGroup?.name }}图鉴 {{ gameTotal }} 项 · 本站{{ activeGroup?.name }}已录入 {{ gameGroupCount }} 项中文名</p>
+    <details v-if="group === 'search'" class="panel filter-panel pending-releases">
+      <summary>新版本待补充（{{ pending.length }} 批）</summary>
+      <ul class="condition-list">
+        <li v-for="batch in pending" :key="batch.id">
+          <span>{{ batch.label }} · {{ batch.version }}</span>
+          <small>待核对 {{ batch.fields.join('、') }}</small>
+          <a class="text-link" :href="batch.sources[0]" target="_blank" rel="noopener noreferrer">来源</a>
+        </li>
+      </ul>
+      <a class="text-link" href="https://github.com/Knight3050/animal-restaurant-wiki#核对名称和补录版本" target="_blank" rel="noopener noreferrer">人工补录说明</a>
+    </details>
     <div class="panel filter-panel">
       <div class="filter-row">
-        <label class="search-field"><Search :size="17" /><input v-model="query" type="search" aria-label="按名称筛选" :placeholder="language === 'localized' ? '搜索已有中文名的条目' : '中文名、英文名或别名'" /></label>
-        <select v-model="language" aria-label="名称收录范围"><option value="localized">已有中文名</option><option value="english">仅有英文名</option><option value="all">全部名称</option></select>
-        <select v-model="kind" aria-label="图鉴小类"><option value="">所有小类</option><option v-for="[id, label] in alternatives" :key="id" :value="id">{{ label }}</option></select>
+        <label class="search-field"><Search :size="17" /><input v-model="query" type="search" aria-label="按名称筛选" :placeholder="activeTab ? '搜索' + activeTab.name : '搜索图鉴名称'" /></label>
+        <select v-model="nameFilter" aria-label="名称核验状态"><option value="">全部核验状态</option><option value="original-hans">已确认简体原名</option><option value="original-hant">已确认繁体原名</option><option value="provisional">暂用中文名</option><option value="unmatched">中文名尚未匹配</option></select>
+        <select v-if="!activeGroup" v-model="kind" aria-label="图鉴小类"><option value="">所有小类</option><option v-for="(label, id) in kinds" :key="id" :value="id">{{ label }}</option></select>
         <select v-model="status" aria-label="收集状态"><option value="">所有状态</option><option v-for="(label, id) in statuses" :key="id" :value="id">{{ label }}</option></select>
         <select v-model="ready" aria-label="解锁条件"><option value="">所有解锁条件</option><option v-for="(label, id) in levels" :key="id" :value="id">{{ label }}</option></select>
         <select v-model="limit" aria-label="限定类型"><option value="">所有版本</option><option value="season">季节相关</option><option value="event">限时条目</option><option value="new">最新公告版本新增</option></select>
@@ -141,8 +203,7 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
           <select v-model="sort" aria-label="排序"><option value="default">默认排序</option><option value="name">按名称</option><option value="price">按货币及购买价格</option><option value="sale">按菜谱最高收益</option><option value="guests">按关联客人数量</option></select>
           <select v-if="areas.length" v-model="area" aria-label="设施区域"><option value="">所有区域</option><option v-for="item in areas" :key="item">{{ item }}</option></select>
           <select v-if="seriesNames.length" v-model="series" aria-label="系列"><option value="">所有系列</option><option v-for="item in seriesNames" :key="item">{{ item }}</option></select>
-          <select v-if="!group || group === 'letters'" v-model="letterType" aria-label="信件类型"><option value="">所有信件类型</option><option>独立信件</option><option>系列信件</option><option>涨价许可</option></select>
-          <select v-if="areas.length" v-model="attribute" aria-label="设施属性"><option value="">所有设施属性</option><option value="wishes">许愿次数</option><option value="cod">鱼干收益</option><option value="feature">游戏功能</option></select>
+          <select v-if="group === 'facilities' || areas.length" v-model="attribute" aria-label="设施属性"><option value="">所有设施属性</option><option value="wishes">许愿次数</option><option value="cod">鱼干收益</option><option value="feature">游戏功能</option></select>
           <select v-if="currencies.length" v-model="currency" aria-label="价格货币"><option value="">所有货币</option><option v-for="item in currencies" :key="item">{{ item }}</option></select>
           <input v-if="currencies.length" v-model.number="budget" type="number" min="0" aria-label="最高购买价" placeholder="最高购买价" />
         </div>
@@ -163,15 +224,17 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
       </select>
     </div>
     <div v-if="visible.length" class="entry-grid" :class="{ 'list-mode': list }">
-      <article v-for="entry in visible" :key="entry.id" class="entry-card panel" :class="{ 'is-owned': player.records[entry.id]?.status === 'owned' }">
+      <template v-for="{ entry, heading } in cards" :key="entry.id">
+      <h2 v-if="heading" class="catalog-theme">{{ heading }}</h2>
+      <article class="entry-card panel" :class="{ 'is-owned': player.records[entry.id]?.status === 'owned' }">
         <div class="card-check"><input type="checkbox" :aria-label="'选择 ' + title(entry)" :checked="selected.has(entry.id)" @change="toggle(entry.id)" /></div>
         <button type="button" class="card-open" @click="emit('open', entry.id)">
           <EntryArt :entry />
           <span class="card-info">
             <span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.area"> · {{ entry.area }}</template></span>
             <strong>{{ title(entry) }}</strong>
-            <small>{{ entry.zh ? entry.en : '中文名待补' }}</small>
-            <span class="card-note">{{ entry.notes ?? (entry.conditions?.length ? levels[condition(entry)] : entry.conditions ? '已录入获取条件' : '获取条件待核实') }}</span>
+            <small>{{ nameDisplayState(entry) }}</small>
+            <span class="card-note">{{ entry.notes && hasChineseText(entry.notes) ? entry.notes : (entry.conditions?.length ? levels[condition(entry)] : entry.conditions ? '已录入获取条件' : '获取条件待核实') }}</span>
           </span>
         </button>
         <div class="entry-actions">
@@ -181,21 +244,23 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
           <button class="icon-btn target-button" :aria-label="'收藏目标 ' + title(entry)" :aria-pressed="Boolean(player.records[entry.id]?.goal)" @click="emit('edit', [entry.id], undefined, !player.records[entry.id]?.goal)"><Bookmark :size="17" /></button>
         </div>
       </article>
+      </template>
     </div>
     <div v-else class="empty panel">
-      <template v-if="language === 'localized' && localizedCount === 0">
-        <p>这个分类的中文名称待补充。</p>
-        <button v-if="scope.length" class="link-button" @click="language = 'english'">查看仅有英文名的条目</button>
-      </template>
+      <p v-if="nameFilter === 'unmatched'">此分类有 {{ scope.length - localizedCount }} 项名称待核对。</p>
+      <p v-else-if="!nameFilter && localizedCount === 0 && !query.trim()">这个分类的中文名称待补充。</p>
       <template v-else>
         <p>没有符合条件的图鉴条目。</p>
-        <button v-if="query.trim() && language !== 'all'" class="link-button" @click="language = 'all'">在全部名称中搜索</button>
+        <button v-if="query.trim() && activeGroup" class="link-button" @click="emit('search', query.trim())">搜索整个图鉴</button>
       </template>
     </div>
     <div v-if="last > 1" class="pagination">
       <button class="icon-btn" aria-label="上一页" :disabled="page === 1" @click="page--"><ChevronLeft :size="18" /></button>
       <span>第 {{ page }} / {{ last }} 页</span>
       <button class="icon-btn" aria-label="下一页" :disabled="page === last" @click="page++"><ChevronRight :size="18" /></button>
+    </div>
+    <div v-if="tabs && bottomTabs" class="tab-line catalog-subgroups notebook-tabs" role="group" :aria-label="(activeGroup?.name ?? '') + '分类'">
+      <a v-for="tab in tabs" :key="tab.id" :class="{ active: activeTab?.id === tab.id }" :aria-current="activeTab?.id === tab.id ? 'page' : undefined" :href="'#catalog/' + group + '/' + tab.id">{{ tab.name }}</a>
     </div>
   </section>
 </template>

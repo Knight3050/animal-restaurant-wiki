@@ -1,4 +1,4 @@
-import { ingredientText } from './model.ts'
+import { hasChineseText, ingredientText } from './model.ts'
 import type { Combination, Condition, Entry, Kind, Player } from './model.ts'
 
 export type Level = 'ready' | 'one' | 'multiple' | 'unavailable' | 'unknown'
@@ -11,12 +11,12 @@ export function describe(condition: Condition, name: (id: string) => string = id
     case 'entry': return name(condition.id)
     case 'stars': return `${condition.min.toLocaleString()} 星`
     case 'promotion': return `宣传等级 ≥ ${condition.min}`
-    case 'fish': return condition.any.join(' / ')
+    case 'fish': return condition.any.map(item => hasChineseText(item) ? item : '鱼类待核对').join(' / ')
     case 'flowers': return condition.items.map(ingredientText).join('、')
     case 'season': return condition.any.join(' / ') + '季'
     case 'time': return `${condition.start}–${condition.end}`
-    case 'event': return condition.id
-    case 'manual': return condition.label
+    case 'event': return hasChineseText(condition.id) ? condition.id : '活动名称待核对'
+    case 'manual': return hasChineseText(condition.label) ? condition.label : '条件待核对'
   }
 }
 function check(condition: Condition, player: Player, acquired?: string): Result {

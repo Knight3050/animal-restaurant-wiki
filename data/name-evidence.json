@@ -1,0 +1,3342 @@
+{
+  "booth:american-hot-dog": {
+    "zhHans": {
+      "value": "美式热狗",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "美式熱狗",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:beancurd-dessert": {
+    "zhHans": {
+      "value": "扁担豆花",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "扁擔豆花",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:bowl-pudding": {
+    "zhHans": {
+      "value": "钵仔糕",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "缽仔糕",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:bunnys-back-garden": {
+    "zhHans": {
+      "value": "兔兔后花园",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "兔兔後花園",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:colorful-balloons": {
+    "zhHans": {
+      "value": "五彩气球",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "五彩氣球",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:convenience-buns": {
+    "zhHans": {
+      "value": "便利包子",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "便利包子",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:cut-cake": {
+    "zhHans": {
+      "value": "切糕",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "切糕",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:egg-waffle": {
+    "zhHans": {
+      "value": "QQ鸡蛋仔",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "QQ雞蛋仔",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:floras-ring-toss": {
+    "zhHans": {
+      "value": "花花套圈",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "花花套圈",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:flower-shop": {
+    "zhHans": {
+      "value": "花语小铺",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "花語小舖",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:fried-quail-eggs": {
+    "zhHans": {
+      "value": "炸鹌鹑蛋",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "炸鵪鶉蛋",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:garden-plot": {
+    "zhHans": {
+      "value": "花园驿站",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "花園驛站",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:hedgehogs-breakfast": {
+    "zhHans": {
+      "value": "刺猬早餐",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "刺蝟早餐",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:hillsides-stinkiest": {
+    "zhHans": {
+      "value": "山坡第一臭",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "山坡第一臭",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:ink-calligraphy": {
+    "zhHans": {
+      "value": "墨香书法",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "墨香書法",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:laughter-club": {
+    "zhHans": {
+      "value": "欢笑俱乐部",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "歡笑俱樂部",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:old-joe": {
+    "zhHans": {
+      "value": "翘爷",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "翹爺",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:picnicking-duck": {
+    "zhHans": {
+      "value": "野餐的鸭子",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "野餐的鴨子",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:picnicking-rabbit": {
+    "zhHans": {
+      "value": "野餐的兔子",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "野餐的兔子",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:portrait-drawing-booth": {
+    "zhHans": {
+      "value": "肖像画家",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "肖像畫家",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:prosperity-pineapple": {
+    "zhHans": {
+      "value": "发财菠萝",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "發財波羅",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:rabbits-breakfast": {
+    "zhHans": {
+      "value": "兔子早餐",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "兔子早餐",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:reverie-cotton-candy": {
+    "zhHans": {
+      "value": "梦幻棉花糖",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "夢幻棉花糖",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:romantic-hot-air-balloon": {
+    "zhHans": {
+      "value": "浪漫热气球",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "浪漫熱氣球",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:scavenging-skinny-dog": {
+    "zhHans": {
+      "value": "拾荒的瘦狗",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "拾荒的瘦狗",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:sketch-artist": {
+    "zhHans": {
+      "value": "写生画家",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "寫生畫家",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:slum-cotton-candy": {
+    "zhHans": {
+      "value": "平民窟棉花糖",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "平民窟棉花糖",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:terrible-pancake": {
+    "zhHans": {
+      "value": "不好吃蛋烘糕",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "不好吃蛋烘糕",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "booth:traditional-bowl-pudding": {
+    "zhHans": {
+      "value": "传统钵仔糕",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "傳統缽仔糕",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/161229",
+        "https://animalrestaurant.fandom.com/wiki/Booth_Owners"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "costume:artist-hat": {
+    "zhHans": {
+      "value": "画家帽",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "costume:deer-antler-cap": {
+    "zhHans": {
+      "value": "鹿角帽",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "facility:blue-flower-bed": {
+    "zhHans": {
+      "value": "蓝色花圃",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Garden",
+        "https://kikinote.net/160179"
+      ]
+    },
+    "zhHant": {
+      "value": "藍色花圃",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Garden",
+        "https://kikinote.net/160179"
+      ]
+    },
+    "fields": {
+      "facilityType": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+        ]
+      },
+      "series": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+        ]
+      }
+    }
+  },
+  "facility:chocolate-dream-5": {
+    "zhHans": {
+      "value": "巧克力梦餐桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:christmas-round-table-5": {
+    "zhHans": {
+      "value": "圣诞圆桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:cn-autumn-gleam-wallpaper": {
+    "zhHans": {
+      "value": "秋野拾光",
+      "status": "original",
+      "evidence": "official",
+      "sources": [
+        "https://www.taptap.cn/app/175600/all-info",
+        "https://m.3839.com/gamehistorylog/116565.htm"
+      ],
+      "checked": "2026-12-04"
+    },
+    "fields": {
+      "version": {
+        "status": "reported",
+        "sources": [
+          "https://m.3839.com/gamehistorylog/116565.htm"
+        ],
+        "checked": "2026-12-04"
+      },
+      "facilityType": {
+        "status": "corroborated",
+        "sources": [
+          "https://www.taptap.cn/app/175600/all-info",
+          "https://m.3839.com/gamehistorylog/116565.htm"
+        ],
+        "checked": "2026-12-04"
+      }
+    }
+  },
+  "facility:cn-frost-sugar-wallpaper-1131": {
+    "zhHans": {
+      "value": "霜糖甜梦",
+      "status": "original",
+      "evidence": "official",
+      "checked": "2026-12-04",
+      "sources": [
+        "https://www.taptap.cn/moment/877239583081759482"
+      ]
+    }
+  },
+  "facility:concealing-table-5": {
+    "zhHans": {
+      "value": "藏身餐桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:divination-table-5": {
+    "zhHans": {
+      "value": "占卜桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:gachapon": {
+    "zhHans": {
+      "value": "扭蛋机",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://www.taptap.cn/app/175600/strategy"
+      ]
+    }
+  },
+  "facility:hummingbird-post": {
+    "zhHans": {
+      "value": "蜂鸟信屋",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Garden",
+        "https://kikinote.net/160179"
+      ]
+    },
+    "zhHant": {
+      "value": "蜂鳥信屋",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Garden",
+        "https://kikinote.net/160179"
+      ]
+    },
+    "fields": {
+      "facilityType": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+        ]
+      }
+    }
+  },
+  "facility:jack-o-lantern-5": {
+    "zhHans": {
+      "value": "南瓜灯餐桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:mahjong-table-5": {
+    "zhHans": {
+      "value": "麻将桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:mirrored-table-5": {
+    "zhHans": {
+      "value": "镜面餐桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:poker-rug": {
+    "zhHans": {
+      "value": "扑克牌地毯",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    },
+    "fields": {
+      "facilityType": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+        ]
+      }
+    }
+  },
+  "facility:pumpkin-tip-desk": {
+    "zhHans": {
+      "value": "南瓜小费台",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    },
+    "fields": {
+      "facilityType": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+        ]
+      }
+    }
+  },
+  "facility:rectangle-flower-bed": {
+    "zhHans": {
+      "value": "长方形花圃",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+      ]
+    },
+    "fields": {
+      "facilityType": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+        ]
+      },
+      "series": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+        ]
+      }
+    }
+  },
+  "facility:red-flower-bed": {
+    "zhHans": {
+      "value": "红色花圃",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+      ]
+    },
+    "fields": {
+      "facilityType": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+        ]
+      },
+      "series": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+        ]
+      }
+    }
+  },
+  "facility:sailor-table-5": {
+    "zhHans": {
+      "value": "水手餐桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:small-stump-5": {
+    "zhHans": {
+      "value": "小树桩餐桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    },
+    "fields": {
+      "facilityType": {
+        "status": "reported",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+        ]
+      }
+    }
+  },
+  "facility:strawberry-candy-table-5": {
+    "zhHans": {
+      "value": "草莓糖果餐桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "facility:tulip-table-5": {
+    "zhHans": {
+      "value": "郁金香餐桌",
+      "status": "provisional",
+      "evidence": "translation",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+      ]
+    }
+  },
+  "guest:artist-badger": {
+    "zhHans": {
+      "value": "画家獾",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "畫家獾",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:badger": {
+    "zhHans": {
+      "value": "獾",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "獾",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:bald-sheep": {
+    "zhHant": {
+      "value": "禿綿羊",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:berry-hedgehog": {
+    "zhHant": {
+      "value": "野果子刺蝟",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:black-lab": {
+    "zhHant": {
+      "value": "黑色拉不拉多",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:black-shiba": {
+    "zhHant": {
+      "value": "黑柴犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:blueberry-hedgehog": {
+    "zhHans": {
+      "value": "蓝莓刺猬",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "藍莓刺蝟",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:boar": {
+    "zhHant": {
+      "value": "野豬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:border-collie": {
+    "zhHant": {
+      "value": "邊境牧羊犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:brown-bunny": {
+    "zhHans": {
+      "value": "棕色兔子",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "棕色兔子",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:brown-wolf": {
+    "zhHans": {
+      "value": "棕色狼",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "棕色狼",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:cheshire-cat": {
+    "zhHant": {
+      "value": "柴郡貓",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:chocolate-border-collie": {
+    "zhHant": {
+      "value": "巧克力邊牧",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:chocolate-lab": {
+    "zhHant": {
+      "value": "巧克力拉不拉多",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:dachshund": {
+    "zhHant": {
+      "value": "臘腸犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:deer": {
+    "zhHans": {
+      "value": "鹿",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "鹿",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:fennec-fox": {
+    "zhHant": {
+      "value": "闊耳狐",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:field-dog": {
+    "zhHant": {
+      "value": "田園犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:flamingo": {
+    "zhHant": {
+      "value": "火烈鳥",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:fox": {
+    "zhHant": {
+      "value": "狐狸",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:french-bulldog": {
+    "zhHant": {
+      "value": "法國鬥牛犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:gnome": {
+    "zhHant": {
+      "value": "小精靈",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:granny-wolf": {
+    "zhHant": {
+      "value": "狼外婆",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:hedgehog": {
+    "zhHans": {
+      "value": "刺猬",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "刺蝟",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:husky": {
+    "zhHant": {
+      "value": "哈士奇",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:influencer-flamingo": {
+    "zhHant": {
+      "value": "網紅火烈鳥",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:insta-pup": {
+    "zhHant": {
+      "value": "攝像小狗",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:little-black-dog": {
+    "zhHant": {
+      "value": "小黑狗",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:little-fox": {
+    "fields": {
+      "conditions": {
+        "status": "corroborated",
+        "checked": "2026-12-05",
+        "sources": [
+          "https://kikinote.net/160179",
+          "https://animalrestaurant.fandom.com/wiki/Little_Fox"
+        ]
+      }
+    },
+    "zhHant": {
+      "value": "小狐貍",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:lop-eared-rabbit": {
+    "zhHant": {
+      "value": "垂耳兔",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:lynx": {
+    "zhHant": {
+      "value": "猞猁",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:merle-border-collie": {
+    "zhHant": {
+      "value": "隕石邊牧",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:mouse": {
+    "zhHans": {
+      "value": "老鼠",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "老鼠",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:mushroom-sloth": {
+    "zhHant": {
+      "value": "發霉樹獺",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:old-collie": {
+    "zhHant": {
+      "value": "古老牧羊犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:one-eyed-papillon": {
+    "zhHant": {
+      "value": "獨眼蝴蝶犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:ostrich": {
+    "zhHant": {
+      "value": "鴕鳥",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:otter": {
+    "zhHant": {
+      "value": "水獺",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:paper-bagged-ostrich": {
+    "zhHant": {
+      "value": "紙袋鴕鳥",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:penguin": {
+    "zhHant": {
+      "value": "企鵝",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:pig": {
+    "zhHant": {
+      "value": "豬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:polar-bear": {
+    "zhHant": {
+      "value": "北極熊",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:pug": {
+    "zhHant": {
+      "value": "八哥狗",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:raccoon": {
+    "zhHant": {
+      "value": "浣熊",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:rescue-dog": {
+    "zhHant": {
+      "value": "搜救犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:scarred-bear": {
+    "zhHans": {
+      "value": "刀疤熊",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "刀疤熊",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:shiba": {
+    "zhHant": {
+      "value": "柴犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:slim-white-dog": {
+    "zhHant": {
+      "value": "白瘦狗",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:sloth": {
+    "zhHant": {
+      "value": "樹獺",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:speckled-pig": {
+    "zhHant": {
+      "value": "花豬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:spotted-deer": {
+    "zhHans": {
+      "value": "梅花鹿",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "梅花鹿",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:striped-jackal": {
+    "zhHans": {
+      "value": "条纹豺狼",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    }
+  },
+  "guest:striped-yellow-jackal": {
+    "zhHans": {
+      "value": "斑纹黄豺狼",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "斑紋黃豺狼",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:tiger": {
+    "zhHant": {
+      "value": "老虎",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:tri-colored-corgi": {
+    "zhHant": {
+      "value": "三花柯基",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:white-bunny": {
+    "zhHans": {
+      "value": "白兔",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    },
+    "zhHant": {
+      "value": "白兔",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:white-collar-fox": {
+    "zhHant": {
+      "value": "上班狐狸",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:white-rabbit": {
+    "zhHant": {
+      "value": "白兔先生",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:white-shiba": {
+    "zhHant": {
+      "value": "白柴犬",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:wolf": {
+    "zhHant": {
+      "value": "狼",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:wounded-bear": {
+    "zhHant": {
+      "value": "傷疤熊",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "guest:yellow-jackal": {
+    "zhHant": {
+      "value": "黃豺狼",
+      "status": "provisional",
+      "evidence": "guide",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://kikinote.net/160179"
+      ]
+    }
+  },
+  "letter:2021-calendar": {
+    "zhHans": {
+      "value": "2021年月历",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "2021年月曆",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:2021-staff-retreat": {
+    "zhHans": {
+      "value": "2021员工旅行",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "2021員工旅行",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:2022-calendar": {
+    "zhHans": {
+      "value": "2022年月历",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "2022年月曆",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:3d-christmas-card-3": {
+    "zhHans": {
+      "value": "圣诞立体贺卡3",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "聖誕立體賀卡3",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:3d-christmas-card-4": {
+    "zhHans": {
+      "value": "圣诞立体贺卡4",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "聖誕立體賀卡4",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:3hua-poster": {
+    "zhHans": {
+      "value": "3HUA成团海报",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "3HUA成團海報",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:chefs-invitation": {
+    "zhHans": {
+      "value": "大厨的邀请函",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序信件截图"
+    },
+    "zhHant": {
+      "value": "大廚的邀請函",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-certificate": {
+    "zhHans": {
+      "value": "鸡蛋的奖状",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序信件截图"
+    }
+  },
+  "letter:eggys-diary-1": {
+    "zhHans": {
+      "value": "鸡蛋日记1",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記1",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-10": {
+    "zhHans": {
+      "value": "鸡蛋日记10",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記10",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-11": {
+    "zhHans": {
+      "value": "鸡蛋日记11",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記11",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-12": {
+    "zhHans": {
+      "value": "鸡蛋日记12",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記12",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-13": {
+    "zhHans": {
+      "value": "鸡蛋日记13",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記13",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-14": {
+    "zhHans": {
+      "value": "鸡蛋日记14",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記14",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-15": {
+    "zhHans": {
+      "value": "鸡蛋日记15",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記15",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-16": {
+    "zhHans": {
+      "value": "鸡蛋日记16",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記16",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-17": {
+    "zhHans": {
+      "value": "鸡蛋日记17",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記17",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-18": {
+    "zhHans": {
+      "value": "鸡蛋日记18",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記18",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-19": {
+    "zhHans": {
+      "value": "鸡蛋日记19",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記19",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-2": {
+    "zhHans": {
+      "value": "鸡蛋日记2",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記2",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-22": {
+    "zhHans": {
+      "value": "鸡蛋日记22",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記22",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-3": {
+    "zhHans": {
+      "value": "鸡蛋日记3",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記3",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-4": {
+    "zhHans": {
+      "value": "鸡蛋日记4",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記4",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-5": {
+    "zhHans": {
+      "value": "鸡蛋日记5",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記5",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-6": {
+    "zhHans": {
+      "value": "鸡蛋日记6",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記6",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-7": {
+    "zhHans": {
+      "value": "鸡蛋日记7",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記7",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-8": {
+    "zhHans": {
+      "value": "鸡蛋日记8",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記8",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:eggys-diary-9": {
+    "zhHans": {
+      "value": "鸡蛋日记9",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "雞蛋日記9",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://www.taptap.cn/moment/15211089830611207",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:little-foxs-diary-2": {
+    "zhHans": {
+      "value": "小狐狸的日记2",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "小狐狸的日記2",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:little-foxs-diary-3": {
+    "zhHans": {
+      "value": "小狐狸的日记3",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "小狐狸的日記3",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:little-foxs-letter": {
+    "zhHans": {
+      "value": "小狐狸的信",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "小狐狸的信",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:lynxs-diary-1": {
+    "zhHans": {
+      "value": "猞猁回忆录1",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "猞猁回憶錄1",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:lynxs-diary-2": {
+    "zhHans": {
+      "value": "猞猁回忆录2",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "猞猁回憶錄2",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:magpie-bridge-meeting": {
+    "zhHans": {
+      "value": "鹊桥相会",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "鵲橋相會",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:new-album-release": {
+    "zhHans": {
+      "value": "新专发售",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "新專發售",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:picnic-photo": {
+    "zhHans": {
+      "value": "野餐的照片",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序信件截图"
+    },
+    "zhHant": {
+      "value": "野餐的照片",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:ragdolls-picture-1": {
+    "zhHans": {
+      "value": "小布偶的照片1",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "小布偶的照片1",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:shiba-puppys-photo": {
+    "zhHans": {
+      "value": "柴犬小宝的照片",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "柴犬小寶的照片",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "letter:shibas-letter-3": {
+    "zhHans": {
+      "value": "柴犬的信3",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "柴犬的信3",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/159562",
+        "https://animalrestaurant.fandom.com/wiki/Letters"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "memento:animal-trap": {
+    "zhHans": {
+      "value": "捕兽夹",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:calculator": {
+    "zhHans": {
+      "value": "计算器",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:carrot-cellphone": {
+    "zhHans": {
+      "value": "胡萝卜手机",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:deers-cracker": {
+    "zhHans": {
+      "value": "鹿的仙贝",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:food-storage-box": {
+    "zhHans": {
+      "value": "保鲜盒",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:gold-chain": {
+    "zhHans": {
+      "value": "金链",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:iron-vest": {
+    "zhHans": {
+      "value": "铁马甲",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:palette": {
+    "zhHans": {
+      "value": "调色盘",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:purse": {
+    "zhHans": {
+      "value": "钱袋",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:swim-ring": {
+    "zhHans": {
+      "value": "游泳圈",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "memento:tiny-socks": {
+    "zhHans": {
+      "value": "小袜子",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序纪念物图鉴截图"
+    }
+  },
+  "recipe:adzuki-bean-bun": {
+    "zhHans": {
+      "value": "豆沙包",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:adzuki-bean-dumpling": {
+    "zhHans": {
+      "value": "红豆粽子",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "紅豆粽子",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:avocado-sandwich": {
+    "zhHans": {
+      "value": "牛油果三明治",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:beer": {
+    "zhHans": {
+      "value": "啤酒",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:bibimbap": {
+    "zhHans": {
+      "value": "石锅拌饭",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:black-sesame-paste": {
+    "zhHans": {
+      "value": "黑芝麻糊",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:blueberry-pancake": {
+    "zhHans": {
+      "value": "蓝莓松饼",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:buttered-toast": {
+    "zhHans": {
+      "value": "黄油面包",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "奶油麵包",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:candied-hawthorn": {
+    "zhHans": {
+      "value": "冰糖葫芦",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:cappuccino": {
+    "zhHans": {
+      "value": "卡布基诺",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:coconut-cassia-wine": {
+    "zhHans": {
+      "value": "椰子桂花酿",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "椰子桂花釀",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:cold-watermelon": {
+    "zhHans": {
+      "value": "冰西瓜",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:colonel-nuggets": {
+    "zhHans": {
+      "value": "上校鸡块",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:croissant": {
+    "zhHans": {
+      "value": "可颂",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:cupcake": {
+    "zhHans": {
+      "value": "杯子蛋糕",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "杯子蛋糕",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:fried-rice": {
+    "zhHans": {
+      "value": "蛋炒饭",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "蛋炒飯",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:kimbap": {
+    "zhHans": {
+      "value": "寿司卷",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:mapo-tofu": {
+    "zhHans": {
+      "value": "麻婆豆腐",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:matcha-taiyaki": {
+    "zhHans": {
+      "value": "抹茶鲷鱼烧",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:mushroom-pasta": {
+    "zhHans": {
+      "value": "蘑菇意面",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "蘑菇義面",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:orange-juice": {
+    "zhHans": {
+      "value": "橙汁",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "橙汁",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:pearl-milk-tea": {
+    "zhHans": {
+      "value": "珍珠奶茶",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:pizza": {
+    "zhHans": {
+      "value": "披萨",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:purple-sweet-potato-bun": {
+    "zhHans": {
+      "value": "紫薯包",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "紫薯包",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:ramen": {
+    "zhHans": {
+      "value": "拉面",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:roast-shrimp": {
+    "zhHans": {
+      "value": "烤大虾",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:roasted-sweet-potato": {
+    "zhHans": {
+      "value": "烤地瓜",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:sake": {
+    "zhHans": {
+      "value": "清酒",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:salmon-sushi": {
+    "zhHans": {
+      "value": "三文鱼寿司",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:scrambled-eggs-tomatoes": {
+    "zhHans": {
+      "value": "番茄炒蛋",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:spaghetti": {
+    "zhHans": {
+      "value": "番茄意面",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "番茄義面",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:steamboat": {
+    "zhHans": {
+      "value": "暖锅",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:steamed-clams": {
+    "zhHans": {
+      "value": "酒蒸蛤蜊",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "酒蒸蛤蜊",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:strawberry-shaved-ice": {
+    "zhHans": {
+      "value": "草莓绵绵冰",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    },
+    "zhHant": {
+      "value": "草莓綿綿冰",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+        "https://kikinote.net/159058",
+        "https://www.taptap.cn/moment/218318361832981320"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:sweet-dumplings": {
+    "zhHans": {
+      "value": "汤圆",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "recipe:takoyaki": {
+    "zhHans": {
+      "value": "章鱼烧",
+      "status": "provisional",
+      "evidence": "translation",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Recipes"
+      ],
+      "checked": "2026-12-04"
+    }
+  },
+  "special:ad-salesman": {
+    "zhHans": {
+      "value": "广告推销员",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    }
+  },
+  "special:rich-kid": {
+    "zhHans": {
+      "value": "富二代",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序客人图鉴截图"
+    }
+  }
+}

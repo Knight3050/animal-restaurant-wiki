@@ -2,9 +2,11 @@
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Bookmark, ExternalLink, X } from 'lucide-vue-next'
 import { analyze, describe, levels, route } from './engine.ts'
-import { combinationText, kinds, statuses, title } from './model.ts'
+import { chineseTitle, combinationText, hasChineseText, kinds, statuses, title } from './model.ts'
+import { nameDisplayState } from './nameEvidence.ts'
 import type { Entry, Player, Status } from './model.ts'
 import EntryArt from './EntryArt.vue'
+import EntryEvidence from './EntryEvidence.vue'
 
 const props = defineProps<{ entry: Entry; player: Player; index: ReadonlyMap<string, Entry> }>()
 const emit = defineEmits<{ close: []; open: [id: string]; edit: [ids: string[], status?: Status, goal?: boolean] }>()
@@ -12,12 +14,14 @@ const dialog = ref<HTMLDialogElement>()
 const personal = computed(() => props.player.records[props.entry.id])
 const analysis = computed(() => analyze(props.entry, props.player))
 const routeSteps = computed(() => route(props.entry, props.index))
-const name = (id: string) => props.index.has(id) ? title(props.index.get(id)!) : id
+const name = (id: string) => props.index.has(id) ? title(props.index.get(id)!) : '名称待核对'
 const hostname = (url: string) => new URL(url).hostname
 const related = computed(() => [...new Set([
   ...(props.entry.related ?? []), ...(props.entry.unlocks ?? []),
   ...[...props.index.values()].filter(x => x.conditions?.some(c => c.type === 'entry' && c.id === props.entry.id)).map(x => x.id),
-])].map(id => props.index.get(id)).filter((entry): entry is Entry => entry !== undefined))
+])].map(id => props.index.get(id)).filter((entry): entry is Entry => Boolean(entry && chineseTitle(entry))))
+const visibleDetails = computed(() => Object.entries(props.entry.details ?? {}).filter(([label, value]) =>
+  hasChineseText(label) && (typeof value === 'number' || hasChineseText(value))))
 const resultText = { met: '已满足', missing: '待完成', unavailable: '当前不可满足', unknown: '待确认' }
 onMounted(() => dialog.value?.showModal())
 watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) dialog.value.scrollTop = 0 })
@@ -30,7 +34,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
       <div class="detail-head">
         <EntryArt :entry />
         <div><span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.area"> · {{ entry.area }}</template></span><h2 id="entry-title">{{ title(entry) }}</h2>
-        <p v-if="entry.zh && entry.en">{{ entry.en }}</p><p v-else-if="!entry.zh">中文名称待补</p></div>
+        <p>{{ nameDisplayState(entry) }}</p></div>
       </div>
       <div class="detail-actions">
         <select :value="personal?.status ?? 'missing'" aria-label="个人收集状态" @change="emit('edit', [entry.id], ($event.target as HTMLSelectElement).value as Status)">
@@ -39,9 +43,9 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <button class="button" :aria-pressed="Boolean(personal?.goal)" @click="emit('edit', [entry.id], undefined, !personal?.goal)"><Bookmark :size="16" /> {{ personal?.goal ? '已设为目标' : '设为目标' }}</button>
         <span class="pill" :data-level="analysis.level">{{ levels[analysis.level] }}</span>
       </div>
-      <p v-if="entry.notes">{{ entry.notes }}</p>
+      <p v-if="entry.notes && hasChineseText(entry.notes)">{{ entry.notes }}</p>
       <dl v-if="entry.details || entry.price || entry.sale !== undefined || entry.series || entry.version || entry.letterType || entry.facilityType || entry.benefits" class="data-grid">
-        <template v-if="entry.series"><dt>系列</dt><dd>{{ entry.series }}<template v-if="entry.sequence"> · 第 {{ entry.sequence }} 封</template></dd></template>
+        <template v-if="entry.series && hasChineseText(entry.series)"><dt>系列</dt><dd>{{ entry.series }}<template v-if="entry.sequence"> · 第 {{ entry.sequence }} 封</template></dd></template>
         <template v-if="entry.letterType"><dt>信件类型</dt><dd>{{ entry.letterType }}</dd></template>
         <template v-if="entry.facilityType"><dt>设施类型</dt><dd>{{ entry.facilityType }}</dd></template>
         <template v-if="entry.price"><dt>购买价格</dt><dd>{{ entry.price.amount.toLocaleString() }} {{ entry.price.currency }}</dd></template>
@@ -51,7 +55,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <template v-if="entry.benefits?.cod"><dt>鱼干收益加成</dt><dd>+{{ entry.benefits.cod.toLocaleString() }}</dd></template>
         <template v-if="entry.benefits?.feature"><dt>功能</dt><dd>{{ entry.benefits.feature }}</dd></template>
         <template v-if="entry.version"><dt>游戏版本</dt><dd>{{ entry.version }}</dd></template>
-        <template v-for="(value, label) in entry.details" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></template>
+        <template v-for="[label, value] in visibleDetails" :key="label"><dt>{{ label }}</dt><dd>{{ value }}</dd></template>
       </dl>
       <section class="detail-section"><h3>解锁条件</h3>
         <ul v-if="analysis.checks.length" class="condition-list">
@@ -71,6 +75,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <ol class="condition-list"><li v-for="step in routeSteps" :key="step.id"><button class="link-button" @click="emit('open', step.id)">{{ title(step) }}</button><small>{{ player.records[step.id]?.status === 'owned' ? '已完成' : levels[analyze(step, player).level] }}</small></li></ol>
       </section>
       <section v-if="related.length" class="detail-section"><h3>关联条目</h3><div class="chips"><button v-for="item in related" :key="item.id" class="pill" @click="emit('open', item.id)">{{ title(item) }}</button></div></section>
+      <EntryEvidence :id="entry.id" />
       <section class="detail-section source"><h3>数据来源</h3>
         <p>核对日期 {{ entry.reviewed }} · {{ entry.edition === 'cn' ? '国服' : entry.edition === 'both' ? '国服与国际版' : '国际 Wiki 口径' }}</p>
         <p v-if="entry.limited">有限时获取记录。<template v-if="entry.retired">已标记为绝版。</template></p>

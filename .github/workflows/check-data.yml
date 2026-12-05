@@ -1,4 +1,4 @@
-name: 检查公开 Wiki 数据
+name: 检查公开图鉴来源
 
 on:
   schedule:
@@ -22,10 +22,15 @@ jobs:
         with:
           python-version: '3.12'
       - run: python scripts/catalog.py fetch
+      - name: 检查中文来源状态
+        if: always() && !cancelled()
+        run: python scripts/public_sources.py --status-only --out .cache/public-sources-status.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: wiki-candidates
-          path: .cache/wiki-candidates.json
+          name: catalog-candidates
+          path: |
+            .cache/wiki-candidates.json
+            .cache/public-sources-status.json
           if-no-files-found: warn
           include-hidden-files: true

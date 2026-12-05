@@ -3,7 +3,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { ChevronRight, Compass, Settings2, Sparkles } from 'lucide-vue-next'
 import { priorityScore } from './smart.ts'
 import { groupCombinations, levels, recommend, describe } from './engine.ts'
-import { combinationText, kinds, materials, seasons, title, ingredientText } from './model.ts'
+import { chineseTitle, combinationText, kinds, materials, seasons, title, ingredientText } from './model.ts'
 import type { Entry, Kind, MaterialId, Player, Resources } from './model.ts'
 import { parseResources } from './collection.ts'
 import EntryArt from './EntryArt.vue'
@@ -11,7 +11,7 @@ import EntryArt from './EntryArt.vue'
 const props = defineProps<{ entries: Entry[]; player: Player }>()
 const emit = defineEmits<{ open: [id: string]; resources: [resources: Resources] }>()
 const index = computed(() => new Map(props.entries.map(x => [x.id, x])))
-const name = (id: string) => index.value.has(id) ? title(index.value.get(id)!) : id
+const name = (id: string) => index.value.has(id) ? title(index.value.get(id)!) : '名称待核对'
 const kind = ref<Kind>('guest')
 const mode = ref('')
 const priority = ref('')
@@ -54,7 +54,7 @@ const letterFilters = computed(() => Object.values(filters).some(Boolean))
 const recommendations = computed(() => recommend(props.entries, props.player, kind.value,
   kind.value === 'letter' && letterFilters.value ? combo => combo.every(x => !x || canUse(x.material)) : undefined))
 const filtered = computed(() => {
-  const list = recommendations.value.filter(item => !mode.value || item.level === mode.value)
+  const list = recommendations.value.filter(item => chineseTitle(item.entry) && (!mode.value || item.level === mode.value))
   if (!priority.value) return list
   return [...list].sort((a, b) => priorityScore(b, priority.value, index.value, props.player) - priorityScore(a, priority.value, index.value, props.player))
 })

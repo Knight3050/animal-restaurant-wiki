@@ -1,6 +1,7 @@
 import unittest
 
 from scripts.catalog import parse_tables, merge_catalog, validate
+from scripts.name_mappings import compile_mappings
 
 
 def entry(id, **extra):
@@ -8,6 +9,50 @@ def entry(id, **extra):
 
 
 class CatalogTests(unittest.TestCase):
+    def test_wiki_page_rename_retains_the_user_id_and_rewrites_incoming_links(self):
+        old = [entry("guest:old", pageId=51)]
+        incoming = [entry("guest:new", pageId=51), entry("recipe:x", conditions=[{"type": "entry", "id": "guest:new"}])]
+        merged, changes = merge_catalog(old, incoming, {"guest:old": {"zh": "本地校订", "aliases": ["中文别名"]}})
+        self.assertEqual([row["id"] for row in merged], ["guest:old", "recipe:x"])
+        self.assertEqual(merged[0]["en"], "guest:new")
+        self.assertEqual(merged[0]["aliases"], ["中文别名"])
+        self.assertEqual(merged[0]["wikiAliases"], ["guest:old"])
+        self.assertEqual(merged[0]["zh"], "本地校订")
+        self.assertEqual(merged[1]["conditions"][0]["id"], "guest:old")
+        self.assertEqual(changes["added"], ["recipe:x"])
+
+    def test_manual_new_item_merges_into_its_existing_id_when_a_wiki_page_is_found(self):
+        local = entry("facility:local-new", zh="人工补录")
+        incoming = entry("facility:wiki-name", pageId=52)
+        merged, _ = merge_catalog([local], [incoming], {"facility:local-new": {"pageId": 52, "zh": "已校对"}})
+        self.assertEqual([(row["id"], row["zh"], row["pageId"]) for row in merged], [("facility:local-new", "已校对", 52)])
+
+    def test_public_evidence_keeps_scripts_and_nested_fields_distinct(self):
+        old = entry("guest:a", zh="旧中文名", price={"amount": 20, "currency": "鱼干"}, partial=True)
+        evidence = {
+            "guest:a": {
+                "zhHant": {"value": "遊戲原名", "status": "original", "evidence": "game",
+                           "sources": ["https://example.org/game-image"], "checked": "2026-12-04"},
+                "fields": {"price.amount": {"status": "corroborated", "sources": ["https://example.org/price"], "checked": "2026-12-04"}},
+            },
+        }
+        projected, database = compile_mappings([old], evidence)
+        self.assertEqual(projected[0]["zh"], "旧中文名")
+        self.assertEqual(projected[0]["zhHant"], "遊戲原名")
+        self.assertEqual(projected[0]["nameStates"], {"zhHans": "provisional", "zhHant": "original"})
+        review = database["entries"]["guest:a"]
+        self.assertEqual(review["names"]["zhHant"]["sources"], ["https://example.org/game-image"])
+        self.assertEqual(review["evidence"][review["fields"]["price.amount"]]["status"], "corroborated")
+        self.assertEqual(review["evidence"][review["fields"]["price.currency"]]["status"], "row-source")
+        self.assertEqual(review["evidence"][review["fields"]["conditions"]]["status"], "pending")
+
+    def test_a_guide_alone_cannot_mark_an_original_name(self):
+        with self.assertRaisesRegex(ValueError, "original"):
+            compile_mappings([entry("guest:a")], {"guest:a": {"zhHans": {
+                "value": "客人", "status": "original", "evidence": "guide",
+                "sources": ["https://example.org/guide"], "checked": "2026-12-04",
+            }}})
+
     def test_memento_share_bonus_is_not_a_wearable_item(self):
         xml = """<h2>Mementos List</h2><table>
         <tr><th>Item</th><th>Equips</th></tr>

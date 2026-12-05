@@ -1770,5 +1770,264 @@
       "https://www.taptap.cn/moment/337144698554548247"
     ],
     "zh": "钞票"
+  },
+  "recipe:purple-sweet-potato-bun": {
+    "kind": "recipe",
+    "en": "Purple Sweet Potato Bun",
+    "zh": "紫薯包",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-purple-sweet-potato-bun"
+    ],
+    "partial": true
+  },
+  "recipe:steamed-clams": {
+    "kind": "recipe",
+    "en": "Steamed Clams",
+    "zh": "酒蒸蛤蜊",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-steamed-clams"
+    ],
+    "partial": true
+  },
+  "recipe:adzuki-bean-dumpling": {
+    "kind": "recipe",
+    "en": "Adzuki Bean Dumpling",
+    "zh": "红豆粽子",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-adzuki-bean-dumpling"
+    ],
+    "partial": true
+  },
+  "recipe:buttered-toast": {
+    "kind": "recipe",
+    "en": "Buttered Toast",
+    "zh": "黄油面包",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-buttered-toast"
+    ],
+    "partial": true
+  },
+  "recipe:mushroom-pasta": {
+    "kind": "recipe",
+    "en": "Mushroom Pasta",
+    "zh": "蘑菇意面",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-mushroom-pasta"
+    ],
+    "partial": true
+  },
+  "recipe:coconut-cassia-wine": {
+    "kind": "recipe",
+    "en": "Coconut Cassia Wine",
+    "zh": "椰子桂花酿",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-coconut-cassia-wine"
+    ],
+    "partial": true
+  },
+  "recipe:orange-juice": {
+    "kind": "recipe",
+    "en": "Orange Juice",
+    "zh": "橙汁",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-orange-juice"
+    ],
+    "partial": true
+  },
+  "recipe:cupcake": {
+    "kind": "recipe",
+    "en": "Cupcake",
+    "zh": "杯子蛋糕",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-cupcake"
+    ],
+    "partial": true
+  },
+  "recipe:fried-rice": {
+    "kind": "recipe",
+    "en": "Fried Rice",
+    "zh": "蛋炒饭",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Permission_To_Raise_Price%3A_Fried_Rice",
+      "https://forum.gamer.com.tw/C.php?bsn=37557&snA=167",
+      "https://kikinote.net/159058",
+      "https://www.taptap.cn/moment/218318361832981320"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-fried-rice"
+    ],
+    "partial": true
+  },
+  "recipe:spaghetti": {
+    "kind": "recipe",
+    "en": "Spaghetti",
+    "zh": "番茄意面",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Recipes",
+      "https://animalrestaurant.fandom.com/wiki/Category%3APermission_To_Raise_Prices",
+      "https://www.taptap.cn/moment/218318361832981320",
+      "https://m.ali213.net/news/gl2609/1809105.html",
+      "https://kikinote.net/159058"
+    ],
+    "related": [
+      "letter:permission-to-raise-price-spaghetti"
+    ],
+    "partial": true
+  },
+  "facility:cn-autumn-gleam-wallpaper": {
+    "kind": "facility",
+    "en": "",
+    "zh": "秋野拾光",
+    "source": [
+      "https://www.taptap.cn/app/175600/all-info",
+      "https://m.3839.com/gamehistorylog/116565.htm"
+    ],
+    "edition": "cn",
+    "evidence": "official",
+    "reviewed": "2026-12-04",
+    "version": "12.39",
+    "area": "壁纸",
+    "facilityType": "壁纸",
+    "partial": true,
+    "notes": "好游快爆记录为 12.39 更新内容，购买条件待核对。"
+  },
+  "facility:blue-flower-bed": {
+    "kind": "facility",
+    "en": "Blue Flower Bed",
+    "area": "花园",
+    "facilityType": "花圃",
+    "series": "蓝风铃花园",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Facilities/Garden",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-05",
+    "partial": true
+  },
+  "facility:hummingbird-post": {
+    "kind": "facility",
+    "en": "Hummingbird Post",
+    "area": "花园",
+    "facilityType": "信箱",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Facilities/Garden",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-05",
+    "partial": true
+  },
+  "facility:red-flower-bed": {
+    "kind": "facility",
+    "en": "Red Flower Bed",
+    "area": "花园",
+    "facilityType": "花圃",
+    "series": "玫瑰花园",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+    ],
+    "reviewed": "2026-12-05",
+    "partial": true
+  },
+  "facility:rectangle-flower-bed": {
+    "kind": "facility",
+    "en": "Rectangle Flower Bed",
+    "area": "花园",
+    "facilityType": "花圃",
+    "series": "向日葵花园",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
+    ],
+    "reviewed": "2026-12-05",
+    "partial": true
+  },
+  "facility:small-stump-5": {
+    "kind": "facility",
+    "en": "Small Stump.5",
+    "area": "餐厅",
+    "facilityType": "餐桌",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+    ],
+    "reviewed": "2026-12-05",
+    "partial": true
+  },
+  "facility:pumpkin-tip-desk": {
+    "kind": "facility",
+    "en": "Pumpkin Tip Desk",
+    "area": "餐厅",
+    "facilityType": "小费台",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+    ],
+    "reviewed": "2026-12-05",
+    "partial": true
+  },
+  "facility:poker-rug": {
+    "kind": "facility",
+    "en": "Poker Rug",
+    "area": "餐厅",
+    "facilityType": "地毯",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
+    ],
+    "reviewed": "2026-12-05",
+    "partial": true
   }
 }

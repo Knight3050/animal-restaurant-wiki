@@ -4,8 +4,11 @@ export const kinds = {
   letter: '信件', recipe: '菜谱', facility: '设施',
 } as const
 export type Kind = keyof typeof kinds
+export type ChineseLocale = 'zhHans' | 'zhHant'
+export type NameState = 'original' | 'provisional' | 'unmatched'
+export const chineseLocales = { zhHans: '简体中文', zhHant: '繁体中文' } as const
 export const groups: { id: string; name: string; kinds: Kind[] }[] = [
-  { id: 'customers', name: '客人图鉴', kinds: ['guest', 'special', 'booth', 'performer'] },
+  { id: 'customers', name: '客人', kinds: ['guest', 'special', 'booth', 'performer'] },
   { id: 'mementos', name: '纪念物', kinds: ['memento', 'costume', 'poster'] },
   { id: 'letters', name: '信件', kinds: ['letter'] },
   { id: 'recipes', name: '菜谱', kinds: ['recipe'] },
@@ -34,7 +37,11 @@ export interface Entry {
   id: string
   kind: Kind
   zh?: string
+  zhHans?: string
+  zhHant?: string
+  nameStates?: Record<ChineseLocale, NameState>
   en: string
+  wikiAliases?: string[]
   aliases?: string[]
   source: string[]
   reviewed: string
@@ -80,7 +87,14 @@ export interface Player {
   records: Record<string, RecordEntry>
   resources: Resources
 }
-export const title = (entry: Entry) => entry.zh || entry.en
+export function chineseTitle(entry: Entry) {
+  if (entry.nameStates?.zhHans === 'original') return entry.zhHans
+  if (entry.nameStates?.zhHant === 'original') return entry.zhHant
+  return entry.zhHans || entry.zh || entry.zhHant
+}
+
+export const title = (entry: Entry) => chineseTitle(entry) || '中文名待核对'
+export const hasChineseText = (value: string) => /\p{Script=Han}/u.test(value)
 export function ingredientText(ingredient: Ingredient | null) {
   return ingredient ? materials[ingredient.material][0] + (ingredient.level ? ` Lv.${ingredient.level}` : '') : '空栏'
 }
