@@ -2466,6 +2466,18 @@
       "reference": "微信小程序「顾客」图鉴截图"
     }
   },
+  "guest:rose-customer": {
+    "zhHans": {
+      "value": "蔷薇",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [
+        "https://animalrestaurant.fandom.com/wiki/Rose_%28Customer%29"
+      ],
+      "reference": "微信小程序「顾客」图鉴截图，名称经玩家核对"
+    }
+  },
   "guest:scarred-bear": {
     "zhHans": {
       "value": "刀疤熊",

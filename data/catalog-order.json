@@ -109,7 +109,7 @@
       [null, null, null],
       [null, "guest:mr-bharal", "guest:chihuahua"],
       ["guest:brown-chihuahua", "guest:black-white-chihuahua", null],
-      [null, "guest:frankenpooch", "guest:party-skeleton"]
+      ["guest:rose-customer", "guest:frankenpooch", "guest:party-skeleton"]
     ],
     [
       ["guest:invisible-bunny", "guest:little-red-riding-hood", "guest:little-yeti"],
