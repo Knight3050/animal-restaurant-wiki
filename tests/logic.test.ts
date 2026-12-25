@@ -178,3 +178,28 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.equal(preview.full, false)
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
+
+import { guestPlan } from '../src/smart.ts'
+import { guestPosition } from '../src/catalog.ts'
+
+test('guest positions are stable across collection changes and renames', () => {
+  const bunny = { ...guest, id: 'guest:white-bunny' }
+  assert.equal(guestPosition(bunny), '补录第 1 页 · 1 行 1 列')
+  assert.equal(guestPosition(guest), '格位待核对')
+})
+
+test('shared prerequisites count each unowned guest once without assuming complete rules', () => {
+  const player = blank()
+  const second = { ...guest, id: 'guest:two', partial: true, conditions: [...guest.conditions!, ...guest.conditions!] }
+  const entries = [recipe, guest, second]
+  assert.equal(guestPlan(entries, player).items[0].guests.length, 2)
+  record(player, [guest.id], undefined, true)
+  assert.deepEqual(guestPlan(entries, player, true).items[0].guests, [guest])
+  record(player, [guest.id], 'owned')
+  assert.deepEqual(guestPlan(entries, player).items[0].guests, [second])
+  record(player, [recipe.id], 'owned')
+  assert.equal(guestPlan(entries, player).items.length, 0)
+  player.resources.stars = 30
+  assert.equal(analyze(second, player).level, 'unknown')
+  assert.equal(analyze({ ...letter, price: { currency: '鱼干', amount: 1 } }, player).level, 'unknown')
+})

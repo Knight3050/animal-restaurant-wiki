@@ -9,7 +9,7 @@ const props = defineProps<{ entries: Entry[] }>()
 const notebookRows = notebook.regularGuestPages.flatMap((rows, page) =>
   rows.map((cells, row) => ({ cells, sourcePage: page + 1, sourceRow: row + 1 })),
 )
-const rowsPerPage = 8
+import { guestRowsPerPage as rowsPerPage } from './catalog.ts'
 const pageCount = Math.ceil(notebookRows.length / rowsPerPage)
 const page = ref(1)
 const visibleRows = computed(() => notebookRows.slice((page.value - 1) * rowsPerPage, page.value * rowsPerPage))

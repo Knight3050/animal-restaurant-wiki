@@ -18,6 +18,16 @@ export function catalogProgress(entries: readonly Entry[], player: Player) {
   return { owned, total, remaining: total - owned, percent }
 }
 
+export const guestRowsPerPage = 8
+const guestSlots = new Map(gameOrder.regularGuestPages.flat(2).map((id, i) => [id, i]))
+export function guestPosition(entry: Entry) {
+  if (entry.kind !== 'guest') return ''
+  const i = guestSlots.get(entry.id)
+  if (i === undefined) return '格位待核对'
+  const row = Math.floor(i / 3)
+  return `补录第 ${Math.floor(row / guestRowsPerPage) + 1} 页 · ${row % guestRowsPerPage + 1} 行 ${i % 3 + 1} 列`
+}
+
 const customers = [...gameOrder.regularGuestPages.flat(2).filter(id => id !== null), ...gameOrder.groups.customers]
 const gameOrderRanks = new Map(Object.entries({ ...gameOrder.groups, customers }).map(([group, ids]) => [
   group, new Map(ids.map((id, index) => [id, index])),
@@ -76,6 +86,7 @@ const letterFamilies: Record<string, { section: LetterSection; name: string }> =
   "Yorkie Mom's Letters": { section: 'guests', name: '约克夏妈妈的信件' },
   "Amber's Letters": { section: 'guests', name: '琥珀的信件' },
   "Little Koala's Letters": { section: 'guests', name: '小考拉的信件' },
+  一页旧手账: { section: 'other', name: '一页旧手账' },
   小狐狸: { section: 'guests', name: '小狐狸的信件' },
   薮猫恋爱笔记: { section: 'guests', name: '薮猫恋爱笔记' },
   小布偶的照片: { section: 'guests', name: '小布偶的照片' },

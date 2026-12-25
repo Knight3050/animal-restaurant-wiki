@@ -73,21 +73,8 @@
   "guest:wild-duck": {
     "zh": "野鸭",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Wild_Duck"
-    ],
-    "partial": true,
-    "conditions": [
-      {
-        "type": "entry",
-        "id": "recipe:chilled-edamame"
-      }
-    ]
-  },
-  "guest:old-gene": {
-    "source": [
-      "https://animalrestaurant.fandom.com/wiki/Old_Gene",
-      "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
-      "https://www.taptap.cn/moment/280465708511398650"
+      "https://animalrestaurant.fandom.com/wiki/Wild_Duck",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
@@ -97,10 +84,57 @@
       },
       {
         "type": "entry",
-        "id": "recipe:strawberry-shaved-ice"
+        "id": "letter:eggys-diary-2"
+      },
+      {
+        "type": "entry",
+        "id": "letter:cn-old-notebook-2"
+      },
+      {
+        "type": "entry",
+        "id": "facility:cn-sweet-love"
       }
     ],
-    "zh": "老金"
+    "reviewed": "2026-12-25",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
+  },
+  "guest:old-gene": {
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Old_Gene",
+      "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
+      "https://www.taptap.cn/moment/280465708511398650",
+      "https://kikinote.net/160179"
+    ],
+    "partial": true,
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:cn-pineapple-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-shaved-ice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "clover"
+          }
+        ]
+      }
+    ],
+    "zh": "老金",
+    "reviewed": "2026-12-25",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
   },
   "letter:picnic-photo": {
     "zh": "野餐的照片",
@@ -504,16 +538,43 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
       "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
-      "https://www.lcks.com.cn/news/818.html"
+      "https://www.lcks.com.cn/news/818.html",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
+        "id": "recipe:coconut-cassia-wine"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-spicy-crayfish"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-bak-kut-teh"
+      },
+      {
+        "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "maple"
+          }
+        ]
       }
     ],
-    "zh": "游吟诗人"
+    "zh": "游吟诗人",
+    "reviewed": "2026-12-25",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
   },
   "guest:brown-horse": {
     "source": [
@@ -723,8 +784,42 @@
     "zh": "约克夏宝宝",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://www.lcks.com.cn/news/818.html"
-    ]
+      "https://www.lcks.com.cn/news/818.html",
+      "https://kikinote.net/160179"
+    ],
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "facility:cn-dream-table"
+      },
+      {
+        "type": "entry",
+        "id": "facility:cn-dream-coffee"
+      },
+      {
+        "type": "entry",
+        "id": "facility:cn-dream-fence"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-cookies"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-spicy-crayfish"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:snail-noodles"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:black-sesame-paste"
+      }
+    ],
+    "partial": true,
+    "reviewed": "2026-12-25",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
   },
   "guest:field-dog": {
     "zh": "田园犬",
@@ -786,22 +881,94 @@
     "zh": "雪豹",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://www.lcks.com.cn/news/818.html"
-    ]
+      "https://www.lcks.com.cn/news/818.html",
+      "https://kikinote.net/160179"
+    ],
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:cn-pineapple-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-bak-kut-teh"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-bobo-chicken"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-eight-treasure-rice"
+      }
+    ],
+    "partial": true,
+    "reviewed": "2026-12-25",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
   },
   "guest:manager-bear": {
     "zh": "熊经理",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://www.lcks.com.cn/news/818.html"
-    ]
+      "https://www.lcks.com.cn/news/818.html",
+      "https://kikinote.net/160179"
+    ],
+    "conditions": [
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "daisy"
+          },
+          {
+            "material": "rose"
+          },
+          {
+            "material": "bluebell"
+          }
+        ]
+      }
+    ],
+    "partial": true,
+    "reviewed": "2026-12-25",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
   },
   "guest:axolotl": {
     "zh": "六角",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://www.lcks.com.cn/news/818.html"
-    ]
+      "https://www.lcks.com.cn/news/818.html",
+      "https://kikinote.net/160179"
+    ],
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:cn-brown-sugar-cake"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-mango-sticky-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-banana-split"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-shumai"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-pumpkin-soup"
+      },
+      {
+        "type": "stars",
+        "min": 28000
+      }
+    ],
+    "partial": true,
+    "reviewed": "2026-12-25",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
   },
   "special:halloween-pumpkin": {
     "zh": "万圣节老南瓜",
@@ -2520,5 +2687,188 @@
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
+  },
+  "recipe:cn-pineapple-rice": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "菠萝饭",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-spicy-crayfish": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "麻辣小龙虾",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-bak-kut-teh": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "肉骨茶",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-bobo-chicken": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "钵钵鸡",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-eight-treasure-rice": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "八宝饭",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-cookies": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "饼干",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-brown-sugar-cake": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "红糖糍粑",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-mango-sticky-rice": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "芒果糯米饭",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-banana-split": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "香蕉船",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-shumai": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "烧卖",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "recipe:cn-pumpkin-soup": {
+    "kind": "recipe",
+    "en": "",
+    "zh": "奶油南瓜汤",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true
+  },
+  "facility:cn-sweet-love": {
+    "kind": "facility",
+    "en": "",
+    "zh": "甜甜的恋爱",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true,
+    "area": "地点待核对"
+  },
+  "facility:cn-dream-table": {
+    "kind": "facility",
+    "en": "",
+    "zh": "梦幻餐桌",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true,
+    "area": "地点待核对"
+  },
+  "facility:cn-dream-coffee": {
+    "kind": "facility",
+    "en": "",
+    "zh": "梦幻咖啡台",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true,
+    "area": "地点待核对"
+  },
+  "facility:cn-dream-fence": {
+    "kind": "facility",
+    "en": "",
+    "zh": "梦幻篱笆",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true,
+    "area": "地点待核对"
+  },
+  "letter:cn-old-notebook-2": {
+    "kind": "letter",
+    "en": "",
+    "zh": "一页旧手账2",
+    "source": [
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-25",
+    "evidence": "community",
+    "partial": true,
+    "letterType": "系列信件",
+    "series": "一页旧手账",
+    "sequence": 2
   }
 }

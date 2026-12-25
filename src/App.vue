@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GuestPlan from './GuestPlan.vue'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Archive, ArrowRight, Armchair, BookOpen, CalendarDays, ChefHat, ChevronRight, CircleHelp, Compass, Gift, House, Mail, Moon, PawPrint, Search, Sparkles, Sun, Target } from 'lucide-vue-next'
 import catalog from '../data/catalog.json'
@@ -192,6 +193,7 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
           </div>
         </section>
 
+        <GuestPlan :entries :player compact @open="detail = $event" />
         <section class="section overview">
           <div class="section-line"><div><h2>中文图鉴收集进度</h2><p>进度按已录入中文名的条目计算。国服各分类总数待核验。</p></div><a href="#catalog" class="text-link">查看图鉴 <ChevronRight :size="16" /></a></div>
           <div class="summary panel">

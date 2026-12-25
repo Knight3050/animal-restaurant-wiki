@@ -55,10 +55,10 @@ export function analyze(entry: Entry, player: Player, acquired?: string) {
       result: levelFree ? 'met' : feasible.length || inventory === null ? 'unknown' : 'missing',
     })
   }
-  if (entry.price?.currency === '鱼干' && entry.price.amount && player.resources.cod !== null) {
+  if (entry.price?.currency === '鱼干' && entry.price.amount) {
     checks.push({
       condition: { type: 'manual', label: `持有 ${entry.price.amount.toLocaleString()} 鱼干` },
-      result: player.resources.cod >= entry.price.amount ? 'met' : 'missing',
+      result: player.resources.cod === null ? 'unknown' : player.resources.cod >= entry.price.amount ? 'met' : 'missing',
     })
   }
   const missing = checks.filter(x => x.result === 'missing').length

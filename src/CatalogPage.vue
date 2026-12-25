@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { guestPosition } from './catalog.ts'
 import { computed, ref, watch } from 'vue'
 import { Bookmark, BookOpen, Check, ChevronLeft, ChevronRight, Grid2X2, List, Search } from 'lucide-vue-next'
 import { analyze, levels } from './engine.ts'
@@ -208,7 +209,7 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
           <span class="card-info">
             <span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.area"> · {{ entry.area }}</template></span>
             <strong>{{ title(entry) }}</strong>
-            <small>{{ nameDisplayState(entry) }}</small>
+            <small>{{ nameDisplayState(entry) }}<template v-if="entry.kind === 'guest'"> · {{ guestPosition(entry) }}</template></small>
             <span class="card-note">{{ entry.notes && hasChineseText(entry.notes) ? entry.notes : (entry.conditions?.length ? levels[condition(entry)] : entry.conditions ? '已录入获取条件' : '获取条件待核实') }}</span>
           </span>
         </button>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import GuestPlan from './GuestPlan.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ChevronRight, Compass, Settings2, Sparkles } from 'lucide-vue-next'
 import { priorityScore } from './smart.ts'
@@ -54,6 +55,11 @@ const recommendations = computed(() => recommend(props.entries, props.player, ki
   kind.value === 'letter' && letterFilters.value ? combo => combo.every(x => !x || canUse(x.material)) : undefined))
 const filtered = computed(() => {
   const list = recommendations.value.filter(item => chineseTitle(item.entry) && (!mode.value || item.level === mode.value))
+  if (kind.value === 'guest') {
+    const score = (item: typeof list[number]) => item.level === 'unavailable' ? 4
+      : item.level === 'ready' ? 0 : !item.checks.length ? 3 : props.player.records[item.entry.id]?.goal ? 1 : 2
+    return list.sort((a, b) => score(a) - score(b) || a.missing - b.missing)
+  }
   if (!priority.value) return list
   return [...list].sort((a, b) => priorityScore(b, priority.value, index.value, props.player) - priorityScore(a, priority.value, index.value, props.player))
 })
@@ -101,6 +107,7 @@ const priorities: Record<string, [string, string][]> = {
       </form>
     </section>
     <div class="tab-line" aria-label="推荐类型"><button v-for="item in tabs" :key="item" :class="{ active: kind === item }" @click="kind = item">{{ kinds[item] }}</button></div>
+    <GuestPlan v-if="kind === 'guest'" :entries :player @open="emit('open', $event)" />
     <div class="filter-row recommendation-filters">
       <select v-model="mode" aria-label="推荐状态"><option value="">全部状态</option><option v-for="(label, id) in levels" :key="id" :value="id">{{ label }}</option></select>
       <select v-if="priorities[kind]" v-model="priority" aria-label="优先目标"><option value="">综合优先级</option><option v-for="[id, label] in priorities[kind]" :key="id" :value="id">{{ label }}</option></select>
@@ -122,7 +129,8 @@ const priorities: Record<string, [string, string][]> = {
       <button v-for="item in filtered.slice(0, limit)" :key="item.entry.id" class="panel recommend-row" @click="emit('open', item.entry.id)">
         <span class="recommend-copy"><strong>{{ title(item.entry) }}</strong>
           <small v-if="item.checks.some(x => x.result !== 'met')">未完成或待确认 · {{ item.checks.filter(x => x.result !== 'met').map(x => describe(x.condition, name)).join('、') }}</small>
-          <small v-else-if="item.level === 'unknown'">获取条件待补</small>
+          <small v-else-if="item.level === 'unknown'">{{ item.checks.length ? '已满足已知条件，其他要求待核实' : '获取条件待补' }}</small>
+          <small v-if="item.entry.partial && item.checks.some(x => x.result !== 'met')">仅列出已知条件</small>
           <small v-if="item.after.length">可直接解锁 {{ item.direct }} 项 · 推进 {{ item.advances }} 项 · {{ item.after.slice(0, 4).map(x => title(x.entry)).join('、') }}</small>
           <small v-if="item.entry.price">{{ item.entry.price.amount.toLocaleString() }} {{ item.entry.price.currency }}<template v-if="item.entry.price.currency === '鱼干' && player.resources.cod !== null && item.entry.price.amount > player.resources.cod"> · 鱼干不足</template></small>
         </span>

@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { guestPosition } from './catalog.ts'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Bookmark, ExternalLink, X } from 'lucide-vue-next'
 import { analyze, describe, levels, route } from './engine.ts'
@@ -33,7 +34,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
       <div class="detail-head">
         <span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.area"> · {{ entry.area }}</template></span>
         <h2 id="entry-title">{{ title(entry) }}</h2>
-        <p>{{ nameDisplayState(entry) }}</p>
+        <p>{{ nameDisplayState(entry) }}<template v-if="entry.kind === 'guest'"> · {{ guestPosition(entry) }}</template></p>
       </div>
       <div class="detail-actions">
         <select :value="collectionStatus(personal?.status)" aria-label="个人收集状态" @change="emit('edit', [entry.id], ($event.target as HTMLSelectElement).value as CollectionStatus)">
@@ -76,7 +77,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
       <section v-if="related.length" class="detail-section"><h3>关联条目</h3><div class="chips"><button v-for="item in related" :key="item.id" class="pill" @click="emit('open', item.id)">{{ title(item) }}</button></div></section>
       <EntryEvidence :id="entry.id" />
       <section class="detail-section source"><h3>数据来源</h3>
-        <p>核对日期 {{ entry.reviewed }} · {{ entry.edition === 'cn' ? '国服' : entry.edition === 'both' ? '国服与国际版' : '国际 Wiki 口径' }}</p>
+        <p>核对日期 {{ entry.reviewed }} · {{ entry.source.length === 1 && entry.source[0] === 'https://kikinote.net/160179' ? '中文社区攻略' : entry.edition === 'cn' ? '国服' : entry.edition === 'both' ? '国服与国际版' : '国际 Wiki 口径' }}</p>
         <p v-if="entry.sourceReference">{{ entry.sourceReference }}</p>
         <p v-if="entry.limited">有限时获取记录。<template v-if="entry.retired">已标记为绝版。</template></p>
         <a v-for="(url, i) in entry.source" :key="url" :href="url" target="_blank" rel="noopener noreferrer">来源 {{ i + 1 }} · {{ hostname(url) }} <ExternalLink :size="13" /></a>
