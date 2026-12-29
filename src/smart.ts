@@ -20,10 +20,10 @@ export function priorityScore(item: ReturnType<typeof recommend>[number], goal: 
   }
 }
 
-export function guestPlan(entries: Entry[], player: Player, goalsOnly = false) {
+export function guestPlan(entries: Entry[], player: Player, goalsOnly = false, channel = '') {
   const index = new Map(entries.map(x => [x.id, x]))
   const needs = new Map<string, { entry: Entry; guests: Entry[]; goals: number }>()
-  const guests = entries.filter(x => x.kind === 'guest'
+  const guests = entries.filter(x => x.kind === 'guest' && (!channel || x.channels?.includes(channel))
     && player.records[x.id]?.status !== 'owned' && (!goalsOnly || player.records[x.id]?.goal))
   let covered = 0
   for (const guest of guests) {

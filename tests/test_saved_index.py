@@ -17,6 +17,16 @@ class SavedIndexTests(unittest.TestCase):
         self.assertEqual({entries[c['id']]['kind'] for c in poster['conditions']
                           if c['type'] == 'entry'}, {'performer', 'facility'})
 
+    def test_facility_names_and_guest_sources(self):
+        entries = {x['id']: x for x in load(DATA/'catalog.json')}
+        names = [x['zhHans'] for x in entries.values() if x['kind'] == 'facility']
+        self.assertEqual(len(set(names)), len(names))
+        self.assertIn('露台聚会', entries['guest:mad-hatter']['channels'])
+        self.assertIn('扭蛋机玩偶', entries['guest:painter-penguin-doll']['channels'])
+        self.assertIn('春季花朵', entries['guest:duke-swallow']['channels'])
+        self.assertIn({'type':'entry', 'id':'facility:fine-wooden-table'}, entries['guest:wolf']['conditions'])
+        self.assertIn('https://kikinote.net/160179', entries['guest:wolf']['source'])
+
     def test_factual_fields_only(self):
         source = """<h2>Stove</h2><table><tr><th>Name</th><th>Price</th><th>Requirements</th></tr>
         <tr><td><br>Cloud</td><td><img src="https://example.org/Cod.png">1,200</td>

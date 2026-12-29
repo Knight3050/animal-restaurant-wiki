@@ -15,11 +15,13 @@ const index = computed(() => new Map(props.entries.map(x => [x.id, x])))
 const name = (id: string) => index.value.has(id) ? title(index.value.get(id)!) : '名称待核对'
 const kind = ref<Kind>('guest')
 const mode = ref('')
+const guestChannel = ref('')
+const guestChannels = computed(() => [...new Set(props.entries.flatMap(x => x.kind === 'guest' ? x.channels ?? [] : []))])
 const priority = ref('')
 const filters = reactive({ clover: false, whiteRose: false, seasonal: false, goldCan: false, ordinary: false })
 const limit = ref(12)
-watch([kind, priority, mode, filters], () => { limit.value = 12 })
-watch(kind, () => { priority.value = '' })
+watch([kind, priority, mode, filters, guestChannel], () => { limit.value = 12 })
+watch(kind, () => { priority.value = ''; guestChannel.value = '' })
 const editing = ref(false)
 const error = ref('')
 type NumericFields = 'stars' | 'promotion' | 'cod' | 'likes' | 'bells' | 'diamonds'
@@ -57,10 +59,12 @@ const letterFilters = computed(() => Object.values(filters).some(Boolean))
 const recommendations = computed(() => recommend(props.entries, props.player, kind.value,
   kind.value === 'letter' && letterFilters.value ? combo => combo.every(x => !x || canUse(x.material)) : undefined))
 const filtered = computed(() => {
-  const list = recommendations.value.filter(item => (!mode.value || item.level === mode.value))
+  const list = recommendations.value.filter(item => (!mode.value || item.level === mode.value)
+    && (!guestChannel.value || item.entry.channels?.includes(guestChannel.value)))
   if (kind.value === 'guest') {
-    const score = (item: typeof list[number]) => item.level === 'unavailable' ? 4
-      : item.level === 'ready' ? 0 : !item.checks.length ? 3 : props.player.records[item.entry.id]?.goal ? 1 : 2
+    const score = (item: typeof list[number]) => item.level === 'unavailable' ? 5
+      : item.level === 'ready' ? 0 : props.player.records[item.entry.id]?.goal ? 1
+      : !item.checks.length ? 4 : item.checks.every(x => x.condition.type === 'manual') ? 3 : 2
     return list.sort((a, b) => score(a) - score(b) || a.missing - b.missing)
   }
   if (priority.value === 'store') {
@@ -124,7 +128,15 @@ const priorities: Record<string, [string, string][]> = {
       </form>
     </section>
     <div class="tab-line" aria-label="推荐类型"><button v-for="item in tabs" :key="item" :class="{ active: kind === item }" @click="kind = item">{{ kinds[item] }}</button></div>
-    <GuestPlan v-if="kind === 'guest'" :entries :player @open="emit('open', $event)" />
+    <div v-if="kind === 'guest' && guestChannels.length" class="filter-row">
+      <label>招揽途径
+        <select v-model="guestChannel" aria-label="招揽途径">
+          <option value="">不限途径</option>
+          <option v-for="item in guestChannels" :key="item">{{ item }}</option>
+        </select>
+      </label>
+    </div>
+    <GuestPlan v-if="kind === 'guest'" :channel="guestChannel" :entries :player @open="emit('open', $event)" />
     <div class="filter-row recommendation-filters">
       <select v-model="mode" aria-label="推荐状态"><option value="">全部状态</option><option v-for="(label, id) in levels" :key="id" :value="id">{{ label }}</option></select>
       <select v-if="priorities[kind]" v-model="priority" aria-label="优先目标"><option value="">综合优先级</option><option v-for="[id, label] in priorities[kind]" :key="id" :value="id">{{ label }}</option></select>

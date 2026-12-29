@@ -48,7 +48,8 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
       <section v-if="entry.channels?.length" class="detail-section">
         <h3>获取途径</h3>
         <div class="chips"><span v-for="item in entry.channels" :key="item" class="pill">{{ item }}</span></div>
-        <p class="muted">包含历史获取途径，限时活动以游戏内开放情况为准。</p>
+        <p v-if="entry.channels.includes('季节花朵')" class="muted">集齐所需花朵并摆入花瓶后，其他季节也可以尝试招揽。还需满足该顾客的其他条件。</p>
+        <p v-else class="muted">包含历史获取途径，限时活动以游戏内开放情况为准。</p>
       </section>
       <p v-if="storeProgress(entry, player)">招牌商店 · {{ storeProgress(entry, player)?.text }}</p>
       <dl v-if="entry.details || entry.price || entry.sale !== undefined || entry.series || entry.version || entry.letterType || entry.facilityType || entry.benefits" class="data-grid">

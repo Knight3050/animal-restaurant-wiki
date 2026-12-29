@@ -203,7 +203,7 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
           <option value="">所有佩戴员工</option>
           <option v-for="staff in wearers" :key="staff">{{ staff }}</option>
         </select>
-        <select v-if="group === 'mementos' && channelOptions.length > 1" v-model="channel" aria-label="获取途径">
+        <select v-if="(group === 'mementos' || group === 'customers') && channelOptions.length > 1" v-model="channel" aria-label="获取途径">
           <option value="">所有获取途径</option>
           <option v-for="item in channelOptions" :key="item">{{ item }}</option>
         </select>

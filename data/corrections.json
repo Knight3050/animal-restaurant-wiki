@@ -70,7 +70,8 @@
   "guest:seal-pup": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Seal_Pup",
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "season": "冬",
     "partial": true,
@@ -112,6 +113,10 @@
       "recipe:strawberry-pudding",
       "recipe:chilled-edamame",
       "recipe:pineapple-bun"
+    ],
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
     ]
   },
   "guest:wild-duck": {
@@ -147,7 +152,8 @@
       "https://animalrestaurant.fandom.com/wiki/Old_Gene",
       "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
       "https://www.taptap.cn/moment/280465708511398650",
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "partial": true,
     "conditions": [
@@ -177,8 +183,12 @@
       }
     ],
     "zh": "老金",
-    "reviewed": "2026-12-25",
-    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
+    "reviewed": "2026-12-29",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。",
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
+    ]
   },
   "letter:picnic-photo": {
     "zh": "野餐的照片",
@@ -591,28 +601,92 @@
   "guest:duke-swallow": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "sakura"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "recipe:coconut-cassia-wine"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-spicy-crayfish"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-shaved-ice"
       }
-    ]
+    ],
+    "channels": [
+      "季节花朵",
+      "春季花朵"
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:fashionable-zebra": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "clover"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "recipe:coconut-cassia-wine"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-spicy-crayfish"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-shaved-ice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-pudding"
       }
-    ]
+    ],
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:wandering-bard": {
     "source": [
@@ -653,8 +727,12 @@
       }
     ],
     "zh": "游吟诗人",
-    "reviewed": "2026-12-25",
-    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。"
+    "reviewed": "2026-12-29",
+    "notes": "按奇奇笔记整理已知条件，游戏版本及其他要求待核对。",
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
+    ]
   },
   "guest:brown-horse": {
     "source": [
@@ -683,6 +761,18 @@
       {
         "type": "entry",
         "id": "recipe:snail-noodles"
+      },
+      {
+        "type": "entry",
+        "id": "facility:pumpkin-chest"
+      },
+      {
+        "type": "entry",
+        "id": "facility:tree-of-despair"
+      },
+      {
+        "type": "entry",
+        "id": "facility:monster-dessert"
       }
     ],
     "reviewed": "2026-12-29",
@@ -733,6 +823,10 @@
       "recipe:cold-watermelon",
       "recipe:strawberry-shaved-ice",
       "recipe:chilled-edamame"
+    ],
+    "channels": [
+      "季节花朵",
+      "春季花朵"
     ]
   },
   "guest:tapir": {
@@ -779,6 +873,10 @@
       "recipe:cn-spicy-crayfish",
       "recipe:chilled-edamame",
       "recipe:strawberry-pudding"
+    ],
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
     ]
   },
   "guest:prawny": {
@@ -792,7 +890,12 @@
         "type": "entry",
         "id": "recipe:chilled-edamame"
       }
-    ]
+    ],
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:moose": {
     "source": [
@@ -828,7 +931,11 @@
         "type": "entry",
         "id": "recipe:chilled-edamame"
       }
-    ]
+    ],
+    "channels": [
+      "季节花朵"
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:leopard": {
     "source": [
@@ -841,7 +948,12 @@
         "type": "entry",
         "id": "recipe:chilled-edamame"
       }
-    ]
+    ],
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:upturned-brows-penguin": {
     "source": [
@@ -887,6 +999,10 @@
       "recipe:strawberry-shaved-ice",
       "recipe:chilled-edamame",
       "recipe:dongpo-pork"
+    ],
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
     ]
   },
   "guest:little-koala": {
@@ -1163,6 +1279,10 @@
       {
         "type": "entry",
         "id": "recipe:roe-sushi"
+      },
+      {
+        "type": "entry",
+        "id": "facility:fine-produce"
       }
     ],
     "partial": true,
@@ -1255,6 +1375,10 @@
       "recipe:pizza",
       "recipe:porridge-jam",
       "recipe:scrambled-eggs-tomatoes"
+    ],
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
     ]
   },
   "guest:scarred-bear": {
@@ -1307,6 +1431,10 @@
       {
         "type": "entry",
         "id": "recipe:tea"
+      },
+      {
+        "type": "entry",
+        "id": "facility:elegant-window"
       }
     ],
     "partial": true,
@@ -1502,7 +1630,11 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
       "https://www.lcks.com.cn/news/818.html"
-    ]
+    ],
+    "channels": [
+      "万圣节"
+    ],
+    "reviewed": "2026-12-29"
   },
   "recipe:curry-rice": {
     "zh": "咖喱饭",
@@ -3697,6 +3829,10 @@
       {
         "type": "entry",
         "id": "recipe:fried-shrimp-sushi"
+      },
+      {
+        "type": "entry",
+        "id": "facility:lux-red-curtain"
       }
     ],
     "inferenceIds": [
@@ -3710,144 +3846,188 @@
     "kind": "guest",
     "en": "Clown",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:vampire": {
     "kind": "guest",
     "en": "Vampire",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:werewolf": {
     "kind": "guest",
     "en": "Werewolf",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:ghoul": {
     "kind": "guest",
     "en": "Ghoul",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:mummy": {
     "kind": "guest",
     "en": "Mummy",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:witch": {
     "kind": "guest",
     "en": "Witch",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:infernal-emissary": {
     "kind": "guest",
     "en": "Infernal Emissary",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:old-captain": {
     "kind": "guest",
     "en": "Old Captain",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:hopping-zombie": {
     "kind": "guest",
     "en": "Hopping Zombie",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:little-dino": {
     "kind": "guest",
     "en": "Little Dino",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:gnome-bean": {
     "kind": "guest",
     "en": "Gnome Bean",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-pika-shanshan": {
     "kind": "guest",
@@ -3863,79 +4043,103 @@
     "kind": "guest",
     "en": "Frankenpooch",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:party-skeleton": {
     "kind": "guest",
     "en": "Party Skeleton",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:invisible-bunny": {
     "kind": "guest",
     "en": "Invisible Bunny",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:little-red-riding-hood": {
     "kind": "guest",
     "en": "Little Red Riding Hood",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:little-yeti": {
     "kind": "guest",
     "en": "Little Yeti",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:ghost-soldier": {
     "kind": "guest",
     "en": "Ghost Soldier",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:grandpa-spirit-bear": {
     "kind": "guest",
@@ -3953,79 +4157,103 @@
     "kind": "guest",
     "en": "Chainsaw Puppy",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:nine-tailed-fox": {
     "kind": "guest",
     "en": "Nine-tailed Fox",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:old-fan": {
     "kind": "guest",
     "en": "Old Fan",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:old-xie": {
     "kind": "guest",
     "en": "Old Xie",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:supernatural-enthusiast": {
     "kind": "guest",
     "en": "Supernatural Enthusiast",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:exorcism-descendant": {
     "kind": "guest",
     "en": "Exorcism Descendant",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-chenghuang": {
     "kind": "guest",
@@ -4041,53 +4269,69 @@
     "kind": "guest",
     "en": "God of Wine",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:spartan-warrior": {
     "kind": "guest",
     "en": "Spartan Warrior",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:trumpeting-angel": {
     "kind": "guest",
     "en": "Trumpeting Angel",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:imp": {
     "kind": "guest",
     "en": "Imp",
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Event_Customers"
+      "https://animalrestaurant.fandom.com/wiki/Event_Customers",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "both",
     "evidence": "in-game",
     "partial": true,
-    "limited": true
+    "limited": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-sensen": {
     "kind": "guest",
@@ -4109,7 +4353,10 @@
     "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
-    "partial": true
+    "partial": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-anubis": {
     "kind": "guest",
@@ -4121,7 +4368,10 @@
     "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
-    "partial": true
+    "partial": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-fox-bride": {
     "kind": "guest",
@@ -4133,7 +4383,10 @@
     "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
-    "partial": true
+    "partial": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-granny-meng": {
     "kind": "guest",
@@ -4145,7 +4398,10 @@
     "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
-    "partial": true
+    "partial": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-xiuren-visitor": {
     "kind": "guest",
@@ -4158,7 +4414,10 @@
     "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
-    "partial": true
+    "partial": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-kelin": {
     "kind": "guest",
@@ -4171,7 +4430,10 @@
     "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
-    "partial": true
+    "partial": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-shadow-bride": {
     "kind": "guest",
@@ -4184,7 +4446,10 @@
     "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
-    "partial": true
+    "partial": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "guest:cn-starlight-godmother": {
     "kind": "guest",
@@ -4196,7 +4461,10 @@
     "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
-    "partial": true
+    "partial": true,
+    "channels": [
+      "万圣节"
+    ]
   },
   "recipe:cn-pineapple-rice": {
     "kind": "recipe",
@@ -4605,6 +4873,10 @@
       {
         "type": "entry",
         "id": "recipe:strawberry-pancake"
+      },
+      {
+        "type": "entry",
+        "id": "facility:fine-wooden-table"
       }
     ],
     "partial": true,
@@ -4792,6 +5064,10 @@
       "recipe:kimbap",
       "recipe:kebabs",
       "recipe:salmon-sushi"
+    ],
+    "channels": [
+      "季节花朵",
+      "春季花朵"
     ]
   },
   "guest:penniless-toad": {
@@ -4832,6 +5108,10 @@
       "recipe:pizza",
       "recipe:porridge-jam",
       "recipe:scrambled-eggs-tomatoes"
+    ],
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
     ]
   },
   "guest:cher": {
@@ -4872,6 +5152,10 @@
       "recipe:pizza",
       "recipe:porridge-jam",
       "recipe:scrambled-eggs-tomatoes"
+    ],
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
     ]
   },
   "guest:terrier": {
@@ -4914,6 +5198,10 @@
       {
         "type": "entry",
         "id": "recipe:croissant"
+      },
+      {
+        "type": "entry",
+        "id": "facility:celebrity-chef"
       }
     ],
     "partial": true,
@@ -4941,6 +5229,10 @@
       {
         "type": "entry",
         "id": "recipe:kimbap"
+      },
+      {
+        "type": "entry",
+        "id": "facility:lavish-cakes"
       }
     ],
     "partial": true,
@@ -5042,6 +5334,14 @@
       {
         "type": "entry",
         "id": "recipe:ramen"
+      },
+      {
+        "type": "entry",
+        "id": "facility:cozy-round-rug"
+      },
+      {
+        "type": "entry",
+        "id": "facility:artsy-table"
       }
     ],
     "partial": true,
@@ -5113,6 +5413,10 @@
       {
         "type": "entry",
         "id": "recipe:roe-sushi"
+      },
+      {
+        "type": "entry",
+        "id": "facility:advanced-counter"
       }
     ],
     "partial": true,
@@ -5144,6 +5448,10 @@
       {
         "type": "entry",
         "id": "recipe:whiskey"
+      },
+      {
+        "type": "entry",
+        "id": "facility:lux-shade"
       }
     ],
     "partial": true,
@@ -5273,6 +5581,10 @@
       "recipe:pizza",
       "recipe:fried-rice",
       "recipe:montblanc"
+    ],
+    "channels": [
+      "季节花朵",
+      "春季花朵"
     ]
   },
   "guest:little-turtle": {
@@ -5313,6 +5625,10 @@
       "recipe:pizza",
       "recipe:fried-rice",
       "recipe:montblanc"
+    ],
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
     ]
   },
   "guest:devil-squirrel": {
@@ -5353,6 +5669,10 @@
       "recipe:pizza",
       "recipe:fried-rice",
       "recipe:montblanc"
+    ],
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
     ]
   },
   "guest:lady-snow-fox": {
@@ -5393,6 +5713,10 @@
       "recipe:pizza",
       "recipe:fried-rice",
       "recipe:montblanc"
+    ],
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
     ]
   },
   "guest:dachshund": {
@@ -5412,6 +5736,10 @@
       {
         "type": "entry",
         "id": "recipe:ramen"
+      },
+      {
+        "type": "entry",
+        "id": "facility:fine-liquor"
       }
     ],
     "partial": true,
@@ -5435,6 +5763,16 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
       "https://kikinote.net/160179"
+    ],
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "letter:party-puppys-response"
+      },
+      {
+        "type": "entry",
+        "id": "facility:eagle-express"
+      }
     ]
   },
   "guest:sloth": {
@@ -5564,6 +5902,10 @@
       {
         "type": "entry",
         "id": "recipe:fried-rice"
+      },
+      {
+        "type": "entry",
+        "id": "facility:simple-barbecue"
       }
     ],
     "partial": true,
@@ -5810,6 +6152,10 @@
       {
         "type": "entry",
         "id": "recipe:avocado-sandwich"
+      },
+      {
+        "type": "entry",
+        "id": "facility:starry-fantasy"
       }
     ],
     "partial": true,
@@ -5991,6 +6337,10 @@
       {
         "type": "entry",
         "id": "recipe:iced-lemon-tea"
+      },
+      {
+        "type": "entry",
+        "id": "facility:mushroom-forest"
       }
     ],
     "partial": true,
@@ -6011,6 +6361,14 @@
       {
         "type": "entry",
         "id": "recipe:buckwheat-noodles"
+      },
+      {
+        "type": "entry",
+        "id": "facility:the-days-of-old"
+      },
+      {
+        "type": "entry",
+        "id": "facility:mushroom-love"
       }
     ],
     "partial": true,
@@ -6032,6 +6390,10 @@
       {
         "type": "entry",
         "id": "recipe:orange-juice"
+      },
+      {
+        "type": "manual",
+        "label": "在露台举办聚会招揽"
       }
     ],
     "partial": true,
@@ -6043,6 +6405,9 @@
     "inferenceIds": [
       "recipe:matcha-cake-roll",
       "recipe:orange-juice"
+    ],
+    "channels": [
+      "露台聚会"
     ]
   },
   "guest:capybara": {
@@ -6315,6 +6680,10 @@
       "recipe:meat-egg-and-mushroom-beancurd-roll",
       "recipe:bouquet-cake",
       "recipe:boneless-chicken-tenders"
+    ],
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
     ]
   },
   "guest:weeping-croc": {
@@ -6457,6 +6826,10 @@
       {
         "type": "stars",
         "min": 2800
+      },
+      {
+        "type": "entry",
+        "id": "facility:artsy-table"
       }
     ],
     "partial": true,
@@ -14503,7 +14876,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Concert"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "花朵告示牌"
+    ]
   },
   "facility:fruitful-achievements": {
     "series": "元气水果",
@@ -25450,7 +25826,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Courtyard"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "礼物泰迪熊"
+    ]
   },
   "facility:secret-mirror": {
     "series": "其他",
@@ -26717,7 +27096,10 @@
     },
     "details": {
       "设施等级": 4
-    }
+    },
+    "aliases": [
+      "美酒"
+    ]
   },
   "facility:duckling-gathering": {
     "series": "奇幻派对",
@@ -26967,7 +27349,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Garden"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "圣诞长桌"
+    ]
   },
   "facility:oriental-long-table": {
     "series": "灶台福气",
@@ -36737,7 +37122,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "圣诞树"
+    ]
   },
   "facility:rock-garden": {
     "series": "灶台福气",
@@ -37964,7 +38352,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "观星"
+    ]
   },
   "facility:soaring-airship": {
     "series": "蒸汽动力",
@@ -38480,7 +38871,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Restaurant"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "美酒"
+    ]
   },
   "facility:magic-drink": {
     "series": "奇妙午夜",
@@ -39237,7 +39631,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Takeout"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "花朵告示牌"
+    ]
   },
   "facility:log-snack-rack": {
     "series": "原木风光",
@@ -41221,7 +41618,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Terrace"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "圣诞长桌"
+    ]
   },
   "facility:lively-reunion-table": {
     "series": "灶台福气",
@@ -43579,7 +43979,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Terrace"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "观星"
+    ]
   },
   "facility:bear-telescope": {
     "series": "温暖烘焙",
@@ -44034,7 +44437,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Terrace"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "礼物泰迪熊"
+    ]
   },
   "facility:flower-umbrella-rack": {
     "series": "奇幻派对",
@@ -44359,7 +44765,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Vegetable_Garden"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "木制蔬菜架"
+    ]
   },
   "facility:handmade-vegetable-rack": {
     "series": "格纹物语",
@@ -44954,7 +45363,10 @@
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Vegetable_Garden"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "aliases": [
+      "木制蔬菜架"
+    ]
   },
   "facility:homey-warehouse": {
     "series": "格纹物语",
@@ -66598,5 +67010,2751 @@
         "id": "facility:openwork-screen"
       }
     ]
+  },
+  "guest:little-beagle": {
+    "channels": [
+      "季节花朵",
+      "春季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:platypus": {
+    "channels": [
+      "季节花朵",
+      "春季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:bigmouth-bird": {
+    "channels": [
+      "季节花朵",
+      "春季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:night-heron": {
+    "channels": [
+      "季节花朵",
+      "春季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:goober": {
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:uncle-marty": {
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:sheltie": {
+    "channels": [
+      "季节花朵",
+      "夏季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Updates",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:binturong": {
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:donkey": {
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:prince-secretarybird": {
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:opossum-mom": {
+    "channels": [
+      "季节花朵",
+      "秋季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:mister-tibetan-fox": {
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "snowflake"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "recipe:coconut-cassia-wine"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-spicy-crayfish"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:roast-turkey"
+      }
+    ],
+    "partial": true
+  },
+  "guest:arctic-wolf": {
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:mole": {
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:forest-ranger-tibetan-mastiff": {
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:white-bat": {
+    "channels": [
+      "季节花朵",
+      "冬季花朵"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:painter-penguin-doll": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:kimono-goose": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:unyoung-lady": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:hip-hop-toad": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:picnic-lop-eared-rabbit": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:sporty-dog": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:indoor-toad": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:uniformed-shiba-puppy": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:uniformed-yorkie-pup": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:student-samoyed": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:bully-husky": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:student-president-merle-border-collie": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:hanfu-white-bunny": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:starstruck-corgi": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:ballet-piggy": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:lucky-customer": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:prospero": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:hale": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:wild-duck-navigator": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:little-racer": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:tropical-island": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:white-shiba-bride": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:shiba-groom": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:little-turtle-sailor": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:kungfu-kid": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:part-timer-cici": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:little-lady": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:magic-chihuahua": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:gentleman-dobermann": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:sweet-nurse": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:sleeping-baby-elephant": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:demure-maiden": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:little-fox-in-raincoat": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:frog-prince": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:volleyball-second-spiker": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:frosting-elf": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:clockwork-penguin": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:snow-queen": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:lucky-curly": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:mister-fox": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:unicorn": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:hot-dog-promoter": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:cowboy-fennec-fox": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:cha-cha-scotch-collie": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:fragrant-fairy": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:rising-star-curly": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:moon-goddess": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:ditzy-crocheter": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:mime-actor": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:trainee-postman": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:phantom-of-the-raccoon": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:miss-hydrangea": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:tuxedo-thief": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:forest-elf": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:reindeer-curly": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:apple-girl": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:rotund-little-snowman": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:peach-garden-eldest-brother": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:peach-garden-middle-brother": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:peach-garden-youngest-brother": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:fisherman-old-gin": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:green-snorkeler": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:strawberry-sweetie": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:bee-puppy": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:summer-waitress": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:street-artist": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:novice-baker": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:black-shiba-pilot": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:formal-granny-wolf": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:strange-doll": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:exotic-dancer": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:sideline-piggy": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:lady-yellow-rose": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:king-chihuahua": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:little-bunny-bear": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:water-loving-dalmatian": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:starlight-researcher": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:candy-emissary": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:madam-white-snake": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:xu-xian": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:speckled-pig-caveman": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:lion-farmer": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:scientist-terrier": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:super-pitcher": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:mysterious-detective": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:nameless-swordsman": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:qipao-granny-wolf": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:gentle-poet": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:mural-artist": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:greedy-hedgehog-doll-figure": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:ranger-squirrel": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ],
+    "partial": true
+  },
+  "guest:countess": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:soprano-performer": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:velvet-bean": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:skilled-handyman": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:ace-mixologist": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:pirate-stoat": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:yuki-onna": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:barista": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:basketball-forward": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:autumn-quokka": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:balloon-artist": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:miss-florist": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:bathrobe-platypus": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:christmas-tree-donny": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:candy-salesman": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:shentu": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:yulei": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:red-panda-tour-guide": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:super-gamer": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:artisan-gardener": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:cheerleading-team-member": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:the-thinker": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:dean-of-students": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:director-moose": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:football-captain": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:top-notch-makeup-artist": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:post-apocalyptic-enthusiast": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:novice-camper": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:master-ventriloquist": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:nutcracker-soldier": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:forest-goddess": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:patient-001": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:meditation-guru": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:graduate": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:marathon-runner": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:yo-yo-youth": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:super-surfer": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:bashful-maiden": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:fashion-designer": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:stern-christmas-tree": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:snowy-night-courier": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:christmas-night-returnee": {
+    "channels": [
+      "扭蛋机玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "从扭蛋机收集对应玩偶，满足召唤要求"
+      }
+    ]
+  },
+  "guest:hoppy-the-pika": {
+    "channels": [
+      "露台聚会"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "在露台举办聚会招揽"
+      }
+    ]
+  },
+  "guest:bouncy-the-pika": {
+    "channels": [
+      "露台聚会"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "在露台举办聚会招揽"
+      }
+    ]
+  },
+  "guest:sunny": {
+    "channels": [
+      "露台聚会"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "在露台举办聚会招揽"
+      }
+    ]
+  },
+  "guest:mad-hatter": {
+    "channels": [
+      "露台聚会"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "在露台举办聚会招揽"
+      }
+    ]
+  },
+  "special:halloween-ragdoll": {
+    "channels": [
+      "万圣节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:new-year-mouse": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:rascal": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:rascals-dad": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:rascals-mom": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:new-year-calf": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:tiger-of-blessings": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:auspicious-bunny": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:blessed-dragon": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:felicity-nuwa": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:luckyhoof": {
+    "channels": [
+      "春节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:christmas-elf": {
+    "channels": [
+      "圣诞节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:snowball-2": {
+    "channels": [
+      "圣诞节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:cowherd": {
+    "channels": [
+      "七夕"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:weaver-girl": {
+    "channels": [
+      "七夕"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:dani": {
+    "channels": [
+      "盲盒活动"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:prince-michael": {
+    "channels": [
+      "周年庆"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:sugar-glider-mimi": {
+    "channels": [
+      "周年庆"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:mochi": {
+    "channels": [
+      "周年庆"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:aten": {
+    "channels": [
+      "集章拼图活动"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "special:otter-dodo": {
+    "channels": [
+      "儿童节"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:miss-fawn": {
+    "channels": [
+      "通行证玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "核对通行证活动的玩偶收集进度"
+      }
+    ]
+  },
+  "guest:ryan": {
+    "channels": [
+      "通行证玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "核对通行证活动的玩偶收集进度"
+      }
+    ]
+  },
+  "guest:shelly": {
+    "channels": [
+      "通行证玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "核对通行证活动的玩偶收集进度"
+      }
+    ]
+  },
+  "guest:miss-linsang": {
+    "channels": [
+      "通行证玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "核对通行证活动的玩偶收集进度"
+      }
+    ]
+  },
+  "guest:puff": {
+    "channels": [
+      "通行证玩偶"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "manual",
+        "label": "核对通行证活动的玩偶收集进度"
+      }
+    ]
+  },
+  "guest:sheep": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "facility:casual-log"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:fries"
+      }
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:penguin": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "facility:high-end-fridge"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:little-black-dog": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "facility:modern-barbecue"
+      },
+      {
+        "type": "entry",
+        "id": "facility:rotating-barbecue"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:cheshire-cat": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "facility:fine-liquor"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:dalmatian": {
+    "conditions": [
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "daisy"
+          },
+          {
+            "material": "rose"
+          },
+          {
+            "material": "bluebell"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "facility:fairy-bluebells"
+      }
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:green-hat-gnome": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "facility:river-god-pond"
+      },
+      {
+        "type": "entry",
+        "id": "facility:bastet-fountain"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:little-lion": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "facility:blue-folding-curtain"
+      },
+      {
+        "type": "entry",
+        "id": "facility:dreams-of-tattered-leaves"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:coconut-cassia-wine"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-spicy-crayfish"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "facility:christmas-tree": {
+    "aliases": [
+      "圣诞树"
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Facilities/Courtyard"
+    ],
+    "reviewed": "2026-12-29"
   }
 }

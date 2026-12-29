@@ -4,11 +4,11 @@ import { ChevronRight, Target } from 'lucide-vue-next'
 import { guestPlan } from './smart.ts'
 import { kinds, title, type Entry, type Player } from './model.ts'
 
-const props = defineProps<{ entries: Entry[]; player: Player; compact?: boolean }>()
+const props = defineProps<{ entries: Entry[]; player: Player; compact?: boolean; channel?: string }>()
 const emit = defineEmits<{ open: [id: string] }>()
 const goalsOnly = ref(false)
 const expanded = ref(false)
-const plan = computed(() => guestPlan(props.entries, props.player, goalsOnly.value))
+const plan = computed(() => guestPlan(props.entries, props.player, goalsOnly.value, props.channel))
 </script>
 
 <template>
@@ -18,7 +18,7 @@ const plan = computed(() => guestPlan(props.entries, props.player, goalsOnly.val
       <a v-if="compact" class="text-link" href="#smart">更多</a>
       <label v-else class="check-label"><input v-model="goalsOnly" type="checkbox" /> 仅目标顾客</label>
     </div>
-    <p class="muted">本站未获得的顾客共 {{ plan.total }} 位，其中 {{ plan.covered }} 位已录入部分或全部条件。</p>
+    <p class="muted">{{ channel || (goalsOnly ? '目标中' : '本站') }}未获得的顾客共 {{ plan.total }} 位，其中 {{ plan.covered }} 位已录入部分或全部条件。</p>
     <p v-if="plan.items.length" class="muted">优先列出目标顾客需要的项目，再按涉及人数排序。点开可更新收集状态。</p>
     <button v-for="item in plan.items.slice(0, compact ? 3 : expanded ? undefined : 5)" :key="item.entry.id"
       class="home-row" @click="emit('open', item.entry.id)">

@@ -264,3 +264,17 @@ test('store shortfalls use the correct currency without blocking alternate route
   assert.equal(storeProgress(item, player)?.rank, 0)
   assert.equal(storeProgress({ ...item, channels: ['扭蛋机'] }, player), undefined)
 })
+
+test('guest plans count only guests in the selected channel without imposing a season lock', () => {
+  const spring = { ...guest, season: '春' as const, channels: ['季节花朵', '春季花朵'] }
+  const terrace = { ...guest, id: 'guest:party', channels: ['露台聚会'] }
+  const player = blank()
+  player.resources.season = '冬'
+  const entries = [spring, terrace, recipe]
+  const plan = guestPlan(entries, player, false, '春季花朵')
+  assert.equal(plan.total, 1)
+  assert.deepEqual(plan.items[0].guests, [spring])
+  assert.equal(guestPlan(entries, player).total, 2)
+  record(player, [spring.id], 'owned')
+  assert.equal(guestPlan(entries, player, false, '季节花朵').total, 0)
+})
