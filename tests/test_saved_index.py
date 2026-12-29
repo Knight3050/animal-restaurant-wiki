@@ -1,0 +1,34 @@
+import unittest
+from scripts.saved_index import tables, letters, costs
+from scripts.catalog import load, DATA
+
+
+class SavedIndexTests(unittest.TestCase):
+    def test_factual_fields_only(self):
+        source = """<h2>Stove</h2><table><tr><th>Name</th><th>Price</th><th>Requirements</th></tr>
+        <tr><td><br>Cloud</td><td><img src="https://example.org/Cod.png">1,200</td>
+        <td><img src="https://example.org/Rating.png">200</td></tr></table>"""
+        heading, name, _, cells = next(tables(source))
+        self.assertEqual((heading, name), ('Stove','Cloud'))
+        self.assertEqual(costs(cells), {'price':{'amount':1200,'currency':'鱼干'},
+                                        'conditions':[{'type':'stars','min':200}]})
+        cells['Requirements']['images'] = []
+        self.assertNotIn('conditions', costs(cells))
+
+    def test_nested_letter_group(self):
+        source = """<h1><span id="Customers.27_Letters"></span></h1>
+        <h2><span class="mw-headline" id="a"><a>Fox</a></span></h2>
+        <h3>Fox 2</h3><table><tr><th>Combination(s)</th></tr></table>"""
+        name, section, family, _ = next(letters(source))
+        self.assertEqual((name, section, family), ('Fox 2','guests','Fox'))
+
+    def test_catalog_references_survive_import(self):
+        entries = {x['id']: x for x in load(DATA/'catalog.json')}
+        slots = [key for page in load(DATA/'catalog-order.json')['regularGuestPages']
+                 for row in page for key in row if key]
+        self.assertTrue(all(entries[key]['kind']=='guest' for key in slots))
+        self.assertTrue(set(load(DATA/'default-collection.json')['ownedIds']) <= entries.keys())
+        self.assertEqual(entries['letter:luckys-letter']['letterSection'], 'staff')
+        self.assertTrue(entries['special:otter-dodo']['hiddenUntilUnlock'])
+        self.assertIn('guest:monk-vulture', entries)
+        self.assertIn('recipe:christmas-tree-salad', entries)

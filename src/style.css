@@ -281,6 +281,7 @@ input[type=checkbox], input[type=radio] { accent-color: var(--green-deep); width
 .entry-grid .is-goal { border-color: #c89330; box-shadow: inset 0 0 0 1px #c89330; }
 .entry-grid:not(.list-mode) .card-info > :not(strong) { display: none; }
 .entry-grid:not(.list-mode) .card-info { padding: 8px 5px 8px 0; }
+.catalog-level .button { overflow-wrap: anywhere; max-width: 100%; }
 .entry-grid:not(.list-mode) .card-info strong { white-space: normal; overflow-wrap: anywhere; font-size: .9rem; }
 .entry-grid:not(.list-mode) .card-check { padding: 10px 4px; }
 .entry-grid:not(.list-mode) .entry-actions { padding: 2px 4px 5px; }

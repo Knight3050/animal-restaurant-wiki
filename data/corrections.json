@@ -1042,7 +1042,7 @@
   },
   "letter:cn-serval-love-notes-1": {
     "kind": "letter",
-    "en": "",
+    "en": "Serval's Love Notes 1",
     "zh": "薮猫恋爱笔记1",
     "edition": "cn",
     "letterType": "系列信件",
@@ -1062,12 +1062,14 @@
     ],
     "notes": "国服玩家记录的备选配方，尚未核对全部前置条件。",
     "source": [
-      "https://www.taptap.cn/moment/702540753045293218"
-    ]
+      "https://www.taptap.cn/moment/702540753045293218",
+      "https://animalrestaurant.fandom.com/wiki/Letters"
+    ],
+    "reviewed": "2026-12-29"
   },
   "letter:cn-ragdoll-photo-5": {
     "kind": "letter",
-    "en": "",
+    "en": "Ragdoll's Picture 5",
     "zh": "小布偶的照片5",
     "edition": "cn",
     "letterType": "系列信件",
@@ -1076,12 +1078,14 @@
     "partial": true,
     "notes": "国服玩家记录的 2026 万圣节新增信件，据报需要活动信件和金水壶。具体活动前置仍待核实。",
     "source": [
-      "https://www.taptap.cn/moment/702540753045293218"
-    ]
+      "https://www.taptap.cn/moment/702540753045293218",
+      "https://animalrestaurant.fandom.com/wiki/Letters"
+    ],
+    "reviewed": "2026-12-29"
   },
   "letter:cn-ragdoll-photo-6": {
     "kind": "letter",
-    "en": "",
+    "en": "Ragdoll's Picture 6",
     "zh": "小布偶的照片6",
     "edition": "cn",
     "letterType": "系列信件",
@@ -1090,12 +1094,14 @@
     "partial": true,
     "notes": "国服玩家记录的 2026 万圣节新增信件，据报需要活动信件和金水壶。具体活动前置仍待核实。",
     "source": [
-      "https://www.taptap.cn/moment/702540753045293218"
-    ]
+      "https://www.taptap.cn/moment/702540753045293218",
+      "https://animalrestaurant.fandom.com/wiki/Letters"
+    ],
+    "reviewed": "2026-12-29"
   },
   "letter:cn-ragdoll-photo-7": {
     "kind": "letter",
-    "en": "",
+    "en": "Ragdoll's Picture 7",
     "zh": "小布偶的照片7",
     "edition": "cn",
     "letterType": "系列信件",
@@ -1104,8 +1110,10 @@
     "partial": true,
     "notes": "国服玩家记录的 2026 万圣节新增信件，据报需要活动信件和金水壶。具体活动前置仍待核实。",
     "source": [
-      "https://www.taptap.cn/moment/702540753045293218"
-    ]
+      "https://www.taptap.cn/moment/702540753045293218",
+      "https://animalrestaurant.fandom.com/wiki/Letters"
+    ],
+    "reviewed": "2026-12-29"
   },
   "booth:stray-wild-panda": {
     "zh": "野生流浪熊猫",
@@ -2604,208 +2612,232 @@
   },
   "guest:cn-wolf-judge": {
     "kind": "guest",
-    "en": "",
-    "source": [],
+    "en": "Wolf Magistrate",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
   },
   "guest:cn-anubis": {
     "kind": "guest",
-    "en": "",
-    "source": [],
+    "en": "Anubis",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
   },
   "guest:cn-fox-bride": {
     "kind": "guest",
-    "en": "",
-    "source": [],
+    "en": "Fox Bride",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
   },
   "guest:cn-granny-meng": {
     "kind": "guest",
-    "en": "",
-    "source": [],
+    "en": "Granny Meng",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
   },
   "guest:cn-xiuren-visitor": {
     "kind": "guest",
-    "en": "",
+    "en": "Rusty Customer",
     "source": [
-      "https://www.sina.cn/news/detail/5357599589405232.html"
+      "https://www.sina.cn/news/detail/5357599589405232.html",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
   },
   "guest:cn-kelin": {
     "kind": "guest",
-    "en": "",
+    "en": "Colin",
     "source": [
-      "https://www.sina.cn/news/detail/5357599589405232.html"
+      "https://www.sina.cn/news/detail/5357599589405232.html",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
   },
   "guest:cn-shadow-bride": {
     "kind": "guest",
-    "en": "",
+    "en": "Shadowy Bride",
     "source": [
-      "https://www.sina.cn/news/detail/5357599589405232.html"
+      "https://www.sina.cn/news/detail/5357599589405232.html",
+      "https://animalrestaurant.fandom.com/wiki/Customers"
     ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
   },
   "guest:cn-starlight-godmother": {
     "kind": "guest",
-    "en": "",
-    "source": [],
+    "en": "Starlight Godmother",
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers"
+    ],
     "sourceReference": "微信小程序「顾客」图鉴截图",
-    "reviewed": "2026-12-05",
+    "reviewed": "2026-12-29",
     "edition": "cn",
     "evidence": "in-game",
     "partial": true
   },
   "recipe:cn-pineapple-rice": {
     "kind": "recipe",
-    "en": "",
+    "en": "Pineapple Rice",
     "zh": "菠萝饭",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-spicy-crayfish": {
     "kind": "recipe",
-    "en": "",
+    "en": "Spicy Crawdads",
     "zh": "麻辣小龙虾",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-bak-kut-teh": {
     "kind": "recipe",
-    "en": "",
+    "en": "Bah Kut Teh",
     "zh": "肉骨茶",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-bobo-chicken": {
     "kind": "recipe",
-    "en": "",
+    "en": "Spicy Chicken Skewers",
     "zh": "钵钵鸡",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-eight-treasure-rice": {
     "kind": "recipe",
-    "en": "",
+    "en": "Eight Treasure Rice Pudding",
     "zh": "八宝饭",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-cookies": {
     "kind": "recipe",
-    "en": "",
+    "en": "Cookies",
     "zh": "饼干",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-brown-sugar-cake": {
     "kind": "recipe",
-    "en": "",
+    "en": "Glutinous Rice Cake",
     "zh": "红糖糍粑",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-mango-sticky-rice": {
     "kind": "recipe",
-    "en": "",
+    "en": "Mango Sticky Rice",
     "zh": "芒果糯米饭",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-banana-split": {
     "kind": "recipe",
-    "en": "",
+    "en": "Banana Boat",
     "zh": "香蕉船",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-shumai": {
     "kind": "recipe",
-    "en": "",
+    "en": "Shumai",
     "zh": "烧卖",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
   "recipe:cn-pumpkin-soup": {
     "kind": "recipe",
-    "en": "",
+    "en": "Pumpkin Soup",
     "zh": "奶油南瓜汤",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true
   },
@@ -2859,12 +2891,13 @@
   },
   "letter:cn-old-notebook-2": {
     "kind": "letter",
-    "en": "",
+    "en": "Old Journal Page 2",
     "zh": "一页旧手账2",
     "source": [
-      "https://kikinote.net/160179"
+      "https://kikinote.net/160179",
+      "https://animalrestaurant.fandom.com/wiki/Letters"
     ],
-    "reviewed": "2026-12-25",
+    "reviewed": "2026-12-29",
     "evidence": "community",
     "partial": true,
     "letterType": "系列信件",

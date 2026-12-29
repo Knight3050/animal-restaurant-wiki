@@ -45,14 +45,36 @@ const letterCategories = computed(() => [...new Set(sectionLetters.value.map(ite
 const selectedFamily = computed(() => letterCategories.value.includes(family.value) ? family.value : letterCategories.value[0])
 const facilityAreas = computed(() => [...new Set([...facilityLocations, ...groupEntries.value.flatMap(entry => entry.area ? [entry.area] : [])])])
 const locationEntries = computed(() => tabEntries.value.filter(entry => inFacilityLocation(entry, facilityLocation.value)))
-const facilityParts = computed(() => [...new Set(locationEntries.value.flatMap(entry => entry.facilityType ? [entry.facilityType] : []))])
+const partNames: Record<string,string> = {
+  'Automatic Sprinkler':'自动洒水器', Bar:'吧台', Barbecue:'烧烤架', Cabinet:'橱柜', 'Coffee Bar':'咖啡台',
+  'Cold Food Section':'冷食区', 'Conveyor Belts':'传送带', Counter:'料理台', Cupboard:'碗橱', Curtains:'窗帘',
+  'Decor (Floor)':'地面装饰', 'Decor (Wall)':'墙面装饰', Decoration:'装饰', Desk:'桌子', 'Dessert Bar':'甜品台',
+  'Display Stand':'展示台', Door:'门', 'Drink Cabinet':'饮料柜', Fence:'篱笆', Fences:'围栏',
+  'Field Mat':'田间地垫', 'Field Scarecrows':'稻草人', 'Fixed Wall Decor':'固定墙饰', 'Floor Decorations':'地面装饰',
+  'Floor Lamp':'落地灯', Flowerbed:'花圃', Fridge:'冰箱', 'Friends Board':'好友栏', 'Fruit Cabinet':'水果柜',
+  Gachapon:'扭蛋机', 'Game Machine':'游戏机', 'Garden Table':'花园餐桌', 'Gathering Long Table':'聚餐长桌',
+  'Gathering Table':'聚餐桌', Goods:'杂物', 'House Type':'房屋', 'Ice Cream':'冰淇淋机', 'Kitchen Rack':'厨房置物架',
+  'Large Furniture':'大型家具', Lights:'灯光', 'Long Fences':'长围栏', Mailbox:'信箱', Mat:'地垫',
+  'Meal Side Cabinet':'餐边柜', 'Mini Warehouses':'小仓库', 'Mysterious Bird Nest':'神秘鸟窝',
+  'Mystery Food Trucks':'神秘餐车', 'Open Air Cinema':'露天影院', 'Order Boxes':'订单箱', Oven:'烤箱',
+  Path:'小路', 'Pet Houses':'宠物小屋', 'Pet Paradise':'宠物乐园', Plant:'绿植', Plants:'植物',
+  'Playbill Board':'海报栏', 'Provision Table':'备餐台', Refrigerator:'冰箱', 'Resting Area':'休息区',
+  Seating:'座位', 'Self-serve Drinks':'自助饮料', 'Short Fences':'短围栏', 'Signature Store':'招牌商店',
+  Sink:'水槽', 'Sliding Doors':'推拉门', 'Snack Cabinet':'零食柜', 'Snack Counter':'小吃台', Speaker:'喇叭',
+  Stairs:'楼梯', Stool:'凳子', Stove:'炉灶', Table:'餐桌', 'Takeout Counter':'外卖柜台', Telescope:'望远镜',
+  'Ticket Booth':'售票亭', 'Time Clock':'打卡机', 'Tip Desk':'小费台', 'Trash Can':'垃圾桶', Trophies:'奖杯',
+  'Truck-Side Decorations':'餐车装饰', 'Vegetable Racks':'蔬菜架', 'Wall Decor':'墙饰', 'Wall Hangings':'壁挂',
+  Wallpaper:'壁纸', 'Water Fountain':'喷泉', Window:'窗户', 'Wishing Well':'许愿池',
+}
+const partName = (entry: Entry) => entry.facilityType && (partNames[entry.facilityType] ?? entry.facilityType)
+const facilityParts = computed(() => [...new Set(locationEntries.value.flatMap(entry => partName(entry) ? [partName(entry)!] : []))])
 const scope = computed(() => {
   if (inSeriesLetters.value) return sectionLetters.value.filter(item => letterFamily(item).name === selectedFamily.value)
-  if (props.group === 'facilities') return locationEntries.value.filter(item => !facilityPart.value || item.facilityType === facilityPart.value)
+  if (props.group === 'facilities') return locationEntries.value.filter(item => !facilityPart.value || partName(item) === facilityPart.value)
   return tabEntries.value
 })
 const byTheme = computed(() => props.group === 'facilities' && !facilityPart.value)
-const themeName = (entry: Entry) => entry.series && hasChineseText(entry.series) ? entry.series : '主题待核对'
+const themeName = (entry: Entry) => entry.series || '主题待核对'
 const ordered = computed(() => {
   const entries = orderByCatalog(scope.value, props.group)
   if (!byTheme.value) return entries
@@ -66,13 +88,17 @@ const ordered = computed(() => {
   return [...themes.values()].flat()
 })
 
-const gameTotal = computed(() => ({ customers: 494, mementos: 1073 })[props.group as 'customers' | 'mementos'])
+const referenceTotals: Record<string, number> = { customers: 494, mementos: 1073, letters: 266 }
+const gameTotal = computed(() => referenceTotals[props.group])
+const hiddenOnly = ref(false)
+const hiddenCount = computed(() => scope.value.filter(entry => entry.hiddenUntilUnlock).length)
 const gameGroupCount = computed(() => groupEntries.value.filter(chineseTitle).length)
 const areas = computed(() => props.group === 'facilities' ? [] : [...new Set(scope.value.flatMap(x => x.area ? [x.area] : []))].sort())
-const seriesNames = computed(() => inSeriesLetters.value ? [] : [...new Set(scope.value.flatMap(x => x.series && hasChineseText(x.series) && (!area.value || x.area === area.value) ? [x.series] : []))].sort())
+const seriesNames = computed(() => inSeriesLetters.value ? [] : [...new Set(scope.value.flatMap(x => x.series && (!area.value || x.area === area.value) ? [x.series] : []))].sort())
 const currencies = computed(() => [...new Set(scope.value.flatMap(x => x.price ? [x.price.currency] : []))])
 const results = computed(() => ordered.value.filter(x => {
   const personal = props.player.records[x.id]
+  if (hiddenOnly.value && !x.hiddenUntilUnlock) return false
   if (query.value && !matches(x, query.value)) return false
   if (kind.value && x.kind !== kind.value) return false
   if (status.value && collectionStatus(personal?.status) !== status.value) return false
@@ -101,6 +127,7 @@ const picked = computed(() => visible.value.filter(x => selected.value.has(x.id)
 watch(letterSection, () => { family.value = '' })
 watch(facilityLocation, () => { facilityPart.value = ''; series.value = '' })
 watch([() => props.group, () => props.subgroup], ([value]) => {
+  hiddenOnly.value = false
   kind.value = ''; area.value = ''; series.value = ''
   attribute.value = ''; currency.value = ''; budget.value = ''
   goals.value = value === 'goals'
@@ -111,7 +138,7 @@ watch(() => props.searchRevision, () => {
   page.value = 1
   selected.value = new Set()
 })
-watch([query, () => props.group, () => props.subgroup, letterSection, family, facilityLocation, facilityPart, kind, status, ready, area, series, currency, budget, attribute, goals], () => {
+watch([query, hiddenOnly, () => props.group, () => props.subgroup, letterSection, family, facilityLocation, facilityPart, kind, status, ready, area, series, currency, budget, attribute, goals], () => {
   page.value = 1
   selected.value = new Set()
 })
@@ -137,7 +164,7 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
       <a v-for="item in groups" :key="item.id" :class="{ active: group === item.id }" :aria-current="group === item.id ? 'page' : undefined" :href="'#catalog/' + item.id">{{ item.name }}</a>
     </div>
     <div v-if="tabs" class="tab-line catalog-subgroups" role="group" :aria-label="(activeGroup?.name ?? '') + '分类'">
-      <a v-for="tab in tabs" :key="tab.id" :class="{ active: activeTab?.id === tab.id }" :aria-current="activeTab?.id === tab.id ? 'page' : undefined" :href="'#catalog/' + group + '/' + tab.id">{{ tab.name }}</a>
+      <a v-for="tab in tabs.filter(t => t.id !== 'unclassified' || groupEntries.some(x => !x.letterType))" :key="tab.id" :class="{ active: activeTab?.id === tab.id }" :aria-current="activeTab?.id === tab.id ? 'page' : undefined" :href="'#catalog/' + group + '/' + tab.id">{{ tab.name }}</a>
     </div>
     <template v-if="inSeriesLetters">
       <div class="tab-line catalog-subgroups" role="group" aria-label="系列信件分类">
@@ -156,7 +183,7 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
         <button v-for="part in facilityParts" :key="part" class="button" type="button" :aria-pressed="facilityPart === part" @click="facilityPart = part">{{ part }}</button>
       </div>
     </template>
-    <p v-if="gameTotal" class="coverage-note catalog-coverage">微信小程序{{ activeGroup?.name }}图鉴 {{ gameTotal }} 项 · 本站{{ activeGroup?.name }}已录入 {{ gameGroupCount }} 项中文名</p>
+    <p v-if="gameTotal" class="coverage-note catalog-coverage">游戏截图 {{ gameTotal }} 项 · 本站{{ activeGroup?.name }}索引 {{ groupEntries.length }} 项，其中 {{ gameGroupCount }} 项有中文名。隐藏条目和版本差异会影响总数。</p>
     <GuestSlotEditor v-if="group === 'customers' && activeTab?.id === 'guest'" :entries />
     <details v-if="group === 'search'" class="panel filter-panel pending-releases">
       <summary>新版本待补充（{{ pending.length }} 批）</summary>
@@ -177,6 +204,7 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
           <button v-for="(label, id) in collectionStatuses" :key="id" class="button" type="button" :aria-pressed="status === id" @click="status = status === id ? '' : id">{{ label }}</button>
         </div>
         <select v-model="ready" aria-label="解锁条件"><option value="">所有解锁条件</option><option v-for="(label, id) in levels" :key="id" :value="id">{{ label }}</option></select>
+        <label v-if="hiddenCount || hiddenOnly" class="check-label"><input v-model="hiddenOnly" type="checkbox" /> 仅隐藏图鉴（{{ hiddenCount }}）</label>
         <label class="check-label"><input v-model="goals" type="checkbox" /> 仅收藏目标</label>
       </div>
       <details v-if="areas.length || seriesNames.length || group === 'facilities' || currencies.length">

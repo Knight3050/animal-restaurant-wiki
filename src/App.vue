@@ -2,10 +2,10 @@
 import GuestPlan from './GuestPlan.vue'
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { Archive, ArrowRight, Armchair, BookOpen, CalendarDays, ChefHat, ChevronRight, CircleHelp, Compass, Gift, House, Mail, Moon, PawPrint, Search, Sparkles, Sun, Target } from 'lucide-vue-next'
-import catalog from '../data/catalog.json'
+import catalog from '../data/catalog.json?raw'
 import defaultCollection from '../data/default-collection.json'
 import metadata from '../data/metadata.json'
-import { groups, hasChineseText, kinds, seasons, title } from './model.ts'
+import { groups, kinds, seasons, title } from './model.ts'
 import type { Entry, Player, Status } from './model.ts'
 import { blank, loadLocalCollection, record, storageKey } from './collection.ts'
 import { catalogProgress, catalogTab, catalogTabs, inCatalogTab } from './catalog.ts'
@@ -15,7 +15,7 @@ import SmartPage from './SmartPage.vue'
 import BackupPage from './BackupPage.vue'
 import EntryDetails from './EntryDetails.vue'
 
-const entries = catalog as Entry[]
+const entries = JSON.parse(catalog) as Entry[]
 const index = new Map(entries.map(entry => [entry.id, entry]))
 const icons = [PawPrint, Gift, Mail, ChefHat, Armchair]
 const pages = { home: '收集总览', catalog: '图鉴', smart: '智能推荐', backup: '数据管理' } as const
@@ -133,7 +133,7 @@ const progress = computed(() => groups.map(group => ({
 const seriesProgress = computed(() => {
   const series = new Map<string, Entry[]>()
   for (const entry of entries) {
-    if (entry.kind !== 'facility' || !entry.series || !hasChineseText(entry.series)) continue
+    if (entry.kind !== 'facility' || !entry.series) continue
     const collected = series.get(entry.series) ?? []
     collected.push(entry)
     series.set(entry.series, collected)

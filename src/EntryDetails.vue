@@ -43,9 +43,10 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <button class="button" :aria-pressed="Boolean(personal?.goal)" @click="emit('edit', [entry.id], undefined, !personal?.goal)"><Bookmark :size="16" /> {{ personal?.goal ? '已设为目标' : '设为目标' }}</button>
         <span class="pill" :data-level="analysis.level">{{ levels[analysis.level] }}</span>
       </div>
+      <p v-if="entry.hiddenUntilUnlock" class="muted">隐藏图鉴 · 可能在解锁后才出现在游戏中。</p>
       <p v-if="entry.notes && hasChineseText(entry.notes)">{{ entry.notes }}</p>
       <dl v-if="entry.details || entry.price || entry.sale !== undefined || entry.series || entry.version || entry.letterType || entry.facilityType || entry.benefits" class="data-grid">
-        <template v-if="entry.series && hasChineseText(entry.series)"><dt>系列</dt><dd>{{ entry.series }}<template v-if="entry.sequence"> · 第 {{ entry.sequence }} 封</template></dd></template>
+        <template v-if="entry.series"><dt>系列</dt><dd>{{ entry.series }}<template v-if="entry.sequence"> · 第 {{ entry.sequence }} 封</template></dd></template>
         <template v-if="entry.letterType"><dt>信件类型</dt><dd>{{ entry.letterType }}</dd></template>
         <template v-if="entry.facilityType"><dt>设施类型</dt><dd>{{ entry.facilityType }}</dd></template>
         <template v-if="entry.price"><dt>购买价格</dt><dd>{{ entry.price.amount.toLocaleString() }} {{ entry.price.currency }}</dd></template>

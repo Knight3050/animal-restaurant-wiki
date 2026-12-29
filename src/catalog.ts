@@ -103,7 +103,7 @@ const letterFamilies: Record<string, { section: LetterSection; name: string }> =
 
 export function letterFamily(entry: Entry) {
   if (entry.letterType === '涨价许可') return { section: 'other', name: '涨价许可' } as const
-  return letterFamilies[entry.series ?? ''] ?? { section: 'other', name: '系列待核对' }
+  return letterFamilies[entry.series ?? ''] ?? { section: entry.letterSection ?? 'other', name: entry.series || '系列待核对' }
 }
 
 export const facilityLocations = ['限时', '餐厅', '厨房', '花园', '自助餐厅', '鱼塘', '外卖区', '前院', '露台', '菜园', '壁纸']
