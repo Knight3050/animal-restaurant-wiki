@@ -5,10 +5,10 @@ import { Archive, ArrowRight, Armchair, BookOpen, CalendarDays, ChefHat, Chevron
 import catalog from '../data/catalog.json'
 import defaultCollection from '../data/default-collection.json'
 import metadata from '../data/metadata.json'
-import { chineseTitle, groups, hasChineseText, kinds, seasons, title } from './model.ts'
+import { groups, hasChineseText, kinds, seasons, title } from './model.ts'
 import type { Entry, Player, Status } from './model.ts'
 import { blank, loadLocalCollection, record, storageKey } from './collection.ts'
-import { catalogItems, catalogProgress, catalogTab, catalogTabs, inCatalogTab } from './catalog.ts'
+import { catalogProgress, catalogTab, catalogTabs, inCatalogTab } from './catalog.ts'
 import { levels, recommend } from './engine.ts'
 import CatalogPage from './CatalogPage.vue'
 import SmartPage from './SmartPage.vue'
@@ -122,18 +122,17 @@ onUnmounted(() => {
 
 const detail = ref('')
 const selected = computed(() => index.get(detail.value))
-const localized = catalogItems(entries, 'localized')
 const count = (list: Entry[]) => catalogProgress(list, player.value)
-const total = computed(() => count(localized))
+const total = computed(() => count(entries))
 const progress = computed(() => groups.map(group => ({
-  ...group, ...count(localized.filter(x => group.kinds.includes(x.kind))),
+  ...group, ...count(entries.filter(x => group.kinds.includes(x.kind))),
   rows: catalogTabs[group.id]?.filter(tab => tab.kind).map(tab => ({
-    name: tab.name, ...count(localized.filter(x => inCatalogTab(x, tab))),
+    name: tab.name, ...count(entries.filter(x => inCatalogTab(x, tab))),
   })) ?? [],
 })))
 const seriesProgress = computed(() => {
   const series = new Map<string, Entry[]>()
-  for (const entry of localized) {
+  for (const entry of entries) {
     if (entry.kind !== 'facility' || !entry.series || !hasChineseText(entry.series)) continue
     const collected = series.get(entry.series) ?? []
     collected.push(entry)
@@ -145,9 +144,9 @@ const goals = computed(() => entries.filter(entry => player.value.records[entry.
 const recent = computed(() => entries.filter(x => player.value.records[x.id]?.status === 'owned')
   .sort((a, b) => (player.value.records[b.id].obtainedAt ?? player.value.records[b.id].changedAt)
     .localeCompare(player.value.records[a.id].obtainedAt ?? player.value.records[a.id].changedAt)).slice(0, 4))
-const daily = computed(() => recommend(entries, player.value).filter(x => chineseTitle(x.entry) && x.level !== 'unknown' && x.level !== 'unavailable').slice(0, 3))
+const daily = computed(() => recommend(entries, player.value).filter(x => x.level !== 'unknown' && x.level !== 'unavailable').slice(0, 3))
 const season = computed(() => player.value.resources.season || seasons[Math.floor(((new Date().getMonth() + 10) % 12) / 3)])
-const seasonal = computed(() => localized.filter(x => x.season === season.value && player.value.records[x.id]?.status !== 'owned').slice(0, 4))
+const seasonal = computed(() => entries.filter(x => x.season === season.value && player.value.records[x.id]?.status !== 'owned').slice(0, 4))
 const displayedDate = new Intl.DateTimeFormat('zh-CN', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Shanghai' })
 const art = `${import.meta.env.BASE_URL}night-cafe.webp`
 </script>
@@ -195,11 +194,11 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
 
         <GuestPlan :entries :player compact @open="detail = $event" />
         <section class="section overview">
-          <div class="section-line"><div><h2>中文图鉴收集进度</h2><p>进度按已录入中文名的条目计算。国服各分类总数待核验。</p></div><a href="#catalog" class="text-link">查看图鉴 <ChevronRight :size="16" /></a></div>
+          <div class="section-line"><div><h2>图鉴收集进度</h2><p>按本站中英文条目统计，未定位的未知格位不重复计数。总数可能与游戏不同。</p></div><a href="#catalog" class="text-link">查看图鉴 <ChevronRight :size="16" /></a></div>
           <div class="summary panel">
             <div class="total-icon"><Target :size="23" /></div>
-            <div class="total-copy"><span>中文已获得</span><strong>{{ total.owned }} <small>/ {{ total.total }} 已录入</small></strong></div>
-            <div class="total-track"><div><span>已录入条目中剩余 {{ total.remaining }} 项</span><strong>{{ total.percent }}%</strong></div><progress :max="total.total || 1" :value="total.owned" aria-label="中文图鉴收集进度" /></div>
+            <div class="total-copy"><span>已获得</span><strong>{{ total.owned }} <small>/ {{ total.total }} 已录入</small></strong></div>
+            <div class="total-track"><div><span>已录入条目中剩余 {{ total.remaining }} 项</span><strong>{{ total.percent }}%</strong></div><progress :max="total.total || 1" :value="total.owned" aria-label="图鉴收集进度" /></div>
             <a href="#catalog/goals" class="summary-goals"><span><Target :size="17" /> 收藏目标</span><strong>{{ goals }}</strong></a>
           </div>
           <div class="category-grid">
@@ -208,10 +207,10 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
               <strong>{{ item.name }}</strong>
               <template v-if="item.total">
                 <div class="category-total"><span>{{ item.owned }} <span>/ {{ item.total }}</span></span><span>{{ item.percent }}%</span></div>
-                <progress :max="item.total" :value="item.owned" :aria-label="item.name + '中文收集进度'" />
+                <progress :max="item.total" :value="item.owned" :aria-label="item.name + '收集进度'" />
               </template>
               <div class="category-sub">
-                <small>{{ item.total ? '已录入条目中剩余 ' + item.remaining + ' 项' : '中文名称待录入' }}</small>
+                <small>{{ item.total ? '已录入条目中剩余 ' + item.remaining + ' 项' : '条目待录入' }}</small>
                 <small v-for="row in item.rows" :key="row.name">{{ row.name }} <template v-if="row.total"><b>{{ row.owned }}/{{ row.total }}</b><span> · 余 {{ row.remaining }} · {{ row.percent }}%</span></template><template v-else>待录入</template></small>
               </div>
             </a>

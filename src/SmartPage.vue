@@ -4,7 +4,7 @@ import { computed, reactive, ref, watch } from 'vue'
 import { ChevronRight, Compass, Settings2, Sparkles } from 'lucide-vue-next'
 import { priorityScore } from './smart.ts'
 import { groupCombinations, levels, recommend, describe } from './engine.ts'
-import { chineseTitle, combinationText, kinds, materials, seasons, title, ingredientText } from './model.ts'
+import { combinationText, kinds, materials, seasons, title, ingredientText } from './model.ts'
 import type { Entry, Kind, MaterialId, Player, Resources } from './model.ts'
 import { parseResources } from './collection.ts'
 
@@ -54,7 +54,7 @@ const letterFilters = computed(() => Object.values(filters).some(Boolean))
 const recommendations = computed(() => recommend(props.entries, props.player, kind.value,
   kind.value === 'letter' && letterFilters.value ? combo => combo.every(x => !x || canUse(x.material)) : undefined))
 const filtered = computed(() => {
-  const list = recommendations.value.filter(item => chineseTitle(item.entry) && (!mode.value || item.level === mode.value))
+  const list = recommendations.value.filter(item => (!mode.value || item.level === mode.value))
   if (kind.value === 'guest') {
     const score = (item: typeof list[number]) => item.level === 'unavailable' ? 4
       : item.level === 'ready' ? 0 : !item.checks.length ? 3 : props.player.records[item.entry.id]?.goal ? 1 : 2

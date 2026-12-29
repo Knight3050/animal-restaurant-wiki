@@ -28,6 +28,13 @@ export function guestPosition(entry: Entry) {
   return `补录第 ${Math.floor(row / guestRowsPerPage) + 1} 页 · ${row % guestRowsPerPage + 1} 行 ${i % 3 + 1} 列`
 }
 
+export function guestGrid(entries: readonly Entry[]) {
+  const byId = new Map(entries.map(x => [x.id, x]))
+  const slots = gameOrder.regularGuestPages.flat(2).map(id => id ? byId.get(id) ?? null : null)
+  return [...slots, ...entries.filter(x => !guestSlots.has(x.id))]
+}
+export const recordedSlots = gameOrder.regularGuestPages.flat(2).length
+
 const customers = [...gameOrder.regularGuestPages.flat(2).filter(id => id !== null), ...gameOrder.groups.customers]
 const gameOrderRanks = new Map(Object.entries({ ...gameOrder.groups, customers }).map(([group, ids]) => [
   group, new Map(ids.map((id, index) => [id, index])),
@@ -56,6 +63,7 @@ export const catalogTabs: Partial<Record<string, readonly CatalogTab[]>> = {
   letters: [
     { id: 'independent', name: '独立信件', letterType: '独立信件' },
     { id: 'series', name: '系列信件', letterType: '系列信件' },
+    { id: 'unclassified', name: '分类待核对' },
   ],
 }
 
@@ -65,6 +73,7 @@ export function catalogTab(group: string, tab: string) {
 }
 
 export function inCatalogTab(entry: Entry, tab: CatalogTab) {
+  if (tab.id === 'unclassified') return entry.kind === 'letter' && !entry.letterType
   if (tab.kind) return entry.kind === tab.kind
   if (tab.letterType === '系列信件') return entry.letterType === '系列信件' || entry.letterType === '涨价许可'
   return entry.letterType === tab.letterType

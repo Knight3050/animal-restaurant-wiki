@@ -99,7 +99,7 @@ export function chineseTitle(entry: Entry) {
   return entry.zhHans || entry.zh || entry.zhHant
 }
 
-export const title = (entry: Entry) => chineseTitle(entry) || '中文名待核对'
+export const title = (entry: Entry) => chineseTitle(entry) || entry.en.trim() || '中文名待核对'
 export const hasChineseText = (value: string) => /\p{Script=Han}/u.test(value)
 export function ingredientText(ingredient: Ingredient | null) {
   return ingredient ? materials[ingredient.material][0] + (ingredient.level ? ` Lv.${ingredient.level}` : '') : '空栏'

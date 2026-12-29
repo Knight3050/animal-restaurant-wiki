@@ -1,5 +1,4 @@
 import type { Entry, Player } from './model.ts'
-import { chineseTitle } from './model.ts'
 import { analyze, type recommend } from './engine.ts'
 
 export function priorityScore(item: ReturnType<typeof recommend>[number], goal: string, index: ReadonlyMap<string, Entry>, player: Player) {
@@ -29,7 +28,7 @@ export function priorityScore(item: ReturnType<typeof recommend>[number], goal: 
 export function guestPlan(entries: Entry[], player: Player, goalsOnly = false) {
   const index = new Map(entries.map(x => [x.id, x]))
   const needs = new Map<string, { entry: Entry; guests: Entry[]; goals: number }>()
-  const guests = entries.filter(x => x.kind === 'guest' && chineseTitle(x)
+  const guests = entries.filter(x => x.kind === 'guest'
     && player.records[x.id]?.status !== 'owned' && (!goalsOnly || player.records[x.id]?.goal))
   let covered = 0
   for (const guest of guests) {
@@ -39,7 +38,7 @@ export function guestPlan(entries: Entry[], player: Player, goalsOnly = false) {
     for (const { condition, result } of checks) {
       if (condition.type !== 'entry' || result === 'met') continue
       const entry = index.get(condition.id)
-      if (!entry || !chineseTitle(entry) || analyze(entry, player).level === 'unavailable') continue
+      if (!entry || analyze(entry, player).level === 'unavailable') continue
       const item = needs.get(entry.id) ?? { entry, guests: [], goals: 0 }
       if (item.guests.includes(guest)) continue
       item.guests.push(guest)

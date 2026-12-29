@@ -274,3 +274,18 @@ input[type=checkbox], input[type=radio] { accent-color: var(--green-deep); width
   .recommend-row { flex-wrap: wrap; }
   .page { padding-top: 20px; }
 }
+
+.entry-grid:not(.list-mode) { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.unknown-slot { display: grid; place-items: center; color: var(--muted); min-height: 82px; }
+.entry-grid .is-owned { background: var(--green-soft); }
+.entry-grid .is-goal { border-color: #c89330; box-shadow: inset 0 0 0 1px #c89330; }
+.entry-grid:not(.list-mode) .card-info > :not(strong) { display: none; }
+.entry-grid:not(.list-mode) .card-info { padding: 8px 5px 8px 0; }
+.entry-grid:not(.list-mode) .card-info strong { white-space: normal; overflow-wrap: anywhere; font-size: .9rem; }
+.entry-grid:not(.list-mode) .card-check { padding: 10px 4px; }
+.entry-grid:not(.list-mode) .entry-actions { padding: 2px 4px 5px; }
+.entry-grid:not(.list-mode) .status-button { padding: 4px; font-size: .74rem; }
+@media (max-width: 410px) {
+  .entry-grid:not(.list-mode) .status-button svg { display: none; }
+  .entry-grid:not(.list-mode) .target-button { width: 26px; }
+}

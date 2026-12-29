@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { guestPosition } from './catalog.ts'
+import { guestGrid, guestPosition, recordedSlots } from './catalog.ts'
 import { computed, ref, watch } from 'vue'
 import { Bookmark, BookOpen, Check, ChevronLeft, ChevronRight, Grid2X2, List, Search } from 'lucide-vue-next'
 import { analyze, levels } from './engine.ts'
@@ -65,7 +65,7 @@ const ordered = computed(() => {
   }
   return [...themes.values()].flat()
 })
-const localizedCount = computed(() => scope.value.filter(chineseTitle).length)
+
 const gameTotal = computed(() => ({ customers: 494, mementos: 1073 })[props.group as 'customers' | 'mementos'])
 const gameGroupCount = computed(() => groupEntries.value.filter(chineseTitle).length)
 const areas = computed(() => props.group === 'facilities' ? [] : [...new Set(scope.value.flatMap(x => x.area ? [x.area] : []))].sort())
@@ -73,7 +73,6 @@ const seriesNames = computed(() => inSeriesLetters.value ? [] : [...new Set(scop
 const currencies = computed(() => [...new Set(scope.value.flatMap(x => x.price ? [x.price.currency] : []))])
 const results = computed(() => ordered.value.filter(x => {
   const personal = props.player.records[x.id]
-  if (!chineseTitle(x) && !personal?.goal && (!personal || personal.status === 'missing') && !query.value.trim()) return false
   if (query.value && !matches(x, query.value)) return false
   if (kind.value && x.kind !== kind.value) return false
   if (status.value && collectionStatus(personal?.status) !== status.value) return false
@@ -86,12 +85,17 @@ const results = computed(() => ordered.value.filter(x => {
   return !goals.value || personal?.goal
 }))
 const pageSize = 24
-const last = computed(() => Math.max(1, Math.ceil(results.value.length / pageSize)))
-const visible = computed(() => results.value.slice((page.value - 1) * pageSize, page.value * pageSize))
-const cards = computed(() => visible.value.map((entry, i, entries) => ({
+const fixedGrid = computed(() => activeTab.value?.id === 'guest' && !list.value && !query.value.trim()
+  && !status.value && !ready.value && !goals.value && results.value.length === tabEntries.value.length)
+const layout = computed(() => fixedGrid.value ? guestGrid(results.value) : results.value)
+const last = computed(() => Math.max(1, Math.ceil(layout.value.length / pageSize)))
+const cells = computed(() => layout.value.slice((page.value - 1) * pageSize, page.value * pageSize))
+const visible = computed(() => cells.value.filter((x): x is Entry => x !== null))
+const cards = computed(() => cells.value.map((entry, i, entries) => ({
   entry,
-  heading: byTheme.value && (!i || themeName(entries[i - 1]) !== themeName(entry)) ? themeName(entry) : '',
-  status: collectionStatus(props.player.records[entry.id]?.status),
+  heading: fixedGrid.value && (page.value - 1) * pageSize + i === recordedSlots ? '以下顾客的游戏格位待核对'
+    : entry && byTheme.value && (!i || themeName(entries[i - 1]!) !== themeName(entry)) ? themeName(entry) : '',
+  status: collectionStatus(entry ? props.player.records[entry.id]?.status : undefined),
 })))
 const picked = computed(() => visible.value.filter(x => selected.value.has(x.id)))
 watch(letterSection, () => { family.value = '' })
@@ -186,6 +190,7 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
         </div>
       </details>
     </div>
+    <p class="coverage-note">缺少中文名时显示英文原名。<template v-if="fixedGrid">「???」保留截图位置，不计入条目数。筛选后按匹配结果紧凑排列。</template></p>
     <div class="catalog-tools">
       <span>当前筛选 {{ results.length.toLocaleString() }} 项</span>
       <div class="view-buttons">
@@ -200,10 +205,11 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
         <option value="" disabled>批量修改状态</option><option v-for="(label, key) in collectionStatuses" :key="key" :value="key">{{ label }}</option>
       </select>
     </div>
-    <div v-if="visible.length" class="entry-grid" :class="{ 'list-mode': list }">
-      <template v-for="{ entry, heading, status: entryStatus } in cards" :key="entry.id">
+    <div v-if="cells.length" class="entry-grid" :class="{ 'list-mode': list }">
+      <template v-for="({ entry, heading, status: entryStatus }, i) in cards" :key="entry?.id ?? i">
       <h2 v-if="heading" class="catalog-theme">{{ heading }}</h2>
-      <article class="entry-card panel" :class="{ 'is-owned': entryStatus === 'owned' }">
+      <div v-if="!entry" class="panel unknown-slot" aria-label="格位名称待核对">???</div>
+      <article v-else class="entry-card panel" :class="{ 'is-owned': entryStatus === 'owned', 'is-goal': player.records[entry.id]?.goal }">
         <label class="card-check"><input type="checkbox" :aria-label="'选择 ' + title(entry)" :checked="selected.has(entry.id)" @change="toggle(entry.id)" /></label>
         <button type="button" class="card-open" @click="emit('open', entry.id)">
           <span class="card-info">
@@ -223,11 +229,9 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
       </template>
     </div>
     <div v-else class="empty panel">
-      <p v-if="localizedCount === 0 && !query.trim()">这个分类的中文名称待补充。</p>
-      <template v-else>
+
         <p>没有符合条件的图鉴条目。</p>
         <button v-if="query.trim() && activeGroup" class="link-button" @click="emit('search', query.trim())">搜索整个图鉴</button>
-      </template>
     </div>
     <div v-if="last > 1" class="pagination">
       <button class="icon-btn" aria-label="上一页" :disabled="page === 1" @click="page--"><ChevronLeft :size="18" /></button>

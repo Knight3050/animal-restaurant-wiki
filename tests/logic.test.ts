@@ -14,10 +14,10 @@ const recipe: Entry = { ...base, id: 'recipe:test', kind: 'recipe', zh: '乙菜'
 const guest: Entry = { ...base, id: 'guest:test', kind: 'guest', zh: '甲客', aliases: ['灰狐狸'], conditions: [{ type: 'entry', id: recipe.id }, { type: 'stars', min: 20 }] }
 const index = new Map([letter, recipe, guest].map(item => [item.id, item]))
 
-test('catalog defaults to the first game subcategory and keeps English names off cards', () => {
+test('catalog defaults to the first game subcategory and uses English only as a fallback', () => {
   assert.deepEqual(catalogTabs.customers?.map(item => item.name), ['顾客', '特殊', '摊主', '嘉宾'])
   assert.deepEqual(catalogTabs.mementos?.map(item => item.name), ['纪念', '装扮', '海报'])
-  assert.deepEqual(catalogTabs.letters?.map(item => item.name), ['独立信件', '系列信件'])
+  assert.deepEqual(catalogTabs.letters?.map(item => item.name), ['独立信件', '系列信件', '分类待核对'])
   const defaultTab = catalogTab('customers', '')!
   assert.equal(defaultTab.name, '顾客')
   assert.equal(inCatalogTab(guest, defaultTab), true)
@@ -26,7 +26,7 @@ test('catalog defaults to the first game subcategory and keeps English names off
   assert.equal(inCatalogTab({ ...letter, letterType: '涨价许可' }, catalogTab('letters', 'series')!), true)
   assert.deepEqual(letterFamily({ ...letter, series: "Eggy the Handyman's Letter" }), { section: 'staff', name: '打杂的鸡蛋的信件' })
   assert.equal(inFacilityLocation({ ...guest, kind: 'facility', area: '花园' }, '花园'), true)
-  assert.equal(title({ ...guest, zh: undefined, en: 'English entry' }), '中文名待核对')
+  assert.equal(title({ ...guest, zh: undefined, en: 'English entry' }), 'English entry')
 })
 
 test('catalog follows reviewed game order and keeps unreviewed entries in source order', () => {
@@ -180,7 +180,7 @@ test('a personal name list matches within its group and leaves collisions for re
 })
 
 import { guestPlan } from '../src/smart.ts'
-import { guestPosition } from '../src/catalog.ts'
+import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
   const bunny = { ...guest, id: 'guest:white-bunny' }
@@ -202,4 +202,15 @@ test('shared prerequisites count each unowned guest once without assuming comple
   player.resources.stars = 30
   assert.equal(analyze(second, player).level, 'unknown')
   assert.equal(analyze({ ...letter, price: { currency: '鱼干', amount: 1 } }, player).level, 'unknown')
+})
+
+test('guest grid preserves unknown slots without assigning unplaced English entries', () => {
+  const first = { ...guest, id: 'guest:white-bunny', en: 'White Bunny' }
+  const grid = guestGrid([guest, first])
+  assert.equal(title(first), '甲客')
+  assert.equal(grid[0], first)
+  assert.equal(grid[1], null)
+  assert.equal(grid[recordedSlots], guest)
+  assert.equal(grid.length, recordedSlots + 1)
+  assert.equal(inCatalogTab(letter, catalogTab('letters', 'unclassified')!), true)
 })

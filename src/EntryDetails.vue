@@ -3,7 +3,7 @@ import { guestPosition } from './catalog.ts'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Bookmark, ExternalLink, X } from 'lucide-vue-next'
 import { analyze, describe, levels, route } from './engine.ts'
-import { chineseTitle, collectionStatus, collectionStatuses, combinationText, hasChineseText, kinds, title } from './model.ts'
+import { collectionStatus, collectionStatuses, combinationText, hasChineseText, kinds, title } from './model.ts'
 import { nameDisplayState } from './nameEvidence.ts'
 import type { CollectionStatus, Entry, Player } from './model.ts'
 import EntryEvidence from './EntryEvidence.vue'
@@ -19,7 +19,7 @@ const hostname = (url: string) => new URL(url).hostname
 const related = computed(() => [...new Set([
   ...(props.entry.related ?? []), ...(props.entry.unlocks ?? []),
   ...[...props.index.values()].filter(x => x.conditions?.some(c => c.type === 'entry' && c.id === props.entry.id)).map(x => x.id),
-])].map(id => props.index.get(id)).filter((entry): entry is Entry => Boolean(entry && chineseTitle(entry))))
+])].map(id => props.index.get(id)).filter((entry): entry is Entry => Boolean(entry)))
 const visibleDetails = computed(() => Object.entries(props.entry.details ?? {}).filter(([label, value]) =>
   hasChineseText(label) && (typeof value === 'number' || hasChineseText(value))))
 const resultText = { met: '已满足', missing: '待完成', unavailable: '当前不可满足', unknown: '待确认' }

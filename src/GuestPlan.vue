@@ -18,7 +18,7 @@ const plan = computed(() => guestPlan(props.entries, props.player, goalsOnly.val
       <a v-if="compact" class="text-link" href="#smart">更多</a>
       <label v-else class="check-label"><input v-model="goalsOnly" type="checkbox" /> 仅目标顾客</label>
     </div>
-    <p class="muted">有中文名且未获得的顾客共 {{ plan.total }} 位，其中 {{ plan.covered }} 位已录入部分或全部条件。</p>
+    <p class="muted">本站未获得的顾客共 {{ plan.total }} 位，其中 {{ plan.covered }} 位已录入部分或全部条件。</p>
     <p v-if="plan.items.length" class="muted">优先列出目标顾客需要的项目，再按涉及人数排序。点开可更新收集状态。</p>
     <button v-for="item in plan.items.slice(0, compact ? 3 : expanded ? undefined : 5)" :key="item.entry.id"
       class="home-row" @click="emit('open', item.entry.id)">
