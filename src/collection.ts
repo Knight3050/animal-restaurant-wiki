@@ -72,6 +72,14 @@ export function previewJson(text: string, index: ReadonlyMap<string, Entry>): Im
 
 const parseCollectionJson = (text: string): unknown => JSON.parse(text.replace(/^\uFEFF/, ''))
 
+// Older exports used local IDs before these facilities were matched to the Wiki.
+const facilityIds = new Map([
+  ['facility:cn-sweet-love', 'facility:sweet-love'],
+  ['facility:cn-dream-table', 'facility:reverie-table'],
+  ['facility:cn-dream-coffee', 'facility:reverie-coffee-bar'],
+  ['facility:cn-dream-fence', 'facility:reverie-fence'],
+])
+
 function previewCollection(value: unknown, index: ReadonlyMap<string, Entry>): ImportPreview {
   if (isObject(value) && value.format === 'animal-restaurant-personal-collection-by-name') {
     return reviewOwnedList(value, [...index.values()]).preview
@@ -84,9 +92,17 @@ function previewCollection(value: unknown, index: ReadonlyMap<string, Entry>): I
       || (item.obtainedAt !== undefined && (item.status !== 'owned' || !isDate(item.obtainedAt)))) {
       throw new Error(`收集记录格式不正确：${id}`)
     }
-    result.records[id] = { status: item.status as Status, goal: item.goal, changedAt: item.changedAt,
+    const alias = facilityIds.get(id)
+    const key = alias && index.has(alias) ? alias : id
+    const previous = result.records[key]
+    if (previous) {
+      result.duplicates++
+      const delta = Date.parse(previous.changedAt) - Date.parse(item.changedAt)
+      if (delta > 0 || (delta === 0 && key !== id)) continue
+    }
+    result.records[key] = { status: item.status as Status, goal: item.goal, changedAt: item.changedAt,
       ...(typeof item.obtainedAt === 'string' && { obtainedAt: item.obtainedAt }) }
-    if (!index.has(id)) result.unknownIds.push(id)
+    if (!index.has(key)) result.unknownIds.push(key)
   }
   if (value.resources !== undefined) result.resources = parseResources(value.resources)
   return result

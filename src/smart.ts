@@ -16,11 +16,6 @@ export function priorityScore(item: ReturnType<typeof recommend>[number], goal: 
     case 'recipe': return related.filter(x => x.kind === 'recipe').length
     case 'guest': return related.filter(x => x.kind === 'guest' || x.kind === 'special').length
     case 'letters': return (entry.recipes?.length ?? 0) + related.filter(x => x.kind === 'letter').length
-    case 'series': {
-      if (!entry.series) return 0
-      const set = [...index.values()].filter(x => x.kind === 'facility' && x.series === entry.series)
-      return (set.filter(x => player.records[x.id]?.status === 'owned').length + 1) / set.length
-    }
     default: return 0
   }
 }
@@ -66,4 +61,17 @@ export function inferredCollection(entries: Entry[], player: Player) {
     }
   }
   return [...candidates.values()].sort((a, b) => b.guests.length - a.guests.length)
+}
+
+// Count once per collection change instead of scanning the catalog on every comparison.
+export function seriesScores(entries: Entry[], player: Player) {
+  const counts = new Map<string, { total: number; owned: number }>()
+  for (const entry of entries) {
+    if (entry.kind !== 'facility' || !entry.series) continue
+    const count = counts.get(entry.series) ?? { total: 0, owned: 0 }
+    count.total++
+    if (player.records[entry.id]?.status === 'owned') count.owned++
+    counts.set(entry.series, count)
+  }
+  return new Map([...counts].map(([key, { owned, total }]) => [key, (owned + 1) / total]))
 }

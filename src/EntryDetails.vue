@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { guestPosition } from './catalog.ts'
+import { guestPosition, partName } from './catalog.ts'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Bookmark, ExternalLink, X } from 'lucide-vue-next'
 import { analyze, describe, levels, route } from './engine.ts'
@@ -45,10 +45,15 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
       </div>
       <p v-if="entry.hiddenUntilUnlock" class="muted">隐藏图鉴 · 可能在解锁后才出现在游戏中。</p>
       <p v-if="entry.notes && hasChineseText(entry.notes)">{{ entry.notes }}</p>
+      <section v-if="entry.channels?.length" class="detail-section">
+        <h3>获取途径</h3>
+        <div class="chips"><span v-for="item in entry.channels" :key="item" class="pill">{{ item }}</span></div>
+        <p class="muted">包含历史获取途径，限时活动以游戏内开放情况为准。</p>
+      </section>
       <dl v-if="entry.details || entry.price || entry.sale !== undefined || entry.series || entry.version || entry.letterType || entry.facilityType || entry.benefits" class="data-grid">
         <template v-if="entry.series"><dt>系列</dt><dd>{{ entry.series }}<template v-if="entry.sequence"> · 第 {{ entry.sequence }} 封</template></dd></template>
         <template v-if="entry.letterType"><dt>信件类型</dt><dd>{{ entry.letterType }}</dd></template>
-        <template v-if="entry.facilityType"><dt>设施类型</dt><dd>{{ entry.facilityType }}</dd></template>
+        <template v-if="entry.facilityType"><dt>设施类型</dt><dd>{{ partName(entry) }}</dd></template>
         <template v-if="entry.price"><dt>购买价格</dt><dd>{{ entry.price.amount.toLocaleString() }} {{ entry.price.currency }}</dd></template>
         <template v-if="entry.sale !== undefined"><dt>基础售价</dt><dd>{{ entry.sale.toLocaleString() }} 鱼干</dd></template>
         <template v-if="entry.raisedSale !== undefined"><dt>涨价后售价</dt><dd>{{ entry.raisedSale.toLocaleString() }} 鱼干</dd></template>

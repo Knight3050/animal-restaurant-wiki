@@ -4,6 +4,19 @@ from scripts.catalog import load, DATA
 
 
 class SavedIndexTests(unittest.TestCase):
+    def test_facility_and_poster_links(self):
+        entries = {x['id']: x for x in load(DATA/'catalog.json')}
+        related = {c['id'] for x in entries.values() for c in x.get('conditions', [])
+                   if c['type'] == 'entry'}
+        for old, new in [('sweet-love','sweet-love'), ('dream-table','reverie-table'),
+                         ('dream-coffee','reverie-coffee-bar'), ('dream-fence','reverie-fence')]:
+            self.assertNotIn('facility:cn-' + old, related | entries.keys())
+            self.assertIn('facility:' + new, related)
+        poster = entries['poster:milky-sincerity']
+        self.assertIn('演出', poster['channels'])
+        self.assertEqual({entries[c['id']]['kind'] for c in poster['conditions']
+                          if c['type'] == 'entry'}, {'performer', 'facility'})
+
     def test_factual_fields_only(self):
         source = """<h2>Stove</h2><table><tr><th>Name</th><th>Price</th><th>Requirements</th></tr>
         <tr><td><br>Cloud</td><td><img src="https://example.org/Cod.png">1,200</td>

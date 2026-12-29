@@ -44,6 +44,6 @@ export async function readExcel(file: ArrayBuffer, index: ReadonlyMap<string, En
     }
   })
   const preview = previewJson(JSON.stringify({ schema: 1, records, resources: JSON.parse(settings.getCell(2).text) }), index)
-  preview.duplicates = duplicates
+  preview.duplicates += duplicates
   return preview
 }

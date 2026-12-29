@@ -3,7 +3,7 @@ import CollectionReview from './CollectionReview.vue'
 import GuestPlan from './GuestPlan.vue'
 import { computed, reactive, ref, watch } from 'vue'
 import { ChevronRight, Compass, Settings2, Sparkles } from 'lucide-vue-next'
-import { priorityScore } from './smart.ts'
+import { priorityScore, seriesScores } from './smart.ts'
 import { groupCombinations, levels, recommend, describe } from './engine.ts'
 import { combinationText, kinds, materials, seasons, title, ingredientText } from './model.ts'
 import type { Entry, Kind, MaterialId, Player, Resources } from './model.ts'
@@ -61,6 +61,11 @@ const filtered = computed(() => {
       : item.level === 'ready' ? 0 : !item.checks.length ? 3 : props.player.records[item.entry.id]?.goal ? 1 : 2
     return list.sort((a, b) => score(a) - score(b) || a.missing - b.missing)
   }
+  if (priority.value === 'series') {
+    const scores = seriesScores(props.entries, props.player)
+    const score = (entry: Entry) => scores.get(entry.series ?? '') ?? 0
+    return list.sort((a, b) => score(b.entry) - score(a.entry))
+  }
   if (!priority.value) return list
   return [...list].sort((a, b) => priorityScore(b, priority.value, index.value, props.player) - priorityScore(a, priority.value, index.value, props.player))
 })
@@ -78,7 +83,7 @@ const flowerGroups = computed(() => {
   }
   return [...groups].sort((a, b) => b[1].length - a[1].length).slice(0, 6)
 })
-const tabs: Kind[] = ['guest', 'letter', 'recipe', 'booth', 'facility']
+const tabs: Kind[] = ['guest', 'letter', 'recipe', 'booth', 'facility', 'memento', 'costume', 'poster']
 const priorities: Record<string, [string, string][]> = {
   letter: [['recipe', '解锁菜谱'], ['wishes', '解锁许愿池'], ['guest', '解锁客人'], ['letters', '多飞信件']],
   facility: [['wishes', '提高许愿次数'], ['cod', '提高鱼干收益'], ['guest', '解锁客人'], ['feature', '解锁游戏功能'], ['series', '完成家具系列'], ['limited', '限时购买']],
@@ -130,6 +135,7 @@ const priorities: Record<string, [string, string][]> = {
     <div v-if="filtered.length" class="recommend-list">
       <button v-for="item in filtered.slice(0, limit)" :key="item.entry.id" class="panel recommend-row" @click="emit('open', item.entry.id)">
         <span class="recommend-copy"><strong>{{ title(item.entry) }}</strong>
+          <small v-if="item.entry.channels?.length">{{ item.entry.channels.join(' · ') }}</small>
           <small v-if="item.checks.some(x => x.result !== 'met')">未完成或待确认 · {{ item.checks.filter(x => x.result !== 'met').map(x => describe(x.condition, name)).join('、') }}</small>
           <small v-else-if="item.level === 'unknown'">{{ item.checks.length ? '已满足已知条件，其他要求待核实' : '获取条件待补' }}</small>
           <small v-if="item.entry.partial && item.checks.some(x => x.result !== 'met')">仅列出已知条件</small>

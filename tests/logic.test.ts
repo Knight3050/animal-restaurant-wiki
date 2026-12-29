@@ -179,7 +179,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { guestPlan, inferredCollection } from '../src/smart.ts'
+import { guestPlan, inferredCollection, seriesScores } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -228,4 +228,23 @@ test('inference only proposes reviewed direct prerequisites without personal rec
   assert.deepEqual(inferredCollection(entries, player), [])
   record(player, [recipe.id], 'owned')
   assert.deepEqual(inferredCollection(entries, player), [])
+})
+
+test('legacy facility records merge by timestamp and count once for series priority', () => {
+  const old = 'facility:cn-sweet-love'
+  const id = 'facility:sweet-love'
+  const facility: Entry = { ...base, kind: 'facility', id, series: '测试系列' }
+  const catalog = new Map([[id, facility]])
+  const player = blank()
+  record(player, [id], 'missing')
+  record(player, [old], 'owned', true)
+  player.records[id].changedAt = '2020-01-01T00:00:00.000Z'
+  const preview = previewJson(JSON.stringify(player), catalog)
+  assert.deepEqual(preview.unknownIds, [])
+  assert.equal(preview.duplicates, 1)
+  assert.deepEqual(preview.records, { [id]: player.records[old] })
+  const entries = [facility, { ...facility, id: 'facility:second' }]
+  assert.equal(seriesScores(entries, { ...player, records: preview.records }).get('测试系列'), 1)
+  player.records[old].changedAt = player.records[id].changedAt
+  assert.deepEqual(previewJson(JSON.stringify(player), catalog).records, { [id]: player.records[id] })
 })

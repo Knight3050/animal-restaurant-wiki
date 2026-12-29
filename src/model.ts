@@ -61,6 +61,7 @@ export interface Entry {
   recipes?: Combination[]
   unlocks?: string[]
   related?: string[]
+  channels?: string[]
   hiddenUntilUnlock?: boolean
   letterSection?: 'staff' | 'guests' | 'other'
   letterType?: '独立信件' | '系列信件' | '涨价许可'

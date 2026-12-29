@@ -66,7 +66,7 @@ const labels: Record<string, string> = {
   zhHans: '简体中文名称', zhHant: '繁体中文名称', version: '版本', conditions: '解锁条件',
   related: '关联条目', unlocks: '后续解锁', recipes: '飞信配方', price: '购买价格',
   amount: '金额', currency: '货币', raisedSale: '涨价后售价', sale: '售价', details: '条目信息',
-  image: '游戏图片', notes: '补充说明', aliases: '别名', wikiAliases: '历史英文名称', benefits: '设施属性', series: '所属系列', hiddenUntilUnlock: '隐藏图鉴', letterSection: '系列分类',
+  image: '游戏图片', notes: '补充说明', aliases: '别名', wikiAliases: '历史英文名称', benefits: '设施属性', series: '所属系列', channels: '获取途径', hiddenUntilUnlock: '隐藏图鉴', letterSection: '系列分类',
   recipeSection: '菜谱类别', inferenceIds: '收藏推断依据', area: '区域', facilityType: '设施类型', letterType: '信件类型',
   type: '类型', any: '任一选项', items: '材料', min: '最低要求', start: '起始时间', end: '结束时间',
   label: '说明', material: '材料', level: '等级', url: '图片链接', credit: '署名',

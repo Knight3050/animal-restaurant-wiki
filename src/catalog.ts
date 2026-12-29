@@ -106,6 +106,29 @@ export function letterFamily(entry: Entry) {
   return letterFamilies[entry.series ?? ''] ?? { section: entry.letterSection ?? 'other', name: entry.series || '系列待核对' }
 }
 
+const partNames: Record<string,string> = {
+  'Automatic Sprinkler':'自动洒水器', Bar:'吧台', Barbecue:'烧烤架', Cabinet:'橱柜', 'Coffee Bar':'咖啡台',
+  'Cold Food Section':'冷食区', 'Conveyor Belts':'传送带', Counter:'料理台', Cupboard:'碗橱', Curtains:'窗帘',
+  'Decor (Floor)':'地面装饰', 'Decor (Wall)':'墙面装饰', Decoration:'装饰', Desk:'桌子', 'Dessert Bar':'甜品台',
+  'Display Stand':'展示台', Door:'门', 'Drink Cabinet':'饮料柜', Fence:'篱笆', Fences:'围栏',
+  'Field Mat':'田间地垫', 'Field Scarecrows':'稻草人', 'Fixed Wall Decor':'固定墙饰', 'Floor Decorations':'地面装饰',
+  'Floor Lamp':'落地灯', Flowerbed:'花圃', Fridge:'冰箱', 'Friends Board':'好友栏', 'Fruit Cabinet':'水果柜',
+  Gachapon:'扭蛋机', 'Game Machine':'游戏机', 'Garden Table':'花园餐桌', 'Gathering Long Table':'聚餐长桌',
+  'Gathering Table':'聚餐桌', Goods:'杂物', 'House Type':'房屋', 'Ice Cream':'冰淇淋机', 'Kitchen Rack':'厨房置物架',
+  'Large Furniture':'大型家具', Lights:'灯光', 'Long Fences':'长围栏', Mailbox:'信箱', Mat:'地垫',
+  'Meal Side Cabinet':'餐边柜', 'Mini Warehouses':'小仓库', 'Mysterious Bird Nest':'神秘鸟窝',
+  'Mystery Food Trucks':'神秘餐车', 'Open Air Cinema':'露天影院', 'Order Boxes':'订单箱', Oven:'烤箱',
+  Path:'小路', 'Pet Houses':'宠物小屋', 'Pet Paradise':'宠物乐园', Plant:'绿植', Plants:'植物',
+  'Playbill Board':'海报栏', 'Provision Table':'备餐台', Refrigerator:'冰箱', 'Resting Area':'休息区',
+  Seating:'座位', 'Self-serve Drinks':'自助饮料', 'Short Fences':'短围栏', 'Signature Store':'招牌商店',
+  Sink:'水槽', 'Sliding Doors':'推拉门', 'Snack Cabinet':'零食柜', 'Snack Counter':'小吃台', Speaker:'喇叭',
+  Stairs:'楼梯', Stool:'凳子', Stove:'炉灶', Table:'餐桌', 'Takeout Counter':'外卖柜台', Telescope:'望远镜',
+  'Ticket Booth':'售票亭', 'Time Clock':'打卡机', 'Tip Desk':'小费台', 'Trash Can':'垃圾桶', Trophies:'奖杯',
+  'Truck-Side Decorations':'餐车装饰', 'Vegetable Racks':'蔬菜架', 'Wall Decor':'墙饰', 'Wall Hangings':'壁挂',
+  Wallpaper:'壁纸', 'Water Fountain':'喷泉', Window:'窗户', 'Wishing Well':'许愿池',
+}
+export const partName = (entry: Entry) => entry.facilityType && (partNames[entry.facilityType] ?? entry.facilityType)
+
 export const facilityLocations = ['限时', '餐厅', '厨房', '花园', '自助餐厅', '鱼塘', '外卖区', '前院', '露台', '菜园', '壁纸']
 
 export function inFacilityLocation(entry: Entry, location: string) {
