@@ -4,7 +4,7 @@ import type { Entry, Kind, Player, RecordEntry, Resources, Status } from './mode
 export const storageKey = 'animal-restaurant-collection:v1'
 export const idPattern = /^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/
 export const emptyResources = (): Resources => ({
-  stars: null, promotion: null, season: null, time: '', fish: null, flowers: null, events: null, cod: null,
+  stars: null, promotion: null, season: null, time: '', fish: null, flowers: null, events: null, cod: null, likes: null, bells: null, diamonds: null,
 })
 export const blank = (): Player => ({ schema: 1, records: {}, resources: emptyResources() })
 const owns = (object: object, key: string) => Object.hasOwn(object, key)
@@ -41,7 +41,7 @@ const newPreview = (full = false): ImportPreview => ({ records: {}, unmatched: [
 export function parseResources(value: unknown): Resources {
   if (!isObject(value)) throw new Error('资源设置格式不正确。')
   const parsed = emptyResources()
-  for (const field of ['stars', 'promotion', 'cod'] as const) {
+  for (const field of ['stars', 'promotion', 'cod', 'likes', 'bells', 'diamonds'] as const) {
     const n = value[field]
     if (n == null) continue
     if (typeof n !== 'number' || !Number.isSafeInteger(n) || n < 0) throw new Error('资源数量必须为非负整数。')

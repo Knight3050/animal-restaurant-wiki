@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { analyze, route, recommend } from '../src/engine.ts'
+import { storeProgress, analyze, route, recommend } from '../src/engine.ts'
 import { blank, applyImport, loadLocalCollection, previewText, previewJson, record } from '../src/collection.ts'
 import { collectionStatus, collectionStatuses, title } from '../src/model.ts'
 import type { Entry } from '../src/model.ts'
@@ -119,6 +119,9 @@ test('full backup preserves records absent from a new catalog and rejects invali
 test('spreadsheet roundtrip preserves resources, timestamps and unknown IDs', async () => {
   const player = blank()
   player.resources.stars = 15000
+  player.resources.bells = 4200
+  player.resources.likes = 80
+  player.resources.diamonds = 5
   record(player, [letter.id, 'letter:retired'], 'owned', true)
   const workBook = await exportExcel(player, index)
   const imported = await readExcel(workBook, index)
@@ -247,4 +250,17 @@ test('legacy facility records merge by timestamp and count once for series prior
   assert.equal(seriesScores(entries, { ...player, records: preview.records }).get('测试系列'), 1)
   player.records[old].changedAt = player.records[id].changedAt
   assert.deepEqual(previewJson(JSON.stringify(player), catalog).records, { [id]: player.records[id] })
+})
+
+test('store shortfalls use the correct currency without blocking alternate routes', () => {
+  const item: Entry = { ...base, id: 'costume:test', kind: 'costume', channels: ['招牌商店', '扭蛋机'],
+    price: { amount: 70, currency: '钻石' }, details: { 好评要求: 200 }, partial: true }
+  const player = blank()
+  assert.equal(storeProgress(item, player)?.rank, 1)
+  Object.assign(player.resources, { likes: 180, bells: 1000, diamonds: 0 })
+  assert.equal(storeProgress(item, player)?.text, '好评还差 20 · 钻石还差 70')
+  assert.equal(analyze(item, player).missing, 0)
+  Object.assign(player.resources, { likes: 200, diamonds: 70 })
+  assert.equal(storeProgress(item, player)?.rank, 0)
+  assert.equal(storeProgress({ ...item, channels: ['扭蛋机'] }, player), undefined)
 })

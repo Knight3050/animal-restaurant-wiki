@@ -2,7 +2,7 @@
 import { guestPosition, partName } from './catalog.ts'
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { Bookmark, ExternalLink, X } from 'lucide-vue-next'
-import { analyze, describe, levels, route } from './engine.ts'
+import { storeProgress, analyze, describe, levels, route } from './engine.ts'
 import { collectionStatus, collectionStatuses, combinationText, hasChineseText, kinds, title } from './model.ts'
 import { nameDisplayState } from './nameEvidence.ts'
 import type { CollectionStatus, Entry, Player } from './model.ts'
@@ -50,6 +50,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <div class="chips"><span v-for="item in entry.channels" :key="item" class="pill">{{ item }}</span></div>
         <p class="muted">包含历史获取途径，限时活动以游戏内开放情况为准。</p>
       </section>
+      <p v-if="storeProgress(entry, player)">招牌商店 · {{ storeProgress(entry, player)?.text }}</p>
       <dl v-if="entry.details || entry.price || entry.sale !== undefined || entry.series || entry.version || entry.letterType || entry.facilityType || entry.benefits" class="data-grid">
         <template v-if="entry.series"><dt>系列</dt><dd>{{ entry.series }}<template v-if="entry.sequence"> · 第 {{ entry.sequence }} 封</template></dd></template>
         <template v-if="entry.letterType"><dt>信件类型</dt><dd>{{ entry.letterType }}</dd></template>

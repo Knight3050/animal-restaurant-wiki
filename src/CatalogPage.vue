@@ -70,6 +70,9 @@ const referenceTotals: Record<string, number> = { customers: 494, mementos: 1073
 const gameTotal = computed(() => referenceTotals[props.group])
 const hiddenOnly = ref(false)
 const recipeSection = ref('')
+const wearer = ref('')
+const staffName = (entry: Entry) => String(entry.details?.['佩戴员工（暂译）'] ?? '')
+const wearers = computed(() => [...new Set(scope.value.map(staffName).filter(Boolean))])
 const channel = ref('')
 const channelOptions = computed(() => [...new Set(scope.value.flatMap(x => x.channels ?? []))])
 const hiddenCount = computed(() => scope.value.filter(entry => entry.hiddenUntilUnlock).length)
@@ -79,6 +82,7 @@ const seriesNames = computed(() => inSeriesLetters.value ? [] : [...new Set(scop
 const currencies = computed(() => [...new Set(scope.value.flatMap(x => x.price ? [x.price.currency] : []))])
 const results = computed(() => ordered.value.filter(x => {
   const personal = props.player.records[x.id]
+  if (wearer.value && staffName(x) !== wearer.value) return false
   if (channel.value && !x.channels?.includes(channel.value)) return false
   if (recipeSection.value && x.recipeSection !== recipeSection.value) return false
   if (hiddenOnly.value && !x.hiddenUntilUnlock) return false
@@ -111,6 +115,7 @@ watch(letterSection, () => { family.value = '' })
 watch(facilityLocation, () => { facilityPart.value = ''; series.value = '' })
 watch([() => props.group, () => props.subgroup], ([value]) => {
   hiddenOnly.value = false
+  wearer.value = ''
   channel.value = ''
   recipeSection.value = ''
   kind.value = ''; area.value = ''; series.value = ''
@@ -123,7 +128,7 @@ watch(() => props.searchRevision, () => {
   page.value = 1
   selected.value = new Set()
 })
-watch([query, channel, hiddenOnly, recipeSection, () => props.group, () => props.subgroup, letterSection, family, facilityLocation, facilityPart, kind, status, ready, area, series, currency, budget, attribute, goals], () => {
+watch([query, wearer, channel, hiddenOnly, recipeSection, () => props.group, () => props.subgroup, letterSection, family, facilityLocation, facilityPart, kind, status, ready, area, series, currency, budget, attribute, goals], () => {
   page.value = 1
   selected.value = new Set()
 })
@@ -194,6 +199,10 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
           <button v-for="(label, id) in collectionStatuses" :key="id" class="button" type="button" :aria-pressed="status === id" @click="status = status === id ? '' : id">{{ label }}</button>
         </div>
         <select v-model="ready" aria-label="解锁条件"><option value="">所有解锁条件</option><option v-for="(label, id) in levels" :key="id" :value="id">{{ label }}</option></select>
+        <select v-if="group === 'mementos' && wearers.length" v-model="wearer" aria-label="佩戴员工">
+          <option value="">所有佩戴员工</option>
+          <option v-for="staff in wearers" :key="staff">{{ staff }}</option>
+        </select>
         <select v-if="group === 'mementos' && channelOptions.length > 1" v-model="channel" aria-label="获取途径">
           <option value="">所有获取途径</option>
           <option v-for="item in channelOptions" :key="item">{{ item }}</option>

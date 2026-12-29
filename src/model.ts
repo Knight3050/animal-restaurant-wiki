@@ -92,6 +92,9 @@ export interface Resources {
   flowers: MaterialId[] | null
   events: string[] | null
   cod: number | null
+  likes: number | null
+  bells: number | null
+  diamonds: number | null
 }
 export interface Player {
   schema: 1

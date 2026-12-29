@@ -44,8 +44,33 @@ function check(condition: Condition, player: Player, acquired?: string): Result 
     case 'manual': return 'unknown'
   }
 }
+// Buying is only one possible route. Keep store costs out of general unlock checks.
+export function storeProgress(entry: Entry, player: Player) {
+  if (entry.kind !== 'costume' || !entry.channels?.includes('招牌商店') || !entry.price) return
+  const { amount, currency } = entry.price
+  if (currency !== '铃铛' && currency !== '钻石') return
+  const gaps: string[] = []
+  const unknown: string[] = []
+  function compare(label: string, needed: number, held: number | null) {
+    if (!needed) return
+    if (held == null) unknown.push(label + '未填写')
+    else if (held < needed) gaps.push(label + '还差 ' + (needed - held).toLocaleString())
+  }
+  const likes = entry.details?.['好评要求']
+  if (typeof likes === 'number') compare('好评', likes, player.resources.likes)
+  compare(currency, amount, currency === '铃铛' ? player.resources.bells : player.resources.diamonds)
+  return {
+    rank: gaps.length ? 2 : unknown.length ? 1 : 0,
+    text: [...gaps, ...unknown].join(' · ') || '已满足已知购买要求',
+  }
+}
+
 export function analyze(entry: Entry, player: Player, acquired?: string) {
   const checks: { condition: Condition; result: Result }[] = (entry.conditions ?? []).map(condition => ({ condition, result: check(condition, player, acquired) }))
+  if (storeProgress(entry, player)) {
+    const manual = checks.findIndex(x => x.condition.type === 'manual' && x.condition.label === '满足招牌商店好评要求')
+    if (manual >= 0) checks.splice(manual, 1)
+  }
   if (entry.recipes?.length) {
     const inventory = player.resources.flowers
     const feasible = entry.recipes.filter(combination => combination.every(item => !item || inventory?.includes(item.material)))
