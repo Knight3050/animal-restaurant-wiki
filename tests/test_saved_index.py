@@ -27,6 +27,20 @@ class SavedIndexTests(unittest.TestCase):
         self.assertIn({'type':'entry', 'id':'facility:fine-wooden-table'}, entries['guest:wolf']['conditions'])
         self.assertIn('https://kikinote.net/160179', entries['guest:wolf']['source'])
 
+    def test_sheep_guest_identities(self):
+        entries = {x['id']: x for x in load(DATA/'catalog.json')}
+        self.assertEqual(entries['guest:sheep']['zhHans'], '绵羊')
+        self.assertEqual(entries['guest:sheepie']['zhHans'], '咩咩')
+        self.assertIn('春季花朵', entries['guest:sheepie']['channels'])
+        self.assertIn({'type':'entry','id':'guest:sheepie'}, entries['memento:old-map']['conditions'])
+        self.assertIn({'type':'entry','id':'guest:sheep'}, entries['costume:knitted-beanie']['conditions'])
+        owned = load(DATA/'default-collection.json')['ownedIds']
+        self.assertIn('guest:sheep', owned)
+        self.assertNotIn('guest:sheepie', owned)
+        slots = [key for page in load(DATA/'catalog-order.json')['regularGuestPages']
+                 for row in page for key in row if key]
+        self.assertEqual(slots[13], 'guest:sheep')
+
     def test_factual_fields_only(self):
         source = """<h2>Stove</h2><table><tr><th>Name</th><th>Price</th><th>Requirements</th></tr>
         <tr><td><br>Cloud</td><td><img src="https://example.org/Cod.png">1,200</td>

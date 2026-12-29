@@ -6,7 +6,7 @@ export const idPattern = /^[a-z][a-z0-9-]*:[a-z0-9][a-z0-9-]*$/
 export const emptyResources = (): Resources => ({
   stars: null, promotion: null, season: null, time: '', fish: null, flowers: null, events: null, cod: null, likes: null, bells: null, diamonds: null,
 })
-export const blank = (): Player => ({ schema: 1, records: {}, resources: emptyResources() })
+export const blank = (): Player => ({ schema: 1, guestMappingRevision: 2, records: {}, resources: emptyResources() })
 const owns = (object: object, key: string) => Object.hasOwn(object, key)
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -86,13 +86,16 @@ function previewCollection(value: unknown, index: ReadonlyMap<string, Entry>): I
   }
   if (!isObject(value) || value.schema !== 1 || !isObject(value.records)) throw new Error('请选择本站备份或支持的个人名称清单。')
   const result = newPreview(true)
+  // The old screenshot slot labelled 绵羊 used Sheepie's ID. Never merge two explicit records.
+  const oldSheep = value.guestMappingRevision === undefined && !owns(value.records, 'guest:sheep')
+    && index.get('guest:sheep')?.zhHans === '绵羊' && index.get('guest:sheepie')?.zhHans === '咩咩'
   for (const [id, item] of Object.entries(value.records)) {
     if (!idPattern.test(id) || !isObject(item) || typeof item.status !== 'string' || !owns(statuses, item.status)
       || typeof item.goal !== 'boolean' || !isDate(item.changedAt)
       || (item.obtainedAt !== undefined && (item.status !== 'owned' || !isDate(item.obtainedAt)))) {
       throw new Error(`收集记录格式不正确：${id}`)
     }
-    const alias = facilityIds.get(id)
+    const alias = oldSheep && id === 'guest:sheepie' ? 'guest:sheep' : facilityIds.get(id)
     const key = alias && index.has(alias) ? alias : id
     const previous = result.records[key]
     if (previous) {
@@ -234,7 +237,7 @@ export function applyImport(player: Player, preview: ImportPreview, mode: 'repla
       records[id] = incoming
     }
   }
-  return { schema: 1, records, resources: preview.resources ?? player.resources }
+  return { schema: 1, guestMappingRevision: 2, records, resources: preview.resources ?? player.resources }
 }
 
 export function matches(entry: Entry, query: string) {

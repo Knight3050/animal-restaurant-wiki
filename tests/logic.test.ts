@@ -278,3 +278,35 @@ test('guest plans count only guests in the selected channel without imposing a s
   record(player, [spring.id], 'owned')
   assert.equal(guestPlan(entries, player, false, '季节花朵').total, 0)
 })
+
+test('last known prerequisite excludes pending, unavailable and already owned requirements', () => {
+  const player = blank()
+  const partial = { ...guest, partial: true }
+  const items = () => guestPlan([partial, recipe], player).items
+  assert.equal(items()[0].last.length, 0)
+  player.resources.stars = 20
+  assert.deepEqual(items()[0].last, [partial])
+  assert.equal(analyze(partial, player).level, 'unknown')
+  record(player, [recipe.id], 'checking')
+  assert.equal(items().length, 0)
+  record(player, [recipe.id], 'owned')
+  assert.equal(items().length, 0)
+})
+
+test('old screenshot sheep moves once, without merging two distinct records or changing new backups', async () => {
+  const regular = 'guest:sheep'
+  const seasonal = 'guest:sheepie'
+  const sheepIndex = new Map([[regular, { ...guest, id: regular, zhHans: '绵羊' }],
+    [seasonal, { ...guest, id: seasonal, zhHans: '咩咩' }]])
+  const player = blank()
+  record(player, [seasonal], 'owned', true)
+  const legacy = { ...player, guestMappingRevision: undefined, defaultCollectionRevision: 1 }
+  const defaults = { revision: 1, ownedIds: [regular] }
+  const migrated = loadLocalCollection(JSON.stringify(legacy), sheepIndex, defaults).player
+  assert.deepEqual(migrated.records, { [regular]: player.records[seasonal] })
+  assert.deepEqual(previewJson(JSON.stringify(player), sheepIndex).records, player.records)
+  const excel = await readExcel(await exportExcel(player, sheepIndex), sheepIndex)
+  assert.deepEqual(excel.records, player.records)
+  record(player, [regular], 'missing')
+  assert.deepEqual(previewJson(JSON.stringify(legacy), sheepIndex).records, player.records)
+})

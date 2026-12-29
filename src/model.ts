@@ -98,6 +98,7 @@ export interface Resources {
 }
 export interface Player {
   schema: 1
+  guestMappingRevision: 2
   records: Record<string, RecordEntry>
   resources: Resources
 }

@@ -923,30 +923,83 @@
   "guest:sheepie": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-pineapple-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-shaved-ice"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "sakura"
+          }
+        ]
       }
     ],
     "channels": [
-      "季节花朵"
+      "季节花朵",
+      "春季花朵"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "season": "春"
   },
   "guest:leopard": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://kikinote.net/160179",
+      "https://www.9game.cn/dwct/7004563.html"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-pineapple-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-shaved-ice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:dongpo-pork"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "maple"
+          }
+        ]
+      },
+      {
+        "type": "manual",
+        "label": "确认已开启手机宣传"
       }
     ],
     "channels": [
@@ -1008,54 +1061,122 @@
   "guest:little-koala": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:boston-lobster"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cold-watermelon"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-shaved-ice"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:sleepwalking-little-lion": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:roujiamo"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-pineapple-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:orange-juice"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:arctic-hare": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:roujiamo"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:boston-lobster"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:orange-juice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:mulled-wine"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:mystifying-crane": {
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Customers",
-      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame"
+      "https://animalrestaurant.fandom.com/wiki/Chilled_Edamame",
+      "https://kikinote.net/160179"
     ],
     "partial": true,
     "conditions": [
       {
         "type": "entry",
         "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:roujiamo"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:boston-lobster"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:orange-juice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:mulled-wine"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:chicken-feet-in-black-bean-sauce"
       }
-    ]
+    ],
+    "reviewed": "2026-12-29"
   },
   "guest:nozy": {
     "source": [
@@ -1900,8 +2021,29 @@
     "zh": "岩羊老师",
     "source": [
       "https://animalrestaurant.fandom.com/f?catId=2884272311954307083",
-      "https://www.taptap.cn/moment/280465708511398650"
-    ]
+      "https://www.taptap.cn/moment/280465708511398650",
+      "https://kikinote.net/160179"
+    ],
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:cn-banana-split"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-mango-sticky-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:sweet-dumplings"
+      },
+      {
+        "type": "manual",
+        "label": "核对红豆双皮奶的解锁情况"
+      }
+    ],
+    "partial": true,
+    "reviewed": "2026-12-29"
   },
   "booth:laughter-club": {
     "zh": "欢笑俱乐部",
@@ -2629,15 +2771,19 @@
     "conditions": [
       {
         "type": "manual",
-        "label": "累计招待 200 次"
+        "label": "接待绵羊 200 次"
       },
       {
         "type": "manual",
-        "label": "售出 Fries × 500"
+        "label": "售出薯条 500 次"
       },
       {
         "type": "entry",
         "id": "recipe:fries"
+      },
+      {
+        "type": "entry",
+        "id": "guest:sheep"
       }
     ],
     "partial": true,
@@ -6394,6 +6540,14 @@
       {
         "type": "manual",
         "label": "在露台举办聚会招揽"
+      },
+      {
+        "type": "entry",
+        "id": "facility:astronomer"
+      },
+      {
+        "type": "entry",
+        "id": "facility:classical-collection-counter"
       }
     ],
     "partial": true,
@@ -6585,6 +6739,18 @@
       {
         "type": "entry",
         "id": "recipe:whiskey"
+      },
+      {
+        "type": "entry",
+        "id": "facility:the-days-of-old"
+      },
+      {
+        "type": "entry",
+        "id": "facility:message-bottle"
+      },
+      {
+        "type": "entry",
+        "id": "facility:kitty-seat"
       }
     ],
     "partial": true,
@@ -6608,6 +6774,10 @@
       {
         "type": "entry",
         "id": "recipe:montblanc"
+      },
+      {
+        "type": "entry",
+        "id": "facility:reverie-takeout-counter"
       }
     ],
     "partial": true,
@@ -6711,6 +6881,10 @@
       {
         "type": "entry",
         "id": "recipe:chicken-feet-in-black-bean-sauce"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:springtime-bamboo-stuffed-rice"
       }
     ],
     "partial": true,
@@ -52005,7 +52179,7 @@
     "conditions": [
       {
         "type": "manual",
-        "label": "接待绵羊 20 次"
+        "label": "接待咩咩 20 次"
       },
       {
         "type": "entry",
@@ -67017,9 +67191,37 @@
       "春季花朵"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:cn-banana-split"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:dongpo-pork"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:mulled-wine"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:meat-egg-and-mushroom-beancurd-roll"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "sakura"
+          }
+        ]
+      }
+    ],
+    "partial": true
   },
   "guest:platypus": {
     "channels": [
@@ -67027,9 +67229,41 @@
       "春季花朵"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:matcha-taiyaki"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:longjing-prawns"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:blueberry-pancake"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:beef-wellington"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:bouquet-cake"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "sakura"
+          }
+        ]
+      }
+    ],
+    "partial": true
   },
   "guest:bigmouth-bird": {
     "channels": [
@@ -67037,9 +67271,41 @@
       "春季花朵"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:longjing-prawns"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:matcha-taiyaki"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-pumpkin-soup"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:omurice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:raspberry-yogurt"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "sakura"
+          }
+        ]
+      }
+    ],
+    "partial": true
   },
   "guest:night-heron": {
     "channels": [
@@ -67166,9 +67432,37 @@
       "冬季花朵"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:baked-fish"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:roast-turkey"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:boneless-chicken-tenders"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:crispy-fried-meat"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "snowflake"
+          }
+        ]
+      }
+    ],
+    "partial": true
   },
   "guest:mole": {
     "channels": [
@@ -67176,9 +67470,37 @@
       "冬季花朵"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
-    "reviewed": "2026-12-29"
+    "reviewed": "2026-12-29",
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:snail-noodles"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:hot-dry-noodles"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:soy-milk-cruller"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:roast-turkey"
+      },
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "snowflake"
+          }
+        ]
+      }
+    ],
+    "partial": true
   },
   "guest:forest-ranger-tibetan-mastiff": {
     "channels": [
@@ -69291,13 +69613,22 @@
       "露台聚会"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
     "reviewed": "2026-12-29",
     "conditions": [
       {
         "type": "manual",
         "label": "在露台举办聚会招揽"
+      },
+      {
+        "type": "entry",
+        "id": "facility:vibe-night-light"
+      },
+      {
+        "type": "entry",
+        "id": "facility:log-aroma"
       }
     ]
   },
@@ -69306,13 +69637,22 @@
       "露台聚会"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
     "reviewed": "2026-12-29",
     "conditions": [
       {
         "type": "manual",
         "label": "在露台举办聚会招揽"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-mango-sticky-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:steamboat"
       }
     ]
   },
@@ -69321,13 +69661,34 @@
       "露台聚会"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
     "reviewed": "2026-12-29",
     "conditions": [
       {
         "type": "manual",
         "label": "在露台举办聚会招揽"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:matcha-cake-roll"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-mango-sticky-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:orange-juice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:fried-potato"
+      },
+      {
+        "type": "entry",
+        "id": "facility:springtime-snack-mat"
       }
     ]
   },
@@ -69336,13 +69697,34 @@
       "露台聚会"
     ],
     "source": [
-      "https://animalrestaurant.fandom.com/wiki/Customers"
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
     "reviewed": "2026-12-29",
     "conditions": [
       {
         "type": "manual",
         "label": "在露台举办聚会招揽"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:matcha-cake-roll"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-mango-sticky-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:fried-potato"
+      },
+      {
+        "type": "entry",
+        "id": "facility:melodious-echo"
+      },
+      {
+        "type": "manual",
+        "label": "核对红豆双皮奶的解锁情况"
       }
     ]
   },
@@ -69754,6 +70136,322 @@
     ],
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Facilities/Courtyard"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:snow-leopard-pup": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:cn-bak-kut-teh"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-bobo-chicken"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:colonel-nuggets"
+      },
+      {
+        "type": "manual",
+        "label": "核对红豆双皮奶的解锁情况"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:black-papillon": {
+    "conditions": [
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "daisy"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-pumpkin-soup"
+      }
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:miss-rhino": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "facility:starry-fantasy"
+      },
+      {
+        "type": "entry",
+        "id": "facility:scrumptious-dinner"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:ahau": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:boston-lobster"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:beef-wellington"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:escargot"
+      },
+      {
+        "type": "entry",
+        "id": "facility:automated-refills"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:deer-of-nine-colors": {
+    "conditions": [
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "rose"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "recipe:longjing-prawns"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:hot-dry-noodles"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:exquisite-eggnog"
+      }
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:rice-cake": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:martini"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:takoyaki"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:mango-surprise"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:orange-juice"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:honey-badger": {
+    "conditions": [
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "daisy"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "recipe:beef-wellington"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cream-of-mushroom-soup"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-pumpkin-soup"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:longjing-prawns"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:christmas-pudding"
+      }
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:lil-giraffe": {
+    "conditions": [
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "bluebell"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-mango-sticky-rice"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:soy-milk-cruller"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:chinese-cabbage-broth"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:wrap"
+      },
+      {
+        "type": "manual",
+        "label": "核对蛋烘糕的解锁情况"
+      }
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:black-panther": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:coconut-milk-pudding"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:exquisite-eggnog"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:strawberry-and-cream-toast"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cn-pumpkin-soup"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:omurice"
+      }
+    ],
+    "partial": true,
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:lemur": {
+    "conditions": [
+      {
+        "type": "entry",
+        "id": "recipe:cn-bobo-chicken"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:pearl-milk-tea"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:roast-turkey"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:chilled-edamame"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:ramen"
+      }
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
+    ],
+    "reviewed": "2026-12-29"
+  },
+  "guest:elephant-shrew": {
+    "conditions": [
+      {
+        "type": "flowers",
+        "items": [
+          {
+            "material": "whiteRose"
+          }
+        ]
+      },
+      {
+        "type": "entry",
+        "id": "recipe:hot-dry-noodles"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:mapo-tofu"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:coconut-milk-pudding"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:cola-wings"
+      },
+      {
+        "type": "entry",
+        "id": "recipe:chicken-feet-in-black-bean-sauce"
+      }
+    ],
+    "source": [
+      "https://animalrestaurant.fandom.com/wiki/Customers",
+      "https://kikinote.net/160179"
     ],
     "reviewed": "2026-12-29"
   }

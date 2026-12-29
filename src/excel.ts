@@ -16,7 +16,7 @@ export async function exportExcel(player: Player, index: ReadonlyMap<string, Ent
     const entry = index.get(id)
     sheet.addRow([id, entry ? title(entry) : '', entry ? kinds[entry.kind] : '', statuses[item.status], item.goal ? '是' : '否', item.changedAt, item.obtainedAt ?? ''])
   }
-  book.addWorksheet('备份设置').addRow([1, JSON.stringify(player.resources)])
+  book.addWorksheet('备份设置').addRow([1, JSON.stringify(player.resources), player.guestMappingRevision])
   return await book.xlsx.writeBuffer() as ArrayBuffer
 }
 
@@ -43,7 +43,7 @@ export async function readExcel(file: ArrayBuffer, index: ReadonlyMap<string, En
       records[id] = { status, goal: goal === '是', changedAt, ...(obtainedAt && { obtainedAt }) }
     }
   })
-  const preview = previewJson(JSON.stringify({ schema: 1, records, resources: JSON.parse(settings.getCell(2).text) }), index)
+  const preview = previewJson(JSON.stringify({ schema: 1, guestMappingRevision: settings.getCell(3).value ?? undefined, records, resources: JSON.parse(settings.getCell(2).text) }), index)
   preview.duplicates += duplicates
   return preview
 }

@@ -22,27 +22,32 @@ export function priorityScore(item: ReturnType<typeof recommend>[number], goal: 
 
 export function guestPlan(entries: Entry[], player: Player, goalsOnly = false, channel = '') {
   const index = new Map(entries.map(x => [x.id, x]))
-  const needs = new Map<string, { entry: Entry; guests: Entry[]; goals: number }>()
+  const needs = new Map<string, { entry: Entry; guests: Entry[]; goals: number; last: Entry[] }>()
   const guests = entries.filter(x => x.kind === 'guest' && (!channel || x.channels?.includes(channel))
     && player.records[x.id]?.status !== 'owned' && (!goalsOnly || player.records[x.id]?.goal))
   let covered = 0
+  let incomplete = 0
   for (const guest of guests) {
     const { checks, level } = analyze(guest, player)
     if (checks.length || level === 'ready') covered++
+    if (guest.partial || guest.conditions === undefined) incomplete++
     if (level === 'unavailable') continue
     for (const { condition, result } of checks) {
-      if (condition.type !== 'entry' || result === 'met') continue
+      if (condition.type !== 'entry' || result !== 'missing') continue
       const entry = index.get(condition.id)
       if (!entry || analyze(entry, player).level === 'unavailable') continue
-      const item = needs.get(entry.id) ?? { entry, guests: [], goals: 0 }
+      const item = needs.get(entry.id) ?? { entry, guests: [], goals: 0, last: [] }
       if (item.guests.includes(guest)) continue
       item.guests.push(guest)
+      // A partial rule set can only establish the last known requirement.
+      if (checks.every(c => c.result === 'met' ||
+        (c.condition.type === 'entry' && c.condition.id === entry.id))) item.last.push(guest)
       if (player.records[guest.id]?.goal) item.goals++
       needs.set(entry.id, item)
     }
   }
   const items = [...needs.values()].sort((a, b) => b.goals - a.goals || b.guests.length - a.guests.length)
-  return { items, covered, total: guests.length }
+  return { items, covered, incomplete, total: guests.length }
 }
 
 /** Only reviewed direct prerequisites qualify. A saved personal decision always wins. */

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, ref, watch } from 'vue'
 import { ChevronRight, Target } from 'lucide-vue-next'
 import { guestPlan } from './smart.ts'
 import { kinds, title, type Entry, type Player } from './model.ts'
@@ -8,7 +8,17 @@ const props = defineProps<{ entries: Entry[]; player: Player; compact?: boolean;
 const emit = defineEmits<{ open: [id: string] }>()
 const goalsOnly = ref(false)
 const expanded = ref(false)
+const lastOnly = ref(false)
+const kind = ref('')
+watch([goalsOnly, lastOnly, kind, () => props.channel], () => { expanded.value = false })
 const plan = computed(() => guestPlan(props.entries, props.player, goalsOnly.value, props.channel))
+const items = computed(() => {
+  const matching = plan.value.items.filter(x => !kind.value || x.entry.kind === kind.value)
+  if (!lastOnly.value) return matching
+  return matching.filter(x => x.last.length).map(x => ({
+    ...x, guests: x.last, goals: x.last.filter(g => props.player.records[g.id]?.goal).length,
+  })).sort((a, b) => b.goals - a.goals || b.guests.length - a.guests.length)
+})
 </script>
 
 <template>
@@ -19,16 +29,26 @@ const plan = computed(() => guestPlan(props.entries, props.player, goalsOnly.val
       <label v-else class="check-label"><input v-model="goalsOnly" type="checkbox" /> 仅目标顾客</label>
     </div>
     <p class="muted">{{ channel || (goalsOnly ? '目标中' : '本站') }}未获得的顾客共 {{ plan.total }} 位，其中 {{ plan.covered }} 位已录入部分或全部条件。</p>
-    <p v-if="plan.items.length" class="muted">优先列出目标顾客需要的项目，再按涉及人数排序。点开可更新收集状态。</p>
-    <button v-for="item in plan.items.slice(0, compact ? 3 : expanded ? undefined : 5)" :key="item.entry.id"
+    <div v-if="!compact" class="filter-row">
+      <select v-model="kind" aria-label="前置类型">
+        <option value="">全部前置</option>
+        <option value="recipe">菜谱</option><option value="facility">设施</option><option value="letter">信件</option>
+      </select>
+      <label class="check-label"><input v-model="lastOnly" type="checkbox" /> 只差这一项已知条件</label>
+    </div>
+    <p v-if="lastOnly" class="muted">只列出其他已录入条件均满足的顾客。资料不全时，游戏内可能还有额外要求。</p>
+    <p v-else-if="items.length" class="muted">先看目标顾客，再按涉及人数排序。{{ plan.incomplete }} 位顾客的条件尚未录全。</p>
+    <button v-for="item in items.slice(0, compact ? 3 : expanded ? undefined : 5)" :key="item.entry.id"
       class="home-row" @click="emit('open', item.entry.id)">
       <span><strong>{{ kinds[item.entry.kind] }} · {{ title(item.entry) }}</strong>
+        <small v-if="!compact && item.entry.price">{{ item.entry.price.amount.toLocaleString() }} {{ item.entry.price.currency }}<template v-if="item.entry.price.currency === '鱼干' && player.resources.cod !== null && item.entry.price.amount > player.resources.cod"> · 还差 {{ (item.entry.price.amount - player.resources.cod).toLocaleString() }} 鱼干</template></small>
+        <small v-if="!compact && !lastOnly && item.last.length">其中 {{ item.last.length }} 位只差这一项已知条件</small>
         <small>{{ item.guests.map(title).join('、') }}<template v-if="item.goals"> · 含 {{ item.goals }} 位目标</template></small>
       </span>
       <span class="pill">{{ item.guests.length }} 位顾客</span><ChevronRight :size="16" />
     </button>
-    <button v-if="!compact && plan.items.length > 5" class="text-link" @click="expanded = !expanded">{{ expanded ? '收起' : '展开全部 ' + plan.items.length + ' 项' }}</button>
-    <p v-if="!plan.items.length" class="muted">{{ goalsOnly && !plan.total ? '在顾客详情中把想招揽的顾客设为目标。' : '暂无可列出的前置图鉴，花朵和星级要求可在顾客详情查看。' }}</p>
+    <button v-if="!compact && items.length > 5" class="text-link" @click="expanded = !expanded">{{ expanded ? '收起' : '展开全部 ' + items.length + ' 项' }}</button>
+    <p v-if="!items.length" class="muted">{{ goalsOnly && !plan.total ? '在顾客详情中把想招揽的顾客设为目标。' : lastOnly || kind ? '没有符合筛选的前置项目，可调整筛选或补充玩家资源。' : '暂无可列出的前置图鉴，花朵和星级要求可在顾客详情查看。' }}</p>
   </section>
 </template>
 

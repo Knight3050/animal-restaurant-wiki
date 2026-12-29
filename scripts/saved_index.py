@@ -173,7 +173,7 @@ def stage(date):
             conditions.append(dict(type='flowers',items=flowers))
         if conditions:
             info['conditions']=conditions
-        if name!='Sheepie' and section=='Seasonal' and v.get('Season') in ('Spring','Summer','Autumn','Winter'):
+        if section=='Seasonal' and v.get('Season') in ('Spring','Summer','Autumn','Winter'):
             info['season']=dict(Spring='春',Summer='夏',Autumn='秋',Winter='冬')[v['Season']]
         add(kind,name,'Customers',**info)
 

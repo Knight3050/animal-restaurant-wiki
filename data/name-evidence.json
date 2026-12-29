@@ -1411,6 +1411,15 @@
       "checked": "2026-12-05",
       "sources": [],
       "reference": "微信小程序「顾客」图鉴截图"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:black-shiba": {
@@ -3552,6 +3561,36 @@
       "checked": "2026-12-05",
       "sources": [],
       "reference": "微信小程序「顾客」图鉴截图"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:mummy": {
@@ -4285,6 +4324,36 @@
       "checked": "2026-12-05",
       "sources": [],
       "reference": "微信小程序「顾客」图鉴截图"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:rose-customer": {
@@ -4367,19 +4436,55 @@
   },
   "guest:sheepie": {
     "zhHans": {
-      "value": "绵羊",
-      "status": "original",
-      "evidence": "game",
-      "checked": "2026-12-05",
-      "sources": [],
-      "reference": "微信小程序「顾客」图鉴截图"
+      "value": "咩咩",
+      "status": "provisional",
+      "evidence": "guide",
+      "sources": [
+        "https://kikinote.net/160179"
+      ],
+      "checked": "2026-12-29"
     },
     "fields": {
       "channels": {
         "status": "reported",
         "checked": "2026-12-29",
         "sources": [
-          "https://animalrestaurant.fandom.com/wiki/Customers"
+          "https://kikinote.net/160179"
+        ]
+      },
+      "season": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
         ]
       }
     }
@@ -7610,6 +7715,27 @@
           "https://kikinote.net/160179"
         ],
         "checked": "2026-12-29"
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -7644,6 +7770,13 @@
           "https://kikinote.net/160179"
         ],
         "checked": "2026-12-29"
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -8234,6 +8367,36 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:aries": {
@@ -8278,6 +8441,29 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:yannis": {
@@ -8311,6 +8497,29 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:arctic-hare": {
@@ -8322,6 +8531,36 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:mystifying-crane": {
@@ -8333,6 +8572,43 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:nozy": {
@@ -8377,6 +8653,22 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:amber": {
@@ -8429,6 +8721,36 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:deer-of-nine-colors": {
@@ -8440,6 +8762,29 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:dragony": {
@@ -8498,6 +8843,13 @@
           "https://kikinote.net/160179"
         ],
         "checked": "2026-12-29"
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -8521,6 +8873,43 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:lil-giraffe": {
@@ -8532,6 +8921,43 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:quokka": {
@@ -8576,6 +9002,43 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:er-shu": {
@@ -11341,6 +11804,41 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
         ]
+      },
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -11690,6 +12188,48 @@
         "checked": "2026-12-29",
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.6": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://www.9game.cn/dwct/7004563.html"
         ]
       }
     }
@@ -12082,6 +12622,41 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
         ]
+      },
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -12101,6 +12676,48 @@
         "checked": "2026-12-29",
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
+        ]
+      },
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
         ]
       }
     }
@@ -12162,6 +12779,41 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
         ]
+      },
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -12181,6 +12833,48 @@
         "checked": "2026-12-29",
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
+        ]
+      },
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
         ]
       }
     }
@@ -12227,13 +12921,12 @@
   },
   "guest:sheep": {
     "zhHans": {
-      "value": "绵羊（普通）",
-      "status": "provisional",
-      "evidence": "translation",
-      "sources": [
-        "https://animalrestaurant.fandom.com/wiki/Customers"
-      ],
-      "checked": "2026-12-29"
+      "value": "绵羊",
+      "status": "original",
+      "evidence": "game",
+      "checked": "2026-12-05",
+      "sources": [],
+      "reference": "微信小程序「顾客」图鉴截图"
     },
     "fields": {
       "conditions.0": {
@@ -12272,6 +12965,43 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:elephant-shrew": {
@@ -12283,6 +13013,43 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:alicia": {
@@ -13763,6 +14530,20 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
         ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -13789,6 +14570,20 @@
         "checked": "2026-12-29",
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
         ]
       }
     }
@@ -13838,6 +14633,20 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
         ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -13865,6 +14674,41 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
         ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -13891,6 +14735,41 @@
         "checked": "2026-12-29",
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
         ]
       }
     }
@@ -132355,6 +133234,27 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Mementos"
         ]
+      },
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Mementos"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Mementos"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Mementos"
+        ]
       }
     }
   },
@@ -136760,6 +137660,13 @@
         ]
       },
       "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-29",
+        "sources": [
+          "https://animalrestaurant.fandom.com/wiki/Mementos"
+        ]
+      },
+      "conditions.0": {
         "status": "reported",
         "checked": "2026-12-29",
         "sources": [
