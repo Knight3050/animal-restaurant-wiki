@@ -32,7 +32,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
     <div class="details-content">
       <button class="icon-btn dialog-close" aria-label="关闭详情" autofocus @click="emit('close')"><X :size="20" /></button>
       <div class="detail-head">
-        <span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.area"> · {{ entry.area }}</template></span>
+        <span class="eyebrow">{{ kinds[entry.kind] }}<template v-if="entry.recipeSection"> · {{ entry.recipeSection }}</template><template v-if="entry.area"> · {{ entry.area }}</template></span>
         <h2 id="entry-title">{{ title(entry) }}</h2>
         <p>{{ nameDisplayState(entry) }}<template v-if="entry.kind === 'guest'"> · {{ guestPosition(entry) }}</template></p>
       </div>

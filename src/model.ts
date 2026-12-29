@@ -52,6 +52,8 @@ export interface Entry {
   image?: { url: string; credit: string }
   notes?: string
   conditions?: Condition[]
+  inferenceIds?: string[]
+  recipeSection?: '现做' | '自助' | '外卖' | '餐车'
   partial?: boolean
   limited?: boolean
   retired?: boolean

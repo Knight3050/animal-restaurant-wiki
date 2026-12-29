@@ -91,6 +91,7 @@ const ordered = computed(() => {
 const referenceTotals: Record<string, number> = { customers: 494, mementos: 1073, letters: 266 }
 const gameTotal = computed(() => referenceTotals[props.group])
 const hiddenOnly = ref(false)
+const recipeSection = ref('')
 const hiddenCount = computed(() => scope.value.filter(entry => entry.hiddenUntilUnlock).length)
 const gameGroupCount = computed(() => groupEntries.value.filter(chineseTitle).length)
 const areas = computed(() => props.group === 'facilities' ? [] : [...new Set(scope.value.flatMap(x => x.area ? [x.area] : []))].sort())
@@ -98,6 +99,7 @@ const seriesNames = computed(() => inSeriesLetters.value ? [] : [...new Set(scop
 const currencies = computed(() => [...new Set(scope.value.flatMap(x => x.price ? [x.price.currency] : []))])
 const results = computed(() => ordered.value.filter(x => {
   const personal = props.player.records[x.id]
+  if (recipeSection.value && x.recipeSection !== recipeSection.value) return false
   if (hiddenOnly.value && !x.hiddenUntilUnlock) return false
   if (query.value && !matches(x, query.value)) return false
   if (kind.value && x.kind !== kind.value) return false
@@ -128,6 +130,7 @@ watch(letterSection, () => { family.value = '' })
 watch(facilityLocation, () => { facilityPart.value = ''; series.value = '' })
 watch([() => props.group, () => props.subgroup], ([value]) => {
   hiddenOnly.value = false
+  recipeSection.value = ''
   kind.value = ''; area.value = ''; series.value = ''
   attribute.value = ''; currency.value = ''; budget.value = ''
   goals.value = value === 'goals'
@@ -138,7 +141,7 @@ watch(() => props.searchRevision, () => {
   page.value = 1
   selected.value = new Set()
 })
-watch([query, hiddenOnly, () => props.group, () => props.subgroup, letterSection, family, facilityLocation, facilityPart, kind, status, ready, area, series, currency, budget, attribute, goals], () => {
+watch([query, hiddenOnly, recipeSection, () => props.group, () => props.subgroup, letterSection, family, facilityLocation, facilityPart, kind, status, ready, area, series, currency, budget, attribute, goals], () => {
   page.value = 1
   selected.value = new Set()
 })
@@ -165,6 +168,11 @@ const condition = (entry: Entry) => analyze(entry, props.player).level
     </div>
     <div v-if="tabs" class="tab-line catalog-subgroups" role="group" :aria-label="(activeGroup?.name ?? '') + '分类'">
       <a v-for="tab in tabs.filter(t => t.id !== 'unclassified' || groupEntries.some(x => !x.letterType))" :key="tab.id" :class="{ active: activeTab?.id === tab.id }" :aria-current="activeTab?.id === tab.id ? 'page' : undefined" :href="'#catalog/' + group + '/' + tab.id">{{ tab.name }}</a>
+    </div>
+    <div v-if="group === 'recipes'" class="tab-line catalog-subgroups" role="group" aria-label="菜谱分类">
+      <button v-for="section in ['现做','自助','外卖','餐车']" :key="section" type="button"
+        :aria-pressed="recipeSection === section" :class="{ active: recipeSection === section }"
+        @click="recipeSection = recipeSection === section ? '' : section">{{ section }}</button>
     </div>
     <template v-if="inSeriesLetters">
       <div class="tab-line catalog-subgroups" role="group" aria-label="系列信件分类">

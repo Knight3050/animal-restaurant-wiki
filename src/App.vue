@@ -258,7 +258,7 @@ const art = `${import.meta.env.BASE_URL}night-cafe.webp`
         </div>
       </template>
       <CatalogPage v-else-if="page === 'catalog'" :entries :player :group :subgroup :query :search-revision="searchRevision" @open="detail = $event" @edit="edit" @search="search" />
-      <SmartPage v-else-if="page === 'smart'" :entries :player @open="detail = $event" @resources="player = { ...player, resources: $event }" />
+      <SmartPage v-else-if="page === 'smart'" :entries :player @confirm="edit($event, 'owned')" @open="detail = $event" @resources="player = { ...player, resources: $event }" />
       <BackupPage v-else :entries :player :index @restore="restore" />
     </main>
 

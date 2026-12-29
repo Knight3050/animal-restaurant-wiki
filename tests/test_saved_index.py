@@ -32,3 +32,18 @@ class SavedIndexTests(unittest.TestCase):
         self.assertTrue(entries['special:otter-dodo']['hiddenUntilUnlock'])
         self.assertIn('guest:monk-vulture', entries)
         self.assertIn('recipe:christmas-tree-salad', entries)
+
+    def test_inference_has_direct_evidence_and_no_duplicate_targets(self):
+        index = {x['id']: x for x in load(DATA/'catalog.json')}
+        for entry in index.values():
+            if 'inferenceIds' not in entry:
+                continue
+            targets = entry['inferenceIds']
+            self.assertEqual(len(targets), len(set(targets)))
+            self.assertIn('https://kikinote.net/160179', entry['source'])
+            for key in targets:
+                self.assertIn(index[key]['kind'], ('letter','facility','recipe'))
+                self.assertIn({'type':'entry','id':key}, entry['conditions'])
+        self.assertIn('recipe:taiyaki', index['guest:white-bunny']['inferenceIds'])
+        self.assertEqual(index['recipe:cola-takeout']['recipeSection'], '外卖')
+        self.assertEqual(index['recipe:cola']['recipeSection'], '现做')

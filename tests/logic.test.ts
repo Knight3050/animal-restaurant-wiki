@@ -179,7 +179,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { guestPlan } from '../src/smart.ts'
+import { guestPlan, inferredCollection } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -213,4 +213,19 @@ test('guest grid preserves unknown slots without assigning unplaced English entr
   assert.equal(grid[recordedSlots], guest)
   assert.equal(grid.length, recordedSlots + 1)
   assert.equal(inCatalogTab(letter, catalogTab('letters', 'unclassified')!), true)
+})
+
+test('inference only proposes reviewed direct prerequisites without personal records', () => {
+  const player = blank()
+  const first = { ...guest, inferenceIds: [recipe.id, recipe.id, letter.id] }
+  const second = { ...first, id: 'guest:second' }
+  const entries = [first, second, recipe, letter]
+  assert.deepEqual(inferredCollection(entries, player), [])
+  record(player, [first.id, second.id], 'owned')
+  assert.deepEqual(inferredCollection(entries, player), [{ entry: recipe, guests: [first, second] }])
+  assert.equal(player.records[recipe.id], undefined)
+  record(player, [recipe.id], 'missing')
+  assert.deepEqual(inferredCollection(entries, player), [])
+  record(player, [recipe.id], 'owned')
+  assert.deepEqual(inferredCollection(entries, player), [])
 })

@@ -49,3 +49,21 @@ export function guestPlan(entries: Entry[], player: Player, goalsOnly = false) {
   const items = [...needs.values()].sort((a, b) => b.goals - a.goals || b.guests.length - a.guests.length)
   return { items, covered, total: guests.length }
 }
+
+/** Only reviewed direct prerequisites qualify. A saved personal decision always wins. */
+export function inferredCollection(entries: Entry[], player: Player) {
+  const index = new Map(entries.map(entry => [entry.id, entry]))
+  const candidates = new Map<string, { entry: Entry; guests: Entry[] }>()
+  for (const guest of entries) {
+    if (guest.kind !== 'guest' || player.records[guest.id]?.status !== 'owned') continue
+    for (const id of new Set(guest.inferenceIds)) {
+      if (player.records[id] || !guest.conditions?.some(c => c.type === 'entry' && c.id === id)) continue
+      const entry = index.get(id)
+      if (!entry || !['recipe', 'facility', 'letter'].includes(entry.kind)) continue
+      const item = candidates.get(id) ?? { entry, guests: [] }
+      item.guests.push(guest)
+      candidates.set(id, item)
+    }
+  }
+  return [...candidates.values()].sort((a, b) => b.guests.length - a.guests.length)
+}
