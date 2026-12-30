@@ -182,7 +182,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
+import { sharedGuestOptions, guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -384,4 +384,34 @@ test('guest budget separates unpriced steps and other currencies from fish costs
   assert.equal(budget.items.length, 2)
   assert.equal(budget.purchases, 0)
   assert.equal(budget.gap, null)
+})
+
+test('shared guest options charge only extra steps but check the full budget', () => {
+  const player = blank()
+  player.resources.cod = 85
+  const baseDish = { ...recipe, price: { currency: '鱼干', amount: 80 } }
+  const extra: Entry = { ...recipe, id: 'recipe:extra', price: { currency: '鱼干', amount: 15 } }
+  const second: Entry = { ...guest, id: 'guest:second', conditions: [...guest.conditions!,
+    { type: 'entry', id: extra.id }, { type: 'entry', id: extra.id }] }
+  const partial = { ...guest, id: 'guest:partial', partial: true }
+  const blocked = { ...second, id: 'guest:retired', retired: true }
+  const more: Entry = { ...second, id: 'guest:more', conditions: [{ type: 'entry', id: letter.id }] }
+  const candidates = [guest, partial, second, blocked, more]
+  const db = new Map([...candidates, baseDish, letter, extra].map(x => [x.id, x]))
+  const options = () => sharedGuestOptions(candidates, [guest], db, player)
+  assert.deepEqual(options().map(x => x.guest.id), [more.id, second.id, partial.id])
+  const row = options()[1]
+  assert.deepEqual(row.shared, [letter, baseDish])
+  assert.deepEqual(row.extra, [extra])
+  assert.equal(row.cod, 15)
+  assert.equal(row.gap, 10)
+  assert.equal(options()[2].gap, null)
+  assert.equal(options()[2].uncertain, true)
+  assert.equal(guestBudget([guest, second], db, player).gap, row.gap)
+  player.resources.cod = 95
+  assert.equal(options()[1].gap, 0)
+  record(player, [second.id], 'owned')
+  assert.equal(options().some(x => x.guest.id === second.id), false)
+  record(player, [baseDish.id], 'owned')
+  assert.deepEqual(options(), [])
 })

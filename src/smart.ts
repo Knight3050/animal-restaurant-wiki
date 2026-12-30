@@ -59,6 +59,30 @@ export function guestBudget(guests: Entry[], index: ReadonlyMap<string, Entry>, 
     gap: held == null || !purchases ? null : Math.max(0, cod - held) }
 }
 
+// Compare each candidate with the same selection. Only count new, priced dependencies.
+export function sharedGuestOptions(available: Entry[], selected: Entry[], index: ReadonlyMap<string, Entry>, player: Player) {
+  const base = guestBudget(selected, index, player)
+  const planned = new Set(base.items.map(x => x.entry.id))
+  const chosen = new Set(selected.map(x => x.id))
+  const held = player.resources.cod
+  if (!planned.size) return []
+  return available.flatMap(guest => {
+    if (guest.kind !== 'guest' || chosen.has(guest.id) || player.records[guest.id]?.status === 'owned'
+      || analyze(guest, player).level === 'unavailable') return []
+    const needs = route(guest, index, player).slice(0, -1)
+    const shared = needs.filter(x => planned.has(x.id))
+    if (!shared.length || needs.some(x => analyze(x, player).level === 'unavailable')) return []
+    const extra = needs.filter(x => !planned.has(x.id))
+    const purchases = extra.filter(x => x.price?.currency === '鱼干')
+    const cod = purchases.reduce((sum, x) => sum + x.price!.amount, 0)
+    const uncertain = purchases.length === 0 && (extra.length > 0 || !!guest.partial)
+    const gap = held == null || uncertain ? null : Math.max(0, base.cod + cod - held)
+    const requirements = preparation(guest, index, player).requirements
+    return [{ guest, shared, extra, cod, uncertain, gap, requirements }]
+  }).sort((a, b) => Number(a.uncertain) - Number(b.uncertain) || a.cod - b.cod
+    || a.requirements.length - b.requirements.length || b.shared.length - a.shared.length)
+}
+
 export function guestPlan(entries: Entry[], player: Player, goalsOnly = false, channel = '') {
   const index = new Map(entries.map(x => [x.id, x]))
   const needs = new Map<string, { entry: Entry; guests: Entry[]; goals: number; last: Entry[] }>()
