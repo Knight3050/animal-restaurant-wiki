@@ -407,7 +407,7 @@ def validate(entries):
             match rule:
                 case {"type": "entry", "id": target}:
                     dependencies.append(target)
-                case {"type": "stars" | "promotion", "min": minimum} if type(minimum) is int and minimum >= 0:
+                case {"type": "stars" | "promotion" | "likes", "min": minimum} if type(minimum) is int and minimum >= 0:
                     pass
                 case {"type": "time", "start": start, "end": end} if TIME.fullmatch(start) and TIME.fullmatch(end) and start != end:
                     pass

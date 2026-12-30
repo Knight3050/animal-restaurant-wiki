@@ -26,7 +26,7 @@ export type Ingredient = { material: MaterialId; level?: number }
 export type Combination = [Ingredient | null, Ingredient | null, Ingredient | null]
 export type Condition =
   | { type: 'entry'; id: string }
-  | { type: 'stars' | 'promotion'; min: number }
+  | { type: 'stars' | 'promotion' | 'likes'; min: number }
   | { type: 'fish'; any: string[] }
   | { type: 'flowers'; items: Ingredient[] }
   | { type: 'season'; any: Season[] }

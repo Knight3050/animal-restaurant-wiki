@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { storeProgress, analyze, route, recommend } from '../src/engine.ts'
+import { describe, storeProgress, analyze, route, recommend } from '../src/engine.ts'
 import { blank, applyImport, loadLocalCollection, previewText, previewJson, record } from '../src/collection.ts'
 import { collectionStatus, collectionStatuses, title } from '../src/model.ts'
 import type { Entry } from '../src/model.ts'
@@ -182,7 +182,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { guestPlan, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
+import { guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -325,4 +325,30 @@ test('review prioritizes shared requirements and respects both player decisions'
   assert.equal(guestPlan(entries, player).items[0].entry.id, recipe.id)
   record(player, [recipe.id], 'owned')
   assert.equal(guestPlan(entries, player).items.length, 0)
+})
+
+test('remaining prerequisites stop at owned items and deduplicate shared steps', () => {
+  const player = blank()
+  const target = { ...guest, conditions: [...guest.conditions!, ...guest.conditions!] }
+  assert.deepEqual(preparation(target, index, player).steps, [letter, recipe])
+  record(player, [recipe.id], 'owned')
+  assert.deepEqual(preparation(target, index, player).steps, [])
+  assert.deepEqual(route(target, index, player), [target])
+  assert.deepEqual(route(target, index), [letter, recipe, target])
+  const cycle: Entry = { ...letter, conditions: [{ type: 'entry', id: guest.id }] }
+  assert.deepEqual(preparation(target, new Map(index).set(letter.id, cycle), blank()).steps, [cycle, recipe])
+})
+
+test('takeout likes and stars distinguish unknown totals, shortfalls and met requirements', () => {
+  const player = blank()
+  const item: Entry = { ...recipe, partial: true, conditions: [{ type: 'likes', min: 80 }, { type: 'stars', min: 20 }] }
+  assert.deepEqual(analyze(item, player).checks.map(x => x.result), ['unknown', 'unknown'])
+  player.resources.likes = 75
+  player.resources.stars = 20
+  const missing = preparation(item, index, player).requirements
+  assert.equal(missing.length, 1)
+  assert.match(describe(missing[0].condition, undefined, player), /还差 5/)
+  player.resources.likes = 80
+  assert.equal(preparation(item, index, player).requirements.length, 0)
+  assert.equal(analyze(item, player).level, 'unknown')
 })

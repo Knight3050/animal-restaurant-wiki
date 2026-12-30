@@ -13,7 +13,7 @@ const emit = defineEmits<{ close: []; open: [id: string]; edit: [ids: string[], 
 const dialog = ref<HTMLDialogElement>()
 const personal = computed(() => props.player.records[props.entry.id])
 const analysis = computed(() => analyze(props.entry, props.player))
-const routeSteps = computed(() => route(props.entry, props.index))
+const routeSteps = computed(() => route(props.entry, props.index, personal.value?.status === 'owned' ? undefined : props.player))
 const name = (id: string) => props.index.has(id) ? title(props.index.get(id)!) : '名称待核对'
 const hostname = (url: string) => new URL(url).hostname
 const related = computed(() => [...new Set([
@@ -69,7 +69,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <ul v-if="analysis.checks.length" class="condition-list">
           <li v-for="({ condition, result }, i) in analysis.checks" :key="i">
             <button v-if="condition.type === 'entry' && index.has(condition.id)" class="link-button" @click="emit('open', condition.id)">{{ name(condition.id) }}</button>
-            <span v-else>{{ describe(condition, name) }}</span><small>{{ resultText[result] }}</small>
+            <span v-else>{{ describe(condition, name, player) }}</span><small>{{ resultText[result] }}</small>
           </li>
         </ul>
         <p v-if="entry.partial || !entry.conditions" class="muted">还有获取条件待核实。</p>
@@ -79,7 +79,7 @@ watch(() => props.entry.id, async () => { await nextTick(); if (dialog.value) di
         <ul><li v-for="(combination, i) in entry.recipes" :key="i">{{ combinationText(combination) }}</li></ul>
         <p class="muted">配方为 Wiki 或玩家整理，实际掉落存在随机性。</p>
       </section>
-      <section v-if="routeSteps.length > 1" class="detail-section"><h3>解锁路线</h3>
+      <section v-if="routeSteps.length > 1" class="detail-section"><h3>{{ personal?.status === 'owned' ? '解锁路线' : '剩余解锁路线' }}</h3>
         <ol class="condition-list"><li v-for="step in routeSteps" :key="step.id"><button class="link-button" @click="emit('open', step.id)">{{ title(step) }}</button><small>{{ player.records[step.id]?.status === 'owned' ? '已完成' : levels[analyze(step, player).level] }}</small></li></ol>
       </section>
       <section v-if="related.length" class="detail-section"><h3>关联条目</h3><div class="chips"><button v-for="item in related" :key="item.id" class="pill" @click="emit('open', item.id)">{{ title(item) }}</button></div></section>

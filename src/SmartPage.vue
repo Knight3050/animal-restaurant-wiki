@@ -159,7 +159,7 @@ const priorities: Record<string, [string, string][]> = {
         <span class="recommend-copy"><strong>{{ title(item.entry) }}</strong>
           <small v-if="item.entry.channels?.length">{{ item.entry.channels.join(' · ') }}</small>
           <small v-if="storeProgress(item.entry, player)">招牌商店 · {{ storeProgress(item.entry, player)?.text }}</small>
-          <small v-else-if="item.checks.some(x => x.result !== 'met')">未完成或待确认 · {{ item.checks.filter(x => x.result !== 'met').map(x => describe(x.condition, name)).join('、') }}</small>
+          <small v-else-if="item.checks.some(x => x.result !== 'met')">未完成或待确认 · {{ item.checks.filter(x => x.result !== 'met').map(x => describe(x.condition, name, player)).join('、') }}</small>
           <small v-else-if="item.level === 'unknown'">{{ item.checks.length ? '已满足已知条件，其他要求待核实' : '获取条件待补' }}</small>
           <small v-if="item.entry.partial && item.checks.some(x => x.result !== 'met')">仅列出已知条件</small>
           <small v-if="item.after.length">可直接解锁 {{ item.direct }} 项 · 推进 {{ item.advances }} 项 · {{ item.after.slice(0, 4).map(x => title(x.entry)).join('、') }}</small>

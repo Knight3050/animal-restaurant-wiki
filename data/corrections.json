@@ -8682,63 +8682,63 @@
   },
   "recipe:strawberry-jelly-drink": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 10"
+        "type": "likes",
+        "min": 10
       }
     ],
     "partial": true
   },
   "recipe:strawberry-milk": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 15"
+        "type": "likes",
+        "min": 15
       }
     ],
     "partial": true
   },
   "recipe:chocolate-cone": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 20"
+        "type": "likes",
+        "min": 20
       }
     ],
     "partial": true
   },
   "recipe:banana": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 25"
+        "type": "likes",
+        "min": 25
       }
     ],
     "partial": true
   },
   "recipe:blueberry-jelly-drink": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -8748,15 +8748,15 @@
         "min": 4100
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 35"
+        "type": "likes",
+        "min": 35
       }
     ],
     "partial": true
   },
   "recipe:orange-soda": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -8766,15 +8766,15 @@
         "min": 4500
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 45"
+        "type": "likes",
+        "min": 45
       }
     ],
     "partial": true
   },
   "recipe:frozen-dumplings": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -8784,15 +8784,15 @@
         "min": 5000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 55"
+        "type": "likes",
+        "min": 55
       }
     ],
     "partial": true
   },
   "recipe:durian": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -8802,22 +8802,22 @@
         "min": 5500
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 65"
+        "type": "likes",
+        "min": 65
       }
     ],
     "partial": true
   },
   "recipe:spicy-strips": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 80"
+        "type": "likes",
+        "min": 80
       },
       {
         "type": "entry",
@@ -8828,14 +8828,14 @@
   },
   "recipe:coffee": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 95"
+        "type": "likes",
+        "min": 95
       },
       {
         "type": "entry",
@@ -8846,14 +8846,14 @@
   },
   "recipe:frozen-sweet-dumplings": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 110"
+        "type": "likes",
+        "min": 110
       },
       {
         "type": "entry",
@@ -8864,14 +8864,14 @@
   },
   "recipe:red-apple": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 125"
+        "type": "likes",
+        "min": 125
       },
       {
         "type": "entry",
@@ -8882,14 +8882,14 @@
   },
   "recipe:corn-snack": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 145"
+        "type": "likes",
+        "min": 145
       },
       {
         "type": "entry",
@@ -8900,14 +8900,14 @@
   },
   "recipe:yogurt": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 170"
+        "type": "likes",
+        "min": 170
       },
       {
         "type": "entry",
@@ -8918,14 +8918,14 @@
   },
   "recipe:childhood-ice-cream": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 195"
+        "type": "likes",
+        "min": 195
       },
       {
         "type": "entry",
@@ -8936,14 +8936,14 @@
   },
   "recipe:grapes": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 220"
+        "type": "likes",
+        "min": 220
       },
       {
         "type": "entry",
@@ -8954,14 +8954,14 @@
   },
   "recipe:chocolate-biscuit-sticks": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 250"
+        "type": "likes",
+        "min": 250
       },
       {
         "type": "entry",
@@ -8972,14 +8972,14 @@
   },
   "recipe:lemon-lime-soda": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 280"
+        "type": "likes",
+        "min": 280
       },
       {
         "type": "entry",
@@ -8990,14 +8990,14 @@
   },
   "recipe:popsicle": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 310"
+        "type": "likes",
+        "min": 310
       },
       {
         "type": "entry",
@@ -9008,14 +9008,14 @@
   },
   "recipe:green-apple": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 340"
+        "type": "likes",
+        "min": 340
       },
       {
         "type": "entry",
@@ -9026,14 +9026,14 @@
   },
   "recipe:self-heating-hot-pot": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 375"
+        "type": "likes",
+        "min": 375
       },
       {
         "type": "entry",
@@ -9044,14 +9044,14 @@
   },
   "recipe:banana-milk": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 410"
+        "type": "likes",
+        "min": 410
       },
       {
         "type": "entry",
@@ -9062,14 +9062,14 @@
   },
   "recipe:salted-egg-yolk-ice-cream": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 445"
+        "type": "likes",
+        "min": 445
       },
       {
         "type": "entry",
@@ -9080,14 +9080,14 @@
   },
   "recipe:strawberries": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 480"
+        "type": "likes",
+        "min": 480
       },
       {
         "type": "entry",
@@ -9098,7 +9098,7 @@
   },
   "recipe:strawberry-candy": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9108,8 +9108,8 @@
         "min": 7200
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 520"
+        "type": "likes",
+        "min": 520
       },
       {
         "type": "entry",
@@ -9120,7 +9120,7 @@
   },
   "recipe:yogurt-drink-takeout": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9130,8 +9130,8 @@
         "min": 8000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 560"
+        "type": "likes",
+        "min": 560
       },
       {
         "type": "entry",
@@ -9142,7 +9142,7 @@
   },
   "recipe:gold-ice-cream": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9152,8 +9152,8 @@
         "min": 9000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 600"
+        "type": "likes",
+        "min": 600
       },
       {
         "type": "entry",
@@ -9164,7 +9164,7 @@
   },
   "recipe:pineapple": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9174,8 +9174,8 @@
         "min": 10000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 640"
+        "type": "likes",
+        "min": 640
       },
       {
         "type": "entry",
@@ -9186,14 +9186,14 @@
   },
   "recipe:ring-candy": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 690"
+        "type": "likes",
+        "min": 690
       },
       {
         "type": "entry",
@@ -9204,14 +9204,14 @@
   },
   "recipe:strawberry-ramune": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 740"
+        "type": "likes",
+        "min": 740
       },
       {
         "type": "entry",
@@ -9222,14 +9222,14 @@
   },
   "recipe:paw-paw-ice-cream": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 790"
+        "type": "likes",
+        "min": 790
       },
       {
         "type": "entry",
@@ -9240,14 +9240,14 @@
   },
   "recipe:mango": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 840"
+        "type": "likes",
+        "min": 840
       },
       {
         "type": "entry",
@@ -9258,7 +9258,7 @@
   },
   "recipe:konpeito": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9268,15 +9268,15 @@
         "min": 12000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 890"
+        "type": "likes",
+        "min": 890
       }
     ],
     "partial": true
   },
   "recipe:watermelon-juice": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9286,15 +9286,15 @@
         "min": 14000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 940"
+        "type": "likes",
+        "min": 940
       }
     ],
     "partial": true
   },
   "recipe:milk-tea-ice-cream": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9304,15 +9304,15 @@
         "min": 16000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 900"
+        "type": "likes",
+        "min": 900
       }
     ],
     "partial": true
   },
   "recipe:mangosteen": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9322,15 +9322,15 @@
         "min": 18000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 1040"
+        "type": "likes",
+        "min": 1040
       }
     ],
     "partial": true
   },
   "recipe:milky-steamed-bun": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9340,15 +9340,15 @@
         "min": 20000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 1100"
+        "type": "likes",
+        "min": 1100
       }
     ],
     "partial": true
   },
   "recipe:coconut-juice": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9358,15 +9358,15 @@
         "min": 25000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 1200"
+        "type": "likes",
+        "min": 1200
       }
     ],
     "partial": true
   },
   "recipe:glutinous-rice-ball": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9376,15 +9376,15 @@
         "min": 30000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 1300"
+        "type": "likes",
+        "min": 1300
       }
     ],
     "partial": true
   },
   "recipe:peach": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9394,22 +9394,22 @@
         "min": 35000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 1400"
+        "type": "likes",
+        "min": 1400
       }
     ],
     "partial": true
   },
   "recipe:popping-candy": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 1450"
+        "type": "likes",
+        "min": 1450
       },
       {
         "type": "entry",
@@ -9420,14 +9420,14 @@
   },
   "recipe:corn-ice-cream": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 1765"
+        "type": "likes",
+        "min": 1765
       },
       {
         "type": "entry",
@@ -9438,7 +9438,7 @@
   },
   "recipe:grape-ramune": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
@@ -9448,22 +9448,22 @@
         "min": 32000
       },
       {
-        "type": "manual",
-        "label": "外卖好评达到 1320"
+        "type": "likes",
+        "min": 1320
       }
     ],
     "partial": true
   },
   "recipe:matcha": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 1490"
+        "type": "likes",
+        "min": 1490
       },
       {
         "type": "entry",
@@ -9474,14 +9474,14 @@
   },
   "recipe:pomelo": {
     "recipeSection": "外卖",
-    "reviewed": "2026-12-29",
+    "reviewed": "2026-12-30",
     "source": [
       "https://animalrestaurant.fandom.com/wiki/Recipes"
     ],
     "conditions": [
       {
-        "type": "manual",
-        "label": "外卖好评达到 1660"
+        "type": "likes",
+        "min": 1660
       },
       {
         "type": "entry",

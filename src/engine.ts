@@ -6,10 +6,18 @@ type Result = 'met' | 'missing' | 'unavailable' | 'unknown'
 export const levels: Record<Level, string> = {
   ready: '当前可解锁', one: '差一项条件', multiple: '缺多项条件', unavailable: '暂不可解锁', unknown: '条件待核实',
 }
-export function describe(condition: Condition, name: (id: string) => string = id => id) {
+export function describe(condition: Condition, name: (id: string) => string = id => id, player?: Player) {
   switch (condition.type) {
     case 'entry': return name(condition.id)
-    case 'stars': return `${condition.min.toLocaleString()} 星`
+    case 'stars':
+    case 'likes': {
+      const min = condition.min.toLocaleString()
+      const label = condition.type === 'stars' ? `${min} 星` : `外卖好评 ≥ ${min}`
+      if (!player) return label
+      const held = player.resources[condition.type]
+      if (held == null) return label + '（未填写）'
+      return held < condition.min ? label + `（还差 ${(condition.min - held).toLocaleString()}）` : label
+    }
     case 'promotion': return `宣传等级 ≥ ${condition.min}`
     case 'fish': return condition.any.map(item => hasChineseText(item) ? item : '鱼类待核对').join(' / ')
     case 'flowers': return condition.items.map(ingredientText).join('、')
@@ -25,6 +33,7 @@ function check(condition: Condition, player: Player, acquired?: string): Result 
     case 'entry':
       if (condition.id === acquired || player.records[condition.id]?.status === 'owned') return 'met'
       return player.records[condition.id]?.status === 'checking' ? 'unknown' : 'missing'
+    case 'likes':
     case 'stars':
     case 'promotion': return r[condition.type] == null ? 'unknown' : r[condition.type]! >= condition.min ? 'met' : 'missing'
     case 'flowers': {
@@ -93,7 +102,7 @@ export function analyze(entry: Entry, player: Player, acquired?: string) {
   return { level, missing, checks }
 }
 
-export function route(entry: Entry, index: ReadonlyMap<string, Entry>) {
+export function route(entry: Entry, index: ReadonlyMap<string, Entry>, player?: Player) {
   const seen = new Set<string>()
   const steps: Entry[] = []
   function visit(item: Entry) {
@@ -102,7 +111,8 @@ export function route(entry: Entry, index: ReadonlyMap<string, Entry>) {
     for (const condition of item.conditions ?? []) {
       if (condition.type !== 'entry') continue
       const next = index.get(condition.id)
-      if (next) visit(next)
+      // Once a prerequisite is owned, its own purchase history is irrelevant.
+      if (next && player?.records[next.id]?.status !== 'owned') visit(next)
     }
     steps.push(item)
   }

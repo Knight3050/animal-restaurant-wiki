@@ -1,5 +1,5 @@
 import type { Entry, Player } from './model.ts'
-import { analyze, type recommend } from './engine.ts'
+import { analyze, route, type recommend } from './engine.ts'
 
 export function priorityScore(item: ReturnType<typeof recommend>[number], goal: string, index: ReadonlyMap<string, Entry>, player: Player) {
   const entry = item.entry
@@ -18,6 +18,15 @@ export function priorityScore(item: ReturnType<typeof recommend>[number], goal: 
     case 'letters': return (entry.recipes?.length ?? 0) + related.filter(x => x.kind === 'letter').length
     default: return 0
   }
+}
+
+export function preparation(entry: Entry, index: ReadonlyMap<string, Entry>, player: Player) {
+  const steps = route(entry, index, player).slice(0, -1)
+  const analysis = analyze(entry, player)
+  const requirements = analysis.checks.filter(({ condition, result }) =>
+    result !== 'met' && condition.type !== 'entry' &&
+    (condition.type !== 'manual' || entry.conditions?.includes(condition)))
+  return { steps, requirements }
 }
 
 export function guestPlan(entries: Entry[], player: Player, goalsOnly = false, channel = '') {
