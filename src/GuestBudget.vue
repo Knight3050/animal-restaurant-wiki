@@ -2,7 +2,7 @@
 import { computed, ref, watch } from 'vue'
 import { ChevronLeft, ChevronRight } from 'lucide-vue-next'
 import { describe } from './engine.ts'
-import { guestBudget, sharedGuestOptions } from './smart.ts'
+import { guestBudget, preparation, sharedGuestGroups, sharedGuestOptions } from './smart.ts'
 import { kinds, title, type Entry, type Player } from './model.ts'
 
 const props = defineProps<{
@@ -39,6 +39,15 @@ const options = computed(() => opened.value && guests.value.length
 const filtered = computed(() => affordable.value ? options.value.filter(x => x.gap === 0) : options.value)
 const pages = computed(() => Math.ceil(filtered.value.length / pageSize))
 const visible = computed(() => filtered.value.slice((page.value - 1) * pageSize, page.value * pageSize))
+const groups = computed(() => sharedGuestGroups(filtered.value))
+const visibleGroups = computed(() => groups.value.filter(group => group.some(item => visible.value.includes(item))))
+function reminders(guest: Entry) {
+  const flowers = (guest.conditions ?? []).filter(c => c.type === 'flowers').map(c => '花瓶摆放 ' + describe(c))
+  const other = preparation(guest, props.index, props.player).requirements
+    .filter(x => x.condition.type !== 'flowers').map(x => describe(x.condition, undefined, props.player))
+  return [...flowers, ...other].join(' · ')
+}
+const notes = computed(() => guests.value.map(guest => ({ guest, text: reminders(guest) })).filter(x => x.text))
 watch(filtered, () => { page.value = 1 })
 watch(() => props.player.resources.cod, value => { if (value == null) affordable.value = false })
 const number = (value: number) => value.toLocaleString('zh-CN')
@@ -73,6 +82,12 @@ const number = (value: number) => value.toLocaleString('zh-CN')
           <span v-if="budget.sharedCod">已扣除重复计算的 {{ number(budget.sharedCod) }} 鱼干</span>
         </div>
         <p>按全部已知前置合算，跳过已获得项目，可能已有的仍计入。{{ budget.items.length - budget.purchases }} 项无鱼干标价，未计入合计。<template v-if="budget.incomplete">{{ budget.incomplete }} 位顾客的条件尚未录全。</template></p>
+        <details v-if="notes.length" class="reminders" open>
+          <summary>已选顾客的花瓶和其他要求（{{ notes.length }} 位）</summary>
+          <div>
+            <p v-for="note in notes" :key="note.guest.id"><b>{{ title(note.guest) }}</b> · {{ note.text }}</p>
+          </div>
+        </details>
         <section v-if="options.length" class="suggestions" aria-label="共用前置的顾客">
           <div class="filter-row">
             <strong>还可以一起准备（{{ filtered.length }}）</strong>
@@ -81,6 +96,15 @@ const number = (value: number) => value.toLocaleString('zh-CN')
             </label>
           </div>
           <p>按追加鱼干从低到高排列，每位单独与已选顾客合算。只计算已知价格，其他要求请点顾客名查看。</p>
+          <div v-for="group in visibleGroups" :key="group[0].guest.id" class="bundle">
+            <strong>{{ group[0].extra.map(title).join('、') }} 只需买一次</strong>
+            <span>按已知价格共追加 {{ number(group[0].cod) }} 鱼干，合计 {{ number(budget.cod + group[0].cod) }} 鱼干</span>
+            <span v-if="group[0].gap">还差 {{ number(group[0].gap) }} 鱼干</span>
+            <div v-for="{ guest } in group" :key="guest.id">
+              <b>{{ title(guest) }}</b> {{ reminders(guest) }}<small v-if="guest.partial">（条件待补）</small>
+            </div>
+            <button class="button" @click="selected.push(...group.map(x => x.guest.id))">一起加入 {{ group.length }} 位</button>
+          </div>
           <article v-for="item in visible" :key="item.guest.id" class="candidate">
             <div class="candidate-head">
               <button class="link-button" @click="emit('open', item.guest.id)">{{ title(item.guest) }}</button>
@@ -123,6 +147,10 @@ input[type=search] { flex: 1; min-width: 110px; width: 100%; }
 .choices { max-height: 148px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(120px,100%),1fr)); gap: 5px; margin: 12px 0; }
 .choices label { white-space: normal; overflow-wrap: anywhere; min-height: 34px; }
 .estimate { display: grid; gap: 4px; padding: 12px; border-radius: 10px; margin-top: 10px; background: var(--green-soft); }
+.reminders { margin-bottom: 12px; font-size: .9rem; }
+.reminders div { max-height: 25vh; overflow-y: auto; }
+.bundle { display: grid; gap: 6px; padding: 12px; margin-bottom: 10px; background: var(--green-soft); border-radius: 10px; font-size: .88rem; overflow-wrap: anywhere; }
+.bundle button { justify-self: start; }
 .suggestions { border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 16px; }
 .candidate { display: grid; gap: 5px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .candidate-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

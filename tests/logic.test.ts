@@ -182,7 +182,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { sharedGuestOptions, guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
+import { sharedGuestGroups, sharedGuestOptions, guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -414,4 +414,19 @@ test('shared guest options charge only extra steps but check the full budget', (
   assert.equal(options().some(x => x.guest.id === second.id), false)
   record(player, [baseDish.id], 'owned')
   assert.deepEqual(options(), [])
+})
+
+test('shared purchases match by exact IDs regardless of order and cost only once', () => {
+  const player = blank()
+  const dishes = ['a', 'b', 'c'].map(id => ({ ...recipe, id, conditions: [], price: { currency: '鱼干', amount: 10 } }))
+  const candidates: Entry[] = [['a','b'], ['b','a'], ['a','c'], ['a','b'], [], []].map((ids, i) => ({
+    ...guest, id: 'guest:' + i, partial: i === 3,
+    conditions: [...guest.conditions!, ...ids.map(id => ({ type: 'entry' as const, id }))]
+  }))
+  const db = new Map([guest, recipe, letter, ...dishes, ...candidates].map(x => [x.id, x]))
+  const groups = sharedGuestGroups(sharedGuestOptions(candidates, [guest], db, player))
+  assert.equal(groups.length, 1)
+  const members = groups[0].map(x => x.guest)
+  assert.deepEqual(members, [candidates[0], candidates[1], candidates[3]])
+  assert.equal(guestBudget([guest, ...members], db, player).cod - guestBudget([guest], db, player).cod, 20)
 })

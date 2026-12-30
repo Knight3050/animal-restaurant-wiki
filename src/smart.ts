@@ -83,6 +83,19 @@ export function sharedGuestOptions(available: Entry[], selected: Entry[], index:
     || a.requirements.length - b.requirements.length || b.shared.length - a.shared.length)
 }
 
+export function sharedGuestGroups(options: ReturnType<typeof sharedGuestOptions>) {
+  const groups = new Map<string, typeof options>()
+  for (const option of options) {
+    if (option.uncertain || !option.extra.length ||
+      option.extra.some(entry => entry.price?.currency !== '鱼干')) continue
+    const key = JSON.stringify(option.extra.map(entry => entry.id).sort())
+    const members = groups.get(key) ?? []
+    members.push(option)
+    groups.set(key, members)
+  }
+  return [...groups.values()].filter(members => members.length > 1)
+}
+
 export function guestPlan(entries: Entry[], player: Player, goalsOnly = false, channel = '') {
   const index = new Map(entries.map(x => [x.id, x]))
   const needs = new Map<string, { entry: Entry; guests: Entry[]; goals: number; last: Entry[] }>()
