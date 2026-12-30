@@ -1190,6 +1190,50 @@
       "checked": "2026-12-05",
       "sources": [],
       "reference": "微信小程序「顾客」图鉴截图"
+    },
+    "fields": {
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:artist-badger": {
@@ -1319,10 +1363,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.3": {
         "status": "reported",
@@ -1382,10 +1426,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.4": {
         "status": "reported",
@@ -1416,6 +1460,13 @@
       "conditions.1": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -1748,6 +1799,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -1803,10 +1861,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.3": {
         "status": "reported",
@@ -2140,10 +2198,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.4": {
         "status": "reported",
@@ -2203,10 +2261,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.4": {
         "status": "reported",
@@ -2375,10 +2433,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.3": {
         "status": "reported",
@@ -2798,6 +2856,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -2989,10 +3054,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.4": {
         "status": "reported",
@@ -3152,6 +3217,13 @@
       "conditions.1": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -3471,10 +3543,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.3": {
         "status": "reported",
@@ -3590,6 +3662,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -3654,10 +3733,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.3": {
         "status": "reported",
@@ -3870,10 +3949,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.3": {
         "status": "reported",
@@ -3970,6 +4049,13 @@
           "https://kikinote.net/160179"
         ],
         "checked": "2026-12-29"
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -4073,6 +4159,13 @@
       "conditions.0": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -4259,6 +4352,13 @@
           "https://kikinote.net/160179"
         ],
         "checked": "2026-12-29"
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -4302,10 +4402,10 @@
     "fields": {
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.1": {
         "status": "reported",
@@ -4350,6 +4450,13 @@
       "conditions.3": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -4483,6 +4590,13 @@
       "conditions.4": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -5152,6 +5266,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -5296,10 +5417,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.2": {
         "status": "reported",
@@ -7540,10 +7661,17 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -7578,6 +7706,13 @@
           "https://kikinote.net/160179"
         ],
         "checked": "2026-12-29"
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -7711,10 +7846,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.3": {
         "status": "reported",
@@ -7766,10 +7901,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.2": {
         "status": "reported",
@@ -7805,6 +7940,13 @@
       "conditions.1": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -7853,6 +7995,13 @@
       "conditions.4": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -7907,10 +8056,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.6": {
         "status": "reported",
@@ -7941,10 +8090,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.1": {
         "status": "reported",
@@ -7996,10 +8145,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.4": {
         "status": "reported",
@@ -8051,10 +8200,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.5": {
         "status": "reported",
@@ -8120,10 +8269,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.4": {
         "status": "reported",
@@ -8203,10 +8352,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.4": {
         "status": "reported",
@@ -8272,10 +8421,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.2": {
         "status": "reported",
@@ -8323,6 +8472,64 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.6": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:dr-puppy": {
@@ -8334,6 +8541,57 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:moon-rabbit": {
@@ -8345,6 +8603,57 @@
         "https://animalrestaurant.fandom.com/wiki/Customers"
       ],
       "checked": "2026-12-29"
+    },
+    "fields": {
+      "conditions.0": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.1": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.2": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.3": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.4": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "conditions.5": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
     }
   },
   "guest:hippopotamus": {
@@ -8393,6 +8702,13 @@
       "conditions.3": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -8463,6 +8779,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -8519,6 +8842,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -8557,6 +8887,13 @@
       "conditions.4": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -8605,6 +8942,13 @@
       "conditions.5": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -8665,6 +9009,13 @@
       "conditions.1": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -8750,6 +9101,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -8781,6 +9139,13 @@
       "conditions.3": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -8839,10 +9204,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "conditions.5": {
         "status": "reported",
@@ -8909,6 +9274,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -8954,6 +9326,13 @@
       "conditions.5": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -9035,6 +9414,13 @@
       "conditions.4": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -11729,6 +12115,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -11836,6 +12229,13 @@
       "conditions.4": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -12022,6 +12422,13 @@
       "conditions.6": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -12231,6 +12638,13 @@
         "sources": [
           "https://www.9game.cn/dwct/7004563.html"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -12407,6 +12821,13 @@
       "conditions.4": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -12657,6 +13078,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -12716,6 +13144,13 @@
       "conditions.5": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -12814,6 +13249,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -12873,6 +13315,13 @@
       "conditions.5": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -12942,6 +13391,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -13001,6 +13457,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -13046,6 +13509,13 @@
       "conditions.5": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -14544,6 +15014,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -14585,6 +15062,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -14615,10 +15099,10 @@
       },
       "inferenceIds": {
         "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
-        ],
-        "checked": "2026-12-29"
+        ]
       },
       "channels": {
         "status": "reported",
@@ -14709,6 +15193,13 @@
         "sources": [
           "https://kikinote.net/160179"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -14768,6 +15259,13 @@
       "conditions.5": {
         "status": "reported",
         "checked": "2026-12-29",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
         "sources": [
           "https://kikinote.net/160179"
         ]
@@ -161411,6 +161909,13 @@
         "sources": [
           "https://www.9game.cn/wenda/144381.html"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -162093,6 +162598,13 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -162104,6 +162616,13 @@
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
         ]
+      },
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
       }
     }
   },
@@ -162114,6 +162633,42 @@
         "checked": "2026-12-29",
         "sources": [
           "https://animalrestaurant.fandom.com/wiki/Customers"
+        ]
+      }
+    }
+  },
+  "guest:wild-duck": {
+    "fields": {
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
+    }
+  },
+  "guest:snow-leopard": {
+    "fields": {
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
+        ]
+      }
+    }
+  },
+  "guest:manager-bear": {
+    "fields": {}
+  },
+  "guest:axolotl": {
+    "fields": {
+      "inferenceIds": {
+        "status": "reported",
+        "checked": "2026-12-30",
+        "sources": [
+          "https://kikinote.net/160179"
         ]
       }
     }

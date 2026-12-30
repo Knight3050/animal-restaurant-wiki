@@ -10,7 +10,7 @@ import type { Entry, Kind, MaterialId, Player, Resources } from './model.ts'
 import { parseResources } from './collection.ts'
 
 const props = defineProps<{ entries: Entry[]; player: Player }>()
-const emit = defineEmits<{ open: [id: string]; confirm: [ids: string[]]; resources: [resources: Resources] }>()
+const emit = defineEmits<{ open: [id: string]; confirm: [ids: string[], status: 'owned' | 'missing']; resources: [resources: Resources] }>()
 const index = computed(() => new Map(props.entries.map(x => [x.id, x])))
 const name = (id: string) => index.value.has(id) ? title(index.value.get(id)!) : '名称待核对'
 const kind = ref<Kind>('guest')
@@ -104,7 +104,7 @@ const priorities: Record<string, [string, string][]> = {
 <template>
   <section class="page">
     <div class="page-title"><div class="category-icon"><Compass :size="27" /></div><div><h1>智能推荐</h1><p>查看每个项目的已知条件和可推进的解锁目标。</p></div></div>
-    <CollectionReview :entries :player @confirm="emit('confirm', $event)" @open="emit('open', $event)" />
+    <CollectionReview :entries :player @confirm="(ids, status) => emit('confirm', ids, status)" @open="emit('open', $event)" />
     <section class="panel resources">
       <div class="section-line"><div><h2>玩家资源</h2><p>{{ player.resources.stars?.toLocaleString() ?? '星级未填写' }}<template v-if="player.resources.stars !== null"> 星</template> · {{ player.resources.season ? player.resources.season + '季' : '季节未填写' }} · {{ player.resources.time || '游戏时间未填写' }}</p></div>
       <button class="button" @click="editing = !editing"><Settings2 :size="17" /> {{ editing ? '收起' : '编辑资源' }}</button></div>

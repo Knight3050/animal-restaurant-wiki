@@ -182,7 +182,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { guestPlan, inferredCollection, seriesScores } from '../src/smart.ts'
+import { guestPlan, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -309,4 +309,20 @@ test('old screenshot sheep moves once, without merging two distinct records or c
   assert.deepEqual(excel.records, player.records)
   record(player, [regular], 'missing')
   assert.deepEqual(previewJson(JSON.stringify(legacy), sheepIndex).records, player.records)
+})
+
+test('review prioritizes shared requirements and respects both player decisions', () => {
+  const owned = { ...guest, id: 'guest:owned', inferenceIds: [letter.id, recipe.id],
+    conditions: [...guest.conditions!, { type: 'entry' as const, id: letter.id }] }
+  const player = blank()
+  const entries = [owned, guest, recipe, letter]
+  record(player, [owned.id], 'owned')
+  record(player, [guest.id], 'missing', true)
+  const rows = reviewPriorities(entries, player)
+  assert.deepEqual(rows.map(x => [x.entry.id, x.goals, x.neededBy.length]), [[recipe.id, 1, 1], [letter.id, 0, 0]])
+  record(player, [recipe.id], 'missing')
+  assert.equal(reviewPriorities(entries, player).length, 1)
+  assert.equal(guestPlan(entries, player).items[0].entry.id, recipe.id)
+  record(player, [recipe.id], 'owned')
+  assert.equal(guestPlan(entries, player).items.length, 0)
 })

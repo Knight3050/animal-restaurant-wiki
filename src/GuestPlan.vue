@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { ChevronRight, Target } from 'lucide-vue-next'
-import { guestPlan } from './smart.ts'
+import { guestPlan, inferredCollection } from './smart.ts'
 import { kinds, title, type Entry, type Player } from './model.ts'
 
 const props = defineProps<{ entries: Entry[]; player: Player; compact?: boolean; channel?: string }>()
@@ -12,6 +12,7 @@ const lastOnly = ref(false)
 const kind = ref('')
 watch([goalsOnly, lastOnly, kind, () => props.channel], () => { expanded.value = false })
 const plan = computed(() => guestPlan(props.entries, props.player, goalsOnly.value, props.channel))
+const pending = computed(() => new Set(inferredCollection(props.entries, props.player).map(row => row.entry.id)))
 const items = computed(() => {
   const matching = plan.value.items.filter(x => !kind.value || x.entry.kind === kind.value)
   if (!lastOnly.value) return matching
@@ -41,7 +42,8 @@ const items = computed(() => {
     <button v-for="item in items.slice(0, compact ? 3 : expanded ? undefined : 5)" :key="item.entry.id"
       class="home-row" @click="emit('open', item.entry.id)">
       <span><strong>{{ kinds[item.entry.kind] }} · {{ title(item.entry) }}</strong>
-        <small v-if="!compact && item.entry.price">{{ item.entry.price.amount.toLocaleString() }} {{ item.entry.price.currency }}<template v-if="item.entry.price.currency === '鱼干' && player.resources.cod !== null && item.entry.price.amount > player.resources.cod"> · 还差 {{ (item.entry.price.amount - player.resources.cod).toLocaleString() }} 鱼干</template></small>
+        <small v-if="pending.has(item.entry.id)" class="pending">可能已有，建议先核对收藏</small>
+        <small v-else-if="!compact && item.entry.price">{{ item.entry.price.amount.toLocaleString() }} {{ item.entry.price.currency }}<template v-if="item.entry.price.currency === '鱼干' && player.resources.cod !== null && item.entry.price.amount > player.resources.cod"> · 还差 {{ (item.entry.price.amount - player.resources.cod).toLocaleString() }} 鱼干</template></small>
         <small v-if="!compact && !lastOnly && item.last.length">其中 {{ item.last.length }} 位只差这一项已知条件</small>
         <small>{{ item.guests.map(title).join('、') }}<template v-if="item.goals"> · 含 {{ item.goals }} 位目标</template></small>
       </span>
@@ -53,6 +55,7 @@ const items = computed(() => {
 </template>
 
 <style scoped>
+.guest-plan .pending { color: var(--green); font-weight: 600; }
 .guest-plan { margin: 16px 0; }
 .section-line { flex-wrap: wrap; }
 .muted { font-size: .88rem; }

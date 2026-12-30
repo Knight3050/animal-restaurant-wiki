@@ -68,6 +68,13 @@ export function inferredCollection(entries: Entry[], player: Player) {
   return [...candidates.values()].sort((a, b) => b.guests.length - a.guests.length)
 }
 
+export function reviewPriorities(entries: Entry[], player: Player) {
+  const needs = new Map(guestPlan(entries, player).items.map(item => [item.entry.id, item]))
+  return inferredCollection(entries, player).map(row => ({
+    ...row, neededBy: needs.get(row.entry.id)?.guests ?? [], goals: needs.get(row.entry.id)?.goals ?? 0,
+  })).sort((a, b) => b.goals - a.goals || b.neededBy.length - a.neededBy.length || b.guests.length - a.guests.length)
+}
+
 // Count once per collection change instead of scanning the catalog on every comparison.
 export function seriesScores(entries: Entry[], player: Player) {
   const counts = new Map<string, { total: number; owned: number }>()
