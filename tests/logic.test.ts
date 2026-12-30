@@ -182,7 +182,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
+import { guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -351,4 +351,37 @@ test('takeout likes and stars distinguish unknown totals, shortfalls and met req
   player.resources.likes = 80
   assert.equal(preparation(item, index, player).requirements.length, 0)
   assert.equal(analyze(item, player).level, 'unknown')
+})
+
+test('guest budget deduplicates shared direct and indirect purchases and stops at owned prerequisites', () => {
+  const player = blank()
+  const dish = { ...recipe, price: { currency: '鱼干', amount: 80 } }
+  const common = { ...letter, price: { currency: '鱼干', amount: 30 } }
+  const other: Entry = { ...guest, id: 'guest:other', partial: true, conditions: [
+    { type: 'entry', id: recipe.id }, { type: 'entry', id: letter.id },
+  ] }
+  const entries = new Map([dish, common, guest, other].map(x => [x.id, x]))
+  const budget = () => guestBudget([guest, guest, other], entries, player)
+  assert.equal(budget().cod, 110)
+  assert.equal(budget().sharedCod, 110)
+  assert.equal(budget().incomplete, 1)
+  assert.equal(budget().gap, null)
+  assert.deepEqual(budget().items[0].guests, [guest, other])
+  player.resources.cod = 60
+  assert.equal(budget().gap, 50)
+  record(player, [recipe.id], 'owned')
+  assert.equal(budget().cod, 30)
+  assert.equal(budget().gap, 0)
+  assert.deepEqual(budget().items[0].guests, [other])
+  record(player, [other.id], 'owned')
+  assert.equal(budget().items.length, 0)
+})
+
+test('guest budget separates unpriced steps and other currencies from fish costs', () => {
+  const player = blank()
+  const shop = { ...recipe, price: { currency: '铃铛', amount: 25 } }
+  const budget = guestBudget([guest], new Map(index).set(recipe.id, shop), player)
+  assert.equal(budget.items.length, 2)
+  assert.equal(budget.purchases, 0)
+  assert.equal(budget.gap, null)
 })

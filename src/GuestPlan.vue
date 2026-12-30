@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import GuestBudget from './GuestBudget.vue'
 import { ChevronRight, Target } from 'lucide-vue-next'
 import { guestPlan, inferredCollection, preparation } from './smart.ts'
 import { analyze, describe, levels } from './engine.ts'
@@ -36,6 +37,8 @@ const items = computed(() => matchingItems.value.map(item => ({
       <label v-else class="check-label"><input v-model="goalsOnly" type="checkbox" /> 仅目标顾客</label>
     </div>
     <p class="muted">{{ channel || (goalsOnly ? '目标中' : '本站') }}未获得的顾客共 {{ plan.total }} 位，其中 {{ plan.covered }} 位已录入部分或全部条件。</p>
+    <GuestBudget v-if="!compact" :entries :index :player :pending :channel :goals-only="goalsOnly"
+      @open="emit('open', $event)" />
     <div v-if="!compact" class="filter-row">
       <select v-model="kind" aria-label="前置类型">
         <option value="">全部前置</option>

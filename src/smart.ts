@@ -29,6 +29,36 @@ export function preparation(entry: Entry, index: ReadonlyMap<string, Entry>, pla
   return { steps, requirements }
 }
 
+// Follow each guest's remaining route independently so shared purchases keep all beneficiaries.
+export function guestBudget(guests: Entry[], index: ReadonlyMap<string, Entry>, player: Player) {
+  const needs = new Map<string, { entry: Entry; guests: Entry[] }>()
+  const selected = new Set<string>()
+  let incomplete = 0
+  for (const guest of guests) {
+    if (guest.kind !== 'guest' || selected.has(guest.id) || player.records[guest.id]?.status === 'owned') continue
+    selected.add(guest.id)
+    if (guest.partial || guest.conditions === undefined) incomplete++
+    for (const entry of route(guest, index, player).slice(0, -1)) {
+      const item = needs.get(entry.id) ?? { entry, guests: [] }
+      item.guests.push(guest)
+      needs.set(entry.id, item)
+    }
+  }
+  const items = [...needs.values()]
+  let cod = 0
+  let sharedCod = 0
+  let purchases = 0
+  for (const { entry, guests } of items) {
+    if (entry.price?.currency !== '鱼干') continue
+    purchases++
+    cod += entry.price.amount
+    sharedCod += entry.price.amount * (guests.length - 1)
+  }
+  const held = player.resources.cod
+  return { items, cod, purchases, sharedCod, incomplete,
+    gap: held == null || !purchases ? null : Math.max(0, cod - held) }
+}
+
 export function guestPlan(entries: Entry[], player: Player, goalsOnly = false, channel = '') {
   const index = new Map(entries.map(x => [x.id, x]))
   const needs = new Map<string, { entry: Entry; guests: Entry[]; goals: number; last: Entry[] }>()

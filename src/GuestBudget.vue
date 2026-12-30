@@ -1,0 +1,89 @@
+<script setup lang="ts">
+import { computed, ref, watch } from 'vue'
+import { guestBudget } from './smart.ts'
+import { kinds, title, type Entry, type Player } from './model.ts'
+
+const props = defineProps<{
+  entries: Entry[]
+  index: ReadonlyMap<string, Entry>
+  player: Player
+  pending: ReadonlySet<string>
+  channel?: string
+  goalsOnly: boolean
+}>()
+const emit = defineEmits<{ open: [id: string] }>()
+const opened = ref(false)
+const query = ref('')
+const selected = ref<string[]>([])
+watch(query, () => { if (choices.value) choices.value.scrollTop = 0 })
+const choices = ref<HTMLElement>()
+const available = computed(() => props.entries.filter(x => x.kind === 'guest'
+  && props.player.records[x.id]?.status !== 'owned'
+  && (!props.channel || x.channels?.includes(props.channel))
+  && (!props.goalsOnly || props.player.records[x.id]?.goal)))
+const goals = computed(() => available.value.filter(x => props.player.records[x.id]?.goal))
+const matches = computed(() => available.value.filter(x => title(x).includes(query.value.trim())))
+const guests = computed(() => available.value.filter(x => selected.value.includes(x.id)))
+watch(available, list => {
+  const valid = new Set(list.map(x => x.id))
+  selected.value = selected.value.filter(id => valid.has(id))
+})
+const budget = computed(() => guestBudget(guests.value, props.index, props.player))
+const number = (value: number) => value.toLocaleString('zh-CN')
+</script>
+
+<template>
+  <details class="guest-budget" @toggle="opened = ($event.target as HTMLDetailsElement).open">
+    <summary>多位顾客合算<span v-if="guests.length"> · 已选 {{ guests.length }} 位</span></summary>
+    <template v-if="opened">
+      <p>按招揽途径和目标筛选未获得的顾客。选择仅用于本次估算，不会修改收藏。</p>
+      <div class="filter-row">
+        <input v-model="query" type="search" aria-label="搜索预算顾客" placeholder="输入顾客名" />
+        <button class="text-link" :disabled="!goals.length" @click="selected = goals.map(x => x.id)">选中目标（{{ goals.length }}）</button>
+        <button v-if="guests.length" class="text-link" @click="selected = []">清空</button>
+      </div>
+      <div ref="choices" class="choices">
+        <label v-for="entry in matches" :key="entry.id" class="check-label">
+          <input v-model="selected" type="checkbox" :value="entry.id" />{{ title(entry) }}
+        </label>
+        <p v-if="!matches.length">没有匹配的未获得顾客。</p>
+      </div>
+      <template v-if="guests.length">
+        <div class="chips">
+          <button v-for="guest in guests" :key="guest.id" class="pill" :aria-label="'移除' + title(guest)"
+            @click="selected = selected.filter(id => id !== guest.id)">{{ title(guest) }} ×</button>
+        </div>
+        <div class="estimate" aria-live="polite">
+          <strong v-if="budget.purchases">已知价格合计 {{ number(budget.cod) }} 鱼干</strong>
+          <strong v-else>没有可计价的鱼干项目</strong>
+          <span v-if="budget.gap !== null">{{ budget.gap ? '还差 ' + number(budget.gap) + ' 鱼干' : '现有鱼干够支付已知费用' }}</span>
+          <span v-else-if="budget.purchases">在上方编辑资源，填写持有鱼干即可查看差额。</span>
+          <span v-if="budget.sharedCod">已扣除重复计算的 {{ number(budget.sharedCod) }} 鱼干</span>
+        </div>
+        <p>按全部已知前置合算，跳过已获得项目，可能已有的仍计入。{{ budget.items.length - budget.purchases }} 项无鱼干标价，未计入合计。<template v-if="budget.incomplete">{{ budget.incomplete }} 位顾客的条件尚未录全。</template></p>
+        <div class="shopping">
+          <button v-for="{ entry, guests: users } in budget.items" :key="entry.id" class="home-row" @click="emit('open', entry.id)">
+            <span>
+              <strong>{{ kinds[entry.kind] }} · {{ title(entry) }}</strong>
+              <small>{{ users.map(title).join('、') }}</small>
+              <small v-if="pending.has(entry.id)">可能已有，建议先核对</small>
+            </span>
+            <small>{{ entry.price ? number(entry.price.amount) + ' ' + entry.price.currency : '查看条件' }}</small>
+          </button>
+        </div>
+      </template>
+    </template>
+  </details>
+</template>
+
+<style scoped>
+.guest-budget { margin: 10px 0 14px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; }
+summary { font-weight: 700; cursor: pointer; color: var(--green); }
+p, .estimate span { font-size: .86rem; color: var(--muted); }
+input[type=search] { flex: 1; min-width: 110px; width: 100%; }
+.choices { max-height: 148px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fit,minmax(min(120px,100%),1fr)); gap: 5px; margin: 12px 0; }
+.choices label { white-space: normal; overflow-wrap: anywhere; min-height: 34px; }
+.estimate { display: grid; gap: 4px; padding: 12px; border-radius: 10px; margin-top: 10px; background: var(--green-soft); }
+.shopping { max-height: 42vh; overflow-y: auto; }
+.shopping .home-row > span { min-width: 0; overflow-wrap: anywhere; }
+</style>
