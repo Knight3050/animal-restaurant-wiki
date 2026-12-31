@@ -182,7 +182,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { sharedGuestGroups, sharedGuestOptions, guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
+import { flowerPlan, sharedGuestGroups, sharedGuestOptions, guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -429,4 +429,17 @@ test('shared purchases match by exact IDs regardless of order and cost only once
   const members = groups[0].map(x => x.guest)
   assert.deepEqual(members, [candidates[0], candidates[1], candidates[3]])
   assert.equal(guestBudget([guest, ...members], db, player).cod - guestBudget([guest], db, player).cod, 20)
+})
+
+test('vase plans prioritize stocked types, group reordered flowers and preserve level and quantity', () => {
+  const pair = [{ material: 'rose' }, { material: 'sakura' }] as const
+  const guests: Entry[] = [[...pair], [...pair].reverse(), [pair[0]], [{ ...pair[0], level: 2 }], [pair[0], pair[0]]]
+    .map((items, i) => ({ ...guest, id: 'guest:' + i, conditions: [{ type: 'flowers', items }] }))
+  const unknown = flowerPlan([...guests, guest], null)
+  assert.equal(unknown.length, 4)
+  assert.deepEqual(unknown[0].entries, guests.slice(0, 2))
+  assert.equal(unknown[0].status, '库存未核对')
+  const plan = flowerPlan(guests, ['rose'])
+  assert.deepEqual(plan.map(x => x.status), ['花种齐全', '需核对数量或等级', '需核对数量或等级', '缺少樱花'])
+  assert.equal(flowerPlan(guests, [])[0].rank, 2)
 })

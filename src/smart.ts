@@ -1,4 +1,4 @@
-import type { Entry, Player } from './model.ts'
+import { ingredientText, materials, type Entry, type Player } from './model.ts'
 import { analyze, route, type recommend } from './engine.ts'
 
 export function priorityScore(item: ReturnType<typeof recommend>[number], goal: string, index: ReadonlyMap<string, Entry>, player: Player) {
@@ -18,6 +18,27 @@ export function priorityScore(item: ReturnType<typeof recommend>[number], goal: 
     case 'letters': return (entry.recipes?.length ?? 0) + related.filter(x => x.kind === 'letter').length
     default: return 0
   }
+}
+
+export function flowerPlan(entries: Entry[], inventory: Player['resources']['flowers']) {
+  const groups = new Map<string, { flowers: string; entries: Entry[]; status: string; rank: number }>()
+  for (const entry of entries) {
+    const items = entry.conditions?.flatMap(c => c.type === 'flowers' ? c.items : [])
+    if (!items?.length) continue
+    const flowers = items.map(ingredientText).sort().join('、')
+    const group = groups.get(flowers)
+    if (group) {
+      group.entries.push(entry)
+      continue
+    }
+    const types = new Set(items.map(x => x.material))
+    const missing = [...types].filter(id => inventory && !inventory.includes(id))
+    const check = items.some(x => x.level !== undefined) || types.size < items.length
+    const status = !inventory ? '库存未核对' : missing.length ? '缺少' + missing.map(id => materials[id][0]).join('、')
+      : check ? '需核对数量或等级' : '花种齐全'
+    groups.set(flowers, { flowers, entries: [entry], status, rank: missing.length ? 2 : !inventory || check ? 1 : 0 })
+  }
+  return [...groups.values()].sort((a, b) => a.rank - b.rank || b.entries.length - a.entries.length)
 }
 
 export function preparation(entry: Entry, index: ReadonlyMap<string, Entry>, player: Player) {
