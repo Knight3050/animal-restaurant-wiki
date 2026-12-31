@@ -79,6 +79,29 @@ def costs(cells):
     return result
 
 
+# Inventory labels for matching, not verified in-game names.
+BAIT = {
+    'Tree Branch':'树枝', 'Clownfish':'小丑鱼', 'Flounder':'比目鱼', 'Jellyfish':'水母',
+    'Squid':'鱿鱼', 'Hermit Crab':'寄居蟹', 'Crab':'螃蟹', 'Sea Urchin':'海胆',
+    'Butterfly Fish':'蝴蝶鱼', 'Pink Shell':'粉色贝壳', 'Ray':'鳐鱼', 'Goldfish':'金鱼',
+    'Starfish':'海星', 'Red Puffer':'红河豚', 'Cuttlefish':'乌贼', 'Shark':'鲨鱼', 'Seahorse':'海马',
+}
+
+
+def booth_conditions(cell, guests):
+    bait, conditions = [], []
+    for token in re.split(r' / |, ', cell['text'].strip(' /')):
+        if token in BAIT:
+            bait.append(BAIT[token])
+        elif re.fullmatch(r'[0-9]{1,3}(?:,[0-9]{3})+', token) and any('/Rating.png' in u for u in cell['images']):
+            conditions.append(dict(type='stars', min=int(token.replace(',', ''))))
+        elif len(guests.get(token, [])) == 1:
+            conditions.append(dict(type='entry', id=guests[token][0]))
+        else:
+            return []
+    return [*conditions, dict(type='fish', any=bait)] if bait else []
+
+
 def stage(date):
     sources = {p.name.split(' _ ')[0]:p for p in (ROOT/'import').glob('*.html')}
     def html(name):
@@ -152,6 +175,10 @@ def stage(date):
 
     if not letter_ids:
         raise ValueError('No letter tables detected')
+    guests = defaultdict(list)
+    for uid, entry in old.items():
+        if entry['kind'] == 'guest' and entry['en']:
+            guests[entry['en']].append(uid)
     customers = set()
     customer_rows = list(tables(html('Customers')))
     hidden = {n for h,n,_,_ in customer_rows if h in ('Doll Figures','Battle Pass Doll Customer')
@@ -171,6 +198,11 @@ def stage(date):
         flowers = [dict(material=FLOWERS[x]) for x in tokens if x in FLOWERS]
         if flowers:
             conditions.append(dict(type='flowers',items=flowers))
+        if kind == 'booth':
+            cell = c.get('Requirement (high -> low %)')
+            conditions = booth_conditions(cell, guests) if cell else []
+            if not conditions:
+                review.append(['Customers',name,'unresolved booth requirements'])
         if conditions:
             info['conditions']=conditions
         if section=='Seasonal' and v.get('Season') in ('Spring','Summer','Autumn','Winter'):

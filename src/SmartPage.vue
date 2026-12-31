@@ -21,7 +21,8 @@ const guestChannels = computed(() => [...new Set(props.entries.flatMap(x => x.ki
 const priority = ref('')
 const filters = reactive({ clover: false, whiteRose: false, seasonal: false, goldCan: false, ordinary: false })
 const limit = ref(12)
-watch([kind, priority, mode, filters, guestChannel], () => { limit.value = 12 })
+const stockedOnly = ref(false)
+watch([kind, priority, mode, filters, guestChannel, stockedOnly], () => { limit.value = 12 })
 watch(kind, () => { priority.value = ''; guestChannel.value = '' })
 const editing = ref(false)
 const error = ref('')
@@ -34,6 +35,13 @@ const flowersKnown = ref(props.player.resources.flowers !== null)
 const eventsKnown = ref(props.player.resources.events !== null)
 const flowers = ref<MaterialId[]>(props.player.resources.flowers ?? [])
 const names = (value: string) => value.split(/[、,，]/).map(item => item.trim()).filter(Boolean)
+const baitChoices = computed(() => [...new Set(props.entries.filter(entry => entry.kind === 'booth')
+  .flatMap(entry => entry.conditions?.flatMap(c => c.type === 'fish' ? c.any : []) ?? []))])
+const selectedBait = computed({
+  get: () => names(fish.value),
+  set: (items: string[]) => { fish.value = [...new Set(items)].join('、') },
+})
+watch(() => props.player.resources.fish, value => { if (!value) stockedOnly.value = false })
 const numberOrEmpty = (value: number | null | '') => value === '' ? null : value
 function saveResources() {
   try {
@@ -62,6 +70,9 @@ const recommendations = computed(() => recommend(props.entries, props.player, ki
 const filtered = computed(() => {
   const list = recommendations.value.filter(item => (!mode.value || item.level === mode.value)
     && (!guestChannel.value || item.entry.channels?.includes(guestChannel.value)))
+  if (kind.value === 'booth' && stockedOnly.value) {
+    return list.filter(item => item.checks.some(x => x.condition.type === 'fish' && x.result === 'met'))
+  }
   if (kind.value === 'guest') {
     const score = (item: typeof list[number]) => item.level === 'unavailable' ? 5
       : item.level === 'ready' ? 0 : props.player.records[item.entry.id]?.goal ? 1
@@ -111,6 +122,9 @@ const priorities: Record<string, [string, string][]> = {
         <label>当前游戏时间<input v-model="draft.time" type="time" /></label>
         <label>鱼类库存<input v-model="fish" :disabled="!fishKnown" placeholder="如：树枝、鲨鱼" /></label>
         <label class="check-label"><input v-model="fishKnown" type="checkbox" /> 已核对鱼类库存</label>
+        <div v-if="fishKnown" class="chips wide bait-options">
+          <label v-for="bait in baitChoices" :key="bait" class="check-label"><input v-model="selectedBait" type="checkbox" :value="bait" />{{ bait }}</label>
+        </div>
         <label>开放的活动<input v-model="events" :disabled="!eventsKnown" placeholder="以顿号分隔" /></label>
         <label class="check-label"><input v-model="eventsKnown" type="checkbox" /> 已核对当前活动</label>
         <label class="check-label"><input v-model="flowersKnown" type="checkbox" /> 已核对花朵库存</label>
@@ -132,6 +146,9 @@ const priorities: Record<string, [string, string][]> = {
     <div class="filter-row recommendation-filters">
       <select v-model="mode" aria-label="推荐状态"><option value="">全部状态</option><option v-for="(label, id) in levels" :key="id" :value="id">{{ label }}</option></select>
       <select v-if="priorities[kind]" v-model="priority" aria-label="优先目标"><option value="">综合优先级</option><option v-for="[id, label] in priorities[kind]" :key="id" :value="id">{{ label }}</option></select>
+      <label v-if="kind === 'booth'" class="check-label">
+        <input v-model="stockedOnly" type="checkbox" :disabled="player.resources.fish === null" />只看有招租材料的摊主
+      </label>
       <template v-if="kind === 'letter'">
         <label class="check-label"><input v-model="filters.clover" type="checkbox" /> 不用四叶草</label>
         <label class="check-label"><input v-model="filters.whiteRose" type="checkbox" /> 不用白玫瑰</label>
@@ -146,9 +163,18 @@ const priorities: Record<string, [string, string][]> = {
     <section v-if="kind === 'guest' && flowerGroups.length" class="panel collection-combos"><h2><Sparkles :size="18" /> 花瓶组合</h2>
       <FlowerPlan :groups="flowerGroups" :player="player" :index="index" :limit="6" @open="emit('open', $event)" />
     </section>
+    <p v-if="kind === 'booth'" class="muted">
+      {{ player.resources.fish === null ? '在「编辑资源」核对鱼类库存后可按材料筛选。' : '当前匹配 ' + filtered.length + ' 位摊主。' }}
+      招租材料任选一种，名称为中文对照，时段和其他条件待核实。
+    </p>
     <div v-if="filtered.length" class="recommend-list">
       <button v-for="item in filtered.slice(0, limit)" :key="item.entry.id" class="panel recommend-row" @click="emit('open', item.entry.id)">
         <span class="recommend-copy"><strong>{{ title(item.entry) }}</strong>
+          <template v-if="kind === 'booth'">
+            <small v-for="check in item.checks.filter(x => x.condition.type === 'fish' && x.result === 'met')" :key="check.condition.type">
+              可用材料 · {{ check.condition.type === 'fish' ? check.condition.any.filter(bait => player.resources.fish?.includes(bait)).join('、') : '' }}
+            </small>
+          </template>
           <small v-if="item.entry.channels?.length">{{ item.entry.channels.join(' · ') }}</small>
           <small v-if="storeProgress(item.entry, player)">招牌商店 · {{ storeProgress(item.entry, player)?.text }}</small>
           <small v-else-if="item.checks.some(x => x.result !== 'met')">未完成或待确认 · {{ item.checks.filter(x => x.result !== 'met').map(x => describe(x.condition, name, player)).join('、') }}</small>

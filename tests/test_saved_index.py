@@ -1,9 +1,19 @@
 import unittest
-from scripts.saved_index import tables, letters, costs
+from scripts.saved_index import tables, letters, costs, booth_conditions
 from scripts.catalog import load, DATA
 
 
 class SavedIndexTests(unittest.TestCase):
+    def test_booth_alternatives_and_requirements(self):
+        cell = {'text': 'Ray, Sea Urchin / Shiba / 10,000', 'images': ['/a/Rating.png/revision']}
+        guests = {'Shiba': ['guest:shiba']}
+        self.assertEqual(booth_conditions(cell, guests), [
+            {'type': 'entry', 'id': 'guest:shiba'}, {'type': 'stars', 'min': 10000},
+            {'type': 'fish', 'any': ['鳐鱼', '海胆']}])
+        self.assertFalse(booth_conditions(cell, {}))
+        self.assertFalse(booth_conditions(cell, {'Shiba': ['a', 'b']}))
+        self.assertFalse(booth_conditions(dict(cell, images=[]), guests))
+
     def test_facility_and_poster_links(self):
         entries = {x['id']: x for x in load(DATA/'catalog.json')}
         related = {c['id'] for x in entries.values() for c in x.get('conditions', [])
