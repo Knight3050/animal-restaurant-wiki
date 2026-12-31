@@ -81,6 +81,10 @@ const number = (value: number) => value.toLocaleString('zh-CN')
           <strong v-else>没有可计价的鱼干项目</strong>
           <span v-if="budget.gap !== null">{{ budget.gap ? '还差 ' + number(budget.gap) + ' 鱼干' : '现有鱼干够支付已知费用' }}</span>
           <span v-else-if="budget.purchases">在上方编辑资源，填写持有鱼干即可查看差额。</span>
+          <span v-if="budget.stars" class="star-target">
+            已知最高门槛 {{ number(budget.stars) }} 星 · {{ budget.starGap === null ? '未填写当前星级' : budget.starGap ? '还差 ' + number(budget.starGap) + ' 星' : '星级已满足' }}
+            <button v-for="source in budget.starSources" :key="source.id" class="link-button" @click="emit('open', source.id)">{{ title(source) }}</button>
+          </span>
           <span v-if="budget.sharedCod">已扣除重复计算的 {{ number(budget.sharedCod) }} 鱼干</span>
         </div>
         <p>按全部已知前置合算，跳过已获得项目，可能已有的仍计入。{{ budget.items.length - budget.purchases }} 项无鱼干标价，未计入合计。<template v-if="budget.incomplete">{{ budget.incomplete }} 位顾客的条件尚未录全。</template></p>
@@ -157,6 +161,7 @@ input[type=search] { flex: 1; min-width: 110px; width: 100%; }
 .reminders > div { max-height: 25vh; overflow-y: auto; }
 .bundle { display: grid; gap: 6px; padding: 12px; margin-bottom: 10px; background: var(--green-soft); border-radius: 10px; font-size: .88rem; overflow-wrap: anywhere; }
 .bundle button { justify-self: start; }
+.star-target .link-button { margin-left: 6px; overflow-wrap: anywhere; }
 .suggestions { border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 16px; }
 .candidate { display: grid; gap: 5px; padding: 10px 0; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
 .candidate-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }

@@ -1,9 +1,21 @@
 import unittest
-from scripts.saved_index import tables, letters, costs, booth_conditions
+from scripts.saved_index import tables, letters, costs, booth_conditions, facility_requirements
 from scripts.catalog import load, DATA
 
 
 class SavedIndexTests(unittest.TestCase):
+    def test_facility_requirements(self):
+        cell = dict(text='+10,000', images=['/icons/Rating.png/revision/1'])
+        self.assertEqual(costs({'Requirements': cell}), {'conditions': [{'type':'stars', 'min':10000}]})
+        self.assertEqual(costs({'Price': cell}), {})
+        self.assertEqual(costs({'Requirements': dict(cell, images=['/icons/Cod.png'])}), {})
+        plants = {'Tree': [{'id':'facility:tree', 'zhHans':'树'}]}
+        self.assertFalse(facility_requirements('Mature Tree / Mature Unknown', plants))
+        rules = facility_requirements('Mature Tree', plants)
+        self.assertEqual(rules[0]['id'], 'facility:tree')
+        self.assertIn('已成熟', rules[1]['label'])
+        self.assertEqual(facility_requirements('Cellphone Promo', {})[0]['type'], 'manual')
+
     def test_booth_alternatives_and_requirements(self):
         cell = {'text': 'Ray, Sea Urchin / Shiba / 10,000', 'images': ['/a/Rating.png/revision']}
         guests = {'Shiba': ['guest:shiba']}

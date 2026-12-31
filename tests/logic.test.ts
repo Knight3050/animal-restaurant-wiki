@@ -462,3 +462,19 @@ test('flower readiness distinguishes missing, pending and incomplete guest condi
   target.retired = true
   assert.ok(state().notes.includes('当前不可招揽'))
 })
+
+test('guest star target takes the highest outstanding gate, including indirect prerequisites', () => {
+  const player = blank()
+  const gate: Entry = { ...letter, conditions: [{ type: 'stars', min: 10000 }] }
+  const db = new Map(index).set(gate.id, gate)
+  const budget = () => guestBudget([guest], db, player)
+  assert.equal(budget().starGap, null)
+  player.resources.stars = 8000
+  assert.equal(budget().stars, 10000)
+  assert.equal(budget().starGap, 2000)
+  assert.deepEqual(budget().starSources, [gate])
+  record(player, [recipe.id], 'owned')
+  assert.equal(budget().stars, 20)
+  assert.equal(budget().starGap, 0)
+  assert.deepEqual(budget().starSources, [guest])
+})

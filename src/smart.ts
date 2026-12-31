@@ -71,10 +71,21 @@ export function preparation(entry: Entry, index: ReadonlyMap<string, Entry>, pla
 export function guestBudget(guests: Entry[], index: ReadonlyMap<string, Entry>, player: Player) {
   const needs = new Map<string, { entry: Entry; guests: Entry[] }>()
   const selected = new Set<string>()
+  let stars = 0
+  const sources = new Map<string, Entry>()
+  function checkStars(entry: Entry) {
+    for (const rule of entry.conditions ?? []) {
+      if (rule.type !== 'stars' || rule.min < stars || !rule.min) continue
+      if (rule.min > stars) sources.clear()
+      stars = rule.min
+      sources.set(entry.id, entry)
+    }
+  }
   let incomplete = 0
   for (const guest of guests) {
     if (guest.kind !== 'guest' || selected.has(guest.id) || player.records[guest.id]?.status === 'owned') continue
     selected.add(guest.id)
+    checkStars(guest)
     if (guest.partial || guest.conditions === undefined) incomplete++
     for (const entry of route(guest, index, player).slice(0, -1)) {
       const item = needs.get(entry.id) ?? { entry, guests: [] }
@@ -87,13 +98,15 @@ export function guestBudget(guests: Entry[], index: ReadonlyMap<string, Entry>, 
   let sharedCod = 0
   let purchases = 0
   for (const { entry, guests } of items) {
+    checkStars(entry)
     if (entry.price?.currency !== '鱼干') continue
     purchases++
     cod += entry.price.amount
     sharedCod += entry.price.amount * (guests.length - 1)
   }
   const held = player.resources.cod
-  return { items, cod, purchases, sharedCod, incomplete,
+  const starGap = player.resources.stars == null ? null : Math.max(0, stars - player.resources.stars)
+  return { items, cod, purchases, sharedCod, incomplete, stars, starGap, starSources: [...sources.values()],
     gap: held == null || !purchases ? null : Math.max(0, cod - held) }
 }
 

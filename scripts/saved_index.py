@@ -68,6 +68,8 @@ def costs(cells):
             continue
         cell = cells[key]
         value = cell['text'].replace(',','')
+        if key.startswith('Requirement'):
+            value = value.removeprefix('+')
         if not value.isdigit() or len(cell['images']) != 1:
             continue
         icon = cell['images'][0].split('/revision/')[0].split('/')[-1].lower()
@@ -100,6 +102,23 @@ def booth_conditions(cell, guests):
         else:
             return []
     return [*conditions, dict(type='fish', any=bait)] if bait else []
+
+
+def facility_requirements(text, plants):
+    promos = {'Radio Promo':'广播宣传', 'TV Promo':'电视宣传', 'Cellphone Promo':'手机宣传'}
+    if text in promos:
+        return [dict(type='manual', label='确认已开启' + promos[text])]
+    rules = []
+    for term in text.split(' / '):
+        if not term.startswith('Mature '):
+            return []
+        matches = plants.get(term[7:], [])
+        if len(matches) != 1 or not matches[0].get('zhHans'):
+            return []
+        plant = matches[0]
+        rules.extend([dict(type='entry', id=plant['id']),
+                      dict(type='manual', label='确认植物已成熟（' + plant['zhHans'] + '）')])
+    return rules
 
 
 def stage(date):
@@ -175,6 +194,10 @@ def stage(date):
 
     if not letter_ids:
         raise ValueError('No letter tables detected')
+    plants = defaultdict(list)
+    for entry in old.values():
+        if entry.get('facilityType') == 'Plants':
+            plants[entry['en']].append(entry)
     guests = defaultdict(list)
     for uid, entry in old.items():
         if entry['kind'] == 'guest' and entry['en']:
@@ -250,7 +273,13 @@ def stage(date):
             info = dict(area=area,facilityType=section,**costs(c))
             if v.get('Series') and v['Series']!='-':
                 info['series']=v['Series']
-            req = v.get('Requirements','').lower()
+            requirement = v.get('Requirements','')
+            rules = facility_requirements(requirement, plants)
+            if rules:
+                info['conditions'] = rules
+            elif requirement.startswith('Mature '):
+                review.append([file,name,'unresolved plant'])
+            req = requirement.lower()
             if 'battle pass' in req:
                 info.update(limited=True,notes='通行证活动奖励，开放时间待核对。')
             for pattern,label in HOLIDAYS.items():
