@@ -86,7 +86,7 @@ const number = (value: number) => value.toLocaleString('zh-CN')
         <p>按全部已知前置合算，跳过已获得项目，可能已有的仍计入。{{ budget.items.length - budget.purchases }} 项无鱼干标价，未计入合计。<template v-if="budget.incomplete">{{ budget.incomplete }} 位顾客的条件尚未录全。</template></p>
         <details v-if="vases.length" class="reminders" open>
           <summary>已选顾客的摆花顺序（{{ vases.length }} 种组合）</summary>
-          <div><FlowerPlan :groups="vases" @open="emit('open', $event)" /></div>
+          <div><FlowerPlan :groups="vases" :player="player" :index="index" @open="emit('open', $event)" /></div>
         </details>
         <details v-if="notes.length" class="reminders" open>
           <summary>已选顾客的其他要求（{{ notes.length }} 位）</summary>

@@ -84,7 +84,7 @@ const combinations = computed(() => groupCombinations(filtered.value.flatMap(ite
   const combos = item.entry.recipes ?? []
   return combos.length ? [{ entry: item.entry, combinations: combos }] : []
 })).slice(0, 6))
-const flowerGroups = computed(() => flowerPlan(filtered.value.map(x => x.entry), props.player.resources.flowers).slice(0, 6))
+const flowerGroups = computed(() => flowerPlan(filtered.value.map(x => x.entry), props.player.resources.flowers))
 const tabs: Kind[] = ['guest', 'letter', 'recipe', 'booth', 'facility', 'memento', 'costume', 'poster']
 const priorities: Record<string, [string, string][]> = {
   letter: [['recipe', '解锁菜谱'], ['wishes', '解锁许愿池'], ['guest', '解锁客人'], ['letters', '多飞信件']],
@@ -144,7 +144,7 @@ const priorities: Record<string, [string, string][]> = {
       <div v-for="item in combinations" :key="combinationText(item.combination)" class="combo"><strong>{{ combinationText(item.combination) }}</strong><div class="chips"><button v-for="entry in item.entries" :key="entry.id" class="pill" @click="emit('open', entry.id)">{{ title(entry) }}</button></div></div>
     </section>
     <section v-if="kind === 'guest' && flowerGroups.length" class="panel collection-combos"><h2><Sparkles :size="18" /> 花瓶组合</h2>
-      <FlowerPlan :groups="flowerGroups" @open="emit('open', $event)" />
+      <FlowerPlan :groups="flowerGroups" :player="player" :index="index" :limit="6" @open="emit('open', $event)" />
     </section>
     <div v-if="filtered.length" class="recommend-list">
       <button v-for="item in filtered.slice(0, limit)" :key="item.entry.id" class="panel recommend-row" @click="emit('open', item.entry.id)">

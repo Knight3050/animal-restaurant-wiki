@@ -182,7 +182,7 @@ test('a personal name list matches within its group and leaves collisions for re
   assert.deepEqual(previewJson(JSON.stringify(playerData), index).unmatched, ['甲客繁體', '未收录'])
 })
 
-import { flowerPlan, sharedGuestGroups, sharedGuestOptions, guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
+import { flowerReadiness, flowerPlan, sharedGuestGroups, sharedGuestOptions, guestBudget, guestPlan, preparation, inferredCollection, reviewPriorities, seriesScores } from '../src/smart.ts'
 import { guestGrid, guestPosition, recordedSlots } from '../src/catalog.ts'
 
 test('guest positions are stable across collection changes and renames', () => {
@@ -442,4 +442,23 @@ test('vase plans prioritize stocked types, group reordered flowers and preserve 
   const plan = flowerPlan(guests, ['rose'])
   assert.deepEqual(plan.map(x => x.status), ['花种齐全', '需核对数量或等级', '需核对数量或等级', '缺少樱花'])
   assert.equal(flowerPlan(guests, [])[0].rank, 2)
+})
+
+test('flower readiness distinguishes missing, pending and incomplete guest conditions', () => {
+  const player = blank()
+  const target: Entry = { ...guest, conditions: [...guest.conditions!, { type: 'flowers', items: [{ material: 'rose' }] }] }
+  const state = () => flowerReadiness(target, index, player)
+  player.resources.stars = 17
+  assert.deepEqual(state().notes, ['还需乙菜', '20 星（还差 3）'])
+  record(player, [recipe.id], 'checking')
+  assert.equal(state().notes[0], '待核对乙菜')
+  record(player, [recipe.id], 'owned')
+  player.resources.stars = 20
+  assert.equal(state().ready, false)
+  player.resources.flowers = ['rose']
+  assert.equal(state().ready, true)
+  target.partial = true
+  assert.deepEqual(state(), { ready: false, notes: ['条件待补'] })
+  target.retired = true
+  assert.ok(state().notes.includes('当前不可招揽'))
 })

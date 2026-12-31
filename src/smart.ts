@@ -1,5 +1,5 @@
-import { ingredientText, materials, type Entry, type Player } from './model.ts'
-import { analyze, route, type recommend } from './engine.ts'
+import { ingredientText, materials, title, type Entry, type Player } from './model.ts'
+import { analyze, describe, route, type recommend } from './engine.ts'
 
 export function priorityScore(item: ReturnType<typeof recommend>[number], goal: string, index: ReadonlyMap<string, Entry>, player: Player) {
   const entry = item.entry
@@ -39,6 +39,23 @@ export function flowerPlan(entries: Entry[], inventory: Player['resources']['flo
     groups.set(flowers, { flowers, entries: [entry], status, rank: missing.length ? 2 : !inventory || check ? 1 : 0 })
   }
   return [...groups.values()].sort((a, b) => a.rank - b.rank || b.entries.length - a.entries.length)
+}
+
+export function flowerReadiness(entry: Entry, index: ReadonlyMap<string, Entry>, player: Player) {
+  const { checks, level } = analyze(entry, player)
+  const remaining = new Set<string>()
+  if (level === 'unavailable') remaining.add('当前不可招揽')
+  for (const { condition, result } of checks) {
+    if (result === 'met' || condition.type === 'flowers') continue
+    if (condition.type === 'entry') {
+      const target = index.get(condition.id)
+      const name = target ? title(target) : '前置项目'
+      remaining.add((result === 'unknown' || !target ? '待核对' : '还需') + name)
+    } else remaining.add(describe(condition, undefined, player))
+  }
+  if (entry.partial || !entry.conditions) remaining.add('条件待补')
+  const ready = !remaining.size && level === 'ready' && checks.some(x => x.condition.type === 'flowers')
+  return { ready, notes: [...remaining] }
 }
 
 export function preparation(entry: Entry, index: ReadonlyMap<string, Entry>, player: Player) {
